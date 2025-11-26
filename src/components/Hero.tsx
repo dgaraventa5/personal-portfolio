@@ -30,10 +30,8 @@ export const Hero = () => {
           </p>
 
           <p>
-            You can read my <a href="/blog" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">writing</a>, 
-            check out my <a href="/portfolio" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">work</a>, 
-            or view my <a href="/resume" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">resume</a>. 
-            {" "}<a href={`mailto:${siteConfig.email}`} className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">Reach out</a> if you'd like to connect.
+            You can read my <a href="/blog" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">writing</a> or 
+            check out my <a href="/portfolio" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">work</a>.
           </p>
         </div>
       </motion.div>
