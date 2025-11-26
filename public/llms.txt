@@ -1,0 +1,28 @@
+# Dom Garaventa - Personal Portfolio
+
+## About
+This website belongs to Dom Garaventa, a marketing and growth professional exploring web3 and building side projects. The site showcases his portfolio of work, blog posts on marketing and crypto, and his personal journey ("Lore").
+
+## Content
+- **Portfolio**: Case studies and projects including growth strategy transformations, DeFi community building, and "Friday" (a side project).
+- **Blog**: Articles covering:
+  - Marketing & Growth (e.g., Scaling a Startup 10x)
+  - Crypto & DeFi (e.g., Reflections on Crypto Cycles)
+  - Building in Public (e.g., Friday updates)
+- **Lore**: A timeline of professional and personal milestones.
+
+## Key Entities
+- **Dom Garaventa**: The author and subject of this site.
+- **Friday**: A side project being built in public.
+
+## Navigation
+- Home: /
+- Portfolio: /portfolio
+- Blog: /blog
+- Lore: /lore
+
+## Contact
+- Twitter: https://twitter.com/dom_garaventa
+- LinkedIn: https://www.linkedin.com/in/domgaraventa/
+- GitHub: https://github.com/dgaraventa5
+

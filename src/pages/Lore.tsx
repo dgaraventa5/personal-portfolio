@@ -3,12 +3,22 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { TimelineEvent } from "@/components/TimelineEvent";
 import { getEventsByYear } from "@/data/timeline";
+import { SEO } from "@/components/SEO";
 
 const Lore = () => {
   const eventsByYear = getEventsByYear();
 
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="Lore"
+        description="The Story So Far - A timeline of my journey."
+        openGraph={{
+          title: "Lore | Dom Garaventa",
+          description: "The Story So Far - A timeline of my journey.",
+          url: "https://domgaraventa.com/lore",
+        }}
+      />
       <Navigation />
       
       <main className="pt-32 pb-24">

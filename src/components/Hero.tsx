@@ -1,40 +1,63 @@
 import { motion } from "framer-motion";
 import { siteConfig } from "@/data/config";
+import { ArrowRight } from "lucide-react";
 
 export const Hero = () => {
   return (
-    <section className="min-h-screen flex items-center justify-center px-6 py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-2xl"
-      >
-        {/* Name */}
-        <h1 className="text-4xl sm:text-5xl font-sans font-semibold mb-8 text-foreground">
-          {siteConfig.name}
-        </h1>
+    <section className="min-h-screen flex items-center px-6 py-24 border-b border-border">
+      <div className="container mx-auto">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-4xl"
+        >
+          {/* Role/Tag - Super Swiss */}
+          <div className="mb-8 flex items-center gap-4">
+            <div className="w-12 h-1 bg-accent"></div>
+            <span className="font-mono uppercase tracking-widest text-sm text-accent font-bold">
+              Marketing Strategist & Growth Lead
+            </span>
+          </div>
 
-        {/* Bio/Introduction */}
-        <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
-          <p>
-            I'm a <span className="text-foreground underline decoration-accent/30 underline-offset-4">marketing strategist</span> and{" "}
-            <span className="text-foreground underline decoration-accent/30 underline-offset-4">growth lead</span>. 
-            {" "}{siteConfig.tagline}
-          </p>
+          {/* Massive Name */}
+          <h1 className="text-6xl sm:text-8xl font-bold tracking-tighter mb-12 text-foreground leading-[0.9]">
+            {siteConfig.name.toUpperCase()}
+            <span className="text-accent">.</span>
+          </h1>
 
-          <p>
-            I've spent the last decade building go-to-market strategies, scaling user acquisition, 
-            and bridging the gap between Web3 innovation and mainstream adoption. I work at the 
-            intersection of traditional marketing expertise and emerging crypto ecosystems.
-          </p>
+          {/* Introduction */}
+          <div className="grid md:grid-cols-[1fr_auto] gap-12 border-l-2 border-border pl-8 md:pl-12">
+            <div className="space-y-8 text-xl md:text-2xl font-medium leading-tight text-muted-foreground max-w-2xl">
+              <p className="text-foreground">
+                {siteConfig.tagline}
+              </p>
+              <p>
+                I've spent the last decade building <span className="text-foreground bg-accent/10 px-1">go-to-market strategies</span>, scaling user acquisition, 
+                and bridging the gap between Web3 innovation and mainstream adoption.
+              </p>
+            </div>
+          </div>
 
-          <p>
-            You can read my <a href="/blog" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">writing</a> or 
-            check out my <a href="/portfolio" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">work</a>.
-          </p>
-        </div>
-      </motion.div>
+          {/* CTAs */}
+          <div className="flex flex-wrap gap-6 mt-16 pl-8 md:pl-12">
+            <a 
+              href="/portfolio" 
+              className="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest hover:text-accent transition-colors"
+            >
+              View Work
+              <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a 
+              href="/blog" 
+              className="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Read Writing
+              <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 };

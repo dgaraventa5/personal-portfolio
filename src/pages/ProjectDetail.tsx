@@ -5,6 +5,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/data/projects";
+import { SEO } from "@/components/SEO";
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -29,6 +30,22 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen">
+      <SEO 
+        title={project.title}
+        description={project.description}
+        openGraph={{
+          title: project.title,
+          description: project.description,
+          url: `https://domgaraventa.com/portfolio/${project.id}`,
+        }}
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          "name": project.title,
+          "description": project.description,
+          "datePublished": project.date
+        }}
+      />
       <Navigation />
       
       <main className="pt-32 pb-24">

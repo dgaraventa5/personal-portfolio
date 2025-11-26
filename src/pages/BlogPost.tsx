@@ -5,6 +5,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { getPostBySlug, blogPosts } from "@/data/posts";
+import { SEO } from "@/components/SEO";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -51,6 +52,27 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen">
+      <SEO 
+        title={post.title}
+        description={post.excerpt}
+        openGraph={{
+          title: post.title,
+          description: post.excerpt,
+          type: "article",
+          url: `https://domgaraventa.com/blog/${post.slug}`,
+        }}
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": post.title,
+          "description": post.excerpt,
+          "datePublished": post.date,
+          "author": {
+            "@type": "Person",
+            "name": "Dom Garaventa"
+          }
+        }}
+      />
       <Navigation />
       
       <main className="pt-32 pb-24">

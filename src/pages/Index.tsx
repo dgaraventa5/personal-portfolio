@@ -10,10 +10,27 @@ import { siteConfig } from "@/data/config";
 import { featuredProjects } from "@/data/projects";
 import { featuredPosts } from "@/data/posts";
 import { Button } from "@/components/ui/button";
+import { SEO } from "@/components/SEO";
 
 const Index = () => {
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="Home"
+        description={siteConfig.description}
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": siteConfig.name,
+          "url": "https://domgaraventa.com",
+          "sameAs": siteConfig.socialLinks.map(link => link.url),
+          "jobTitle": "Marketing & Growth Professional",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Friday"
+          }
+        }}
+      />
       <Navigation />
       
       <Hero />

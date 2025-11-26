@@ -6,6 +6,7 @@ import { BlogPostCard } from "@/components/BlogPostCard";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { blogPosts, getPostsByCategory, featuredPosts } from "@/data/posts";
 import { blogCategories } from "@/data/categories";
+import { SEO } from "@/components/SEO";
 
 const Blog = () => {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -15,6 +16,15 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="Blog"
+        description="Thoughts on marketing, growth, crypto, and building Friday."
+        openGraph={{
+          title: "Blog | Dom Garaventa",
+          description: "Thoughts on marketing, growth, crypto, and building Friday.",
+          url: "https://domgaraventa.com/blog",
+        }}
+      />
       <Navigation />
       
       <main className="pt-32 pb-24">

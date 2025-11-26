@@ -2,79 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design system - refined editorial dark aesthetic */
+/* Design system - Swiss & Sharp Minimalist */
 
 @layer base {
   :root {
-    /* Dark mode primary colors */
-    --background: 220 20% 4%;
-    --foreground: 0 0% 96%;
+    /* Dark mode default */
+    --background: 0 0% 2%; /* #050505 */
+    --foreground: 0 0% 100%; /* #FFFFFF */
 
-    --card: 220 18% 8%;
-    --card-foreground: 0 0% 96%;
+    --card: 0 0% 2%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 220 18% 8%;
-    --popover-foreground: 0 0% 96%;
+    --popover: 0 0% 2%;
+    --popover-foreground: 0 0% 100%;
 
-    /* Electric blue accent */
-    --primary: 217 91% 60%;
+    /* International Blue Accent */
+    --primary: 215 100% 34%; /* #0047AB */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 16% 12%;
-    --secondary-foreground: 0 0% 96%;
+    --secondary: 0 0% 10%; /* #1A1A1A */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 220 16% 12%;
-    --muted-foreground: 220 10% 60%;
+    --muted: 0 0% 10%; /* #1A1A1A */
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 217 91% 60%;
+    --accent: 215 100% 34%; /* #0047AB */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 16% 16%;
-    --input: 220 16% 16%;
-    --ring: 217 91% 60%;
+    --border: 0 0% 20%; /* #333333 */
+    --input: 0 0% 20%;
+    --ring: 215 100% 34%;
 
-    --radius: 0.75rem;
-
-    /* Custom design tokens */
-    --grain-opacity: 0.03;
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --shadow-elegant: 0 10px 30px -10px hsl(217 91% 60% / 0.3);
-    --shadow-lift: 0 20px 40px -15px hsl(217 91% 60% / 0.4);
+    --radius: 0px;
   }
 
   .light {
-    --background: 0 0% 98%;
-    --foreground: 220 20% 10%;
+    --background: 0 0% 100%; /* #FFFFFF */
+    --foreground: 0 0% 2%; /* #050505 */
 
     --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
+    --card-foreground: 0 0% 2%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
+    --popover-foreground: 0 0% 2%;
 
-    --primary: 217 91% 60%;
+    /* International Blue Accent */
+    --primary: 215 100% 34%; /* #0047AB */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 20% 10%;
+    --secondary: 0 0% 96%; /* #F5F5F5 */
+    --secondary-foreground: 0 0% 2%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 10% 40%;
+    --muted: 0 0% 96%; /* #F5F5F5 */
+    --muted-foreground: 0 0% 40%;
 
-    --accent: 217 91% 60%;
+    --accent: 215 100% 34%; /* #0047AB */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 14% 88%;
-    --input: 220 14% 88%;
-    --ring: 217 91% 60%;
-
-    --grain-opacity: 0.02;
+    --border: 0 0% 90%; /* #E5E5E5 */
+    --input: 0 0% 90%;
+    --ring: 215 100% 34%;
   }
 }
 
@@ -86,25 +79,14 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  }
-
-  /* Grain texture overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: var(--grain-opacity);
-    z-index: 9999;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    letter-spacing: -0.01em; /* Slight tightening globally */
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.03em; /* Tight Swiss tracking for headings */
   }
 
   /* Smooth scrolling */
@@ -125,35 +107,17 @@
 }
 
 @layer components {
-  /* Gradient text effect */
-  .gradient-text {
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(217 91% 70%));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradient-shift 8s ease infinite;
-  }
-
-  @keyframes gradient-shift {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
   /* Article content styling */
   .article-content {
     @apply max-w-3xl mx-auto;
   }
 
   .article-content h2 {
-    @apply text-3xl font-semibold mt-12 mb-6;
+    @apply text-3xl font-bold mt-12 mb-6 tracking-tight;
   }
 
   .article-content h3 {
-    @apply text-2xl font-semibold mt-8 mb-4;
+    @apply text-2xl font-bold mt-8 mb-4 tracking-tight;
   }
 
   .article-content p {
@@ -173,67 +137,35 @@
   }
 
   .article-content code {
-    @apply bg-secondary px-1.5 py-0.5 rounded text-sm font-mono;
+    @apply bg-secondary px-1.5 py-0.5 text-sm font-mono;
   }
 
   .article-content pre {
-    @apply bg-secondary p-6 rounded-xl overflow-x-auto my-8;
+    @apply bg-secondary p-6 overflow-x-auto my-8 border border-border;
   }
 
   .article-content img {
-    @apply max-w-full rounded-xl my-8;
+    @apply max-w-full my-8 border border-border;
   }
 
   .article-content a {
-    @apply text-accent hover:underline;
+    @apply text-accent hover:underline font-medium;
   }
 }
 
 @layer utilities {
-  /* Animation utilities */
-  .animate-fade-in {
-    animation: fade-in 0.5s ease-out;
+  /* Sharp utilities */
+  .sharp-shadow {
+    box-shadow: 4px 4px 0 0 hsl(var(--border));
+  }
+  
+  .sharp-hover {
+    transition: transform 0.1s ease-in-out;
   }
 
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-slide-in-right {
-    animation: slide-in-right 0.5s ease-out;
-  }
-
-  @keyframes slide-in-right {
-    from {
-      opacity: 0;
-      transform: translateX(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  /* Hover utilities */
-  .hover-lift {
-    transition: var(--transition-smooth);
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lift);
-  }
-
-  /* Backdrop blur utility */
-  .backdrop-blur-nav {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+  .sharp-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 0 hsl(var(--accent));
+    border-color: hsl(var(--accent));
   }
 }

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const location = useLocation();
 
   useEffect(() => {
@@ -37,44 +37,35 @@ export const Navigation = () => {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-background/80 backdrop-blur-nav border-b border-border" : "bg-transparent"
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+          isScrolled ? "bg-background border-b border-border" : "bg-transparent"
         }`}
       >
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16 lg:h-20">
-            <Link to="/" className="font-sans text-xl lg:text-2xl font-semibold hover:text-accent transition-colors">
+        <div className="container mx-auto px-6">
+          <div className="flex items-center justify-between h-20">
+            <Link to="/" className="font-sans text-xl font-bold tracking-tighter uppercase hover:text-accent transition-colors">
               {siteConfig.name}
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-12">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-sm font-medium transition-colors relative py-2 ${
-                    isActive(link.path) ? "text-accent" : "text-foreground hover:text-accent"
+                  className={`text-sm font-bold uppercase tracking-widest transition-colors ${
+                    isActive(link.path) ? "text-accent" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {link.name}
-                  {isActive(link.path) && (
-                    <motion.div
-                      layoutId="activeNav"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
                 </Link>
               ))}
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="ml-2"
+                className="ml-2 rounded-none hover:bg-secondary"
               >
                 {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               </Button>
@@ -86,6 +77,7 @@ export const Navigation = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="rounded-none hover:bg-secondary"
               >
                 {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               </Button>
@@ -93,13 +85,14 @@ export const Navigation = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="rounded-none hover:bg-secondary"
               >
                 {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </Button>
             </div>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -108,20 +101,21 @@ export const Navigation = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-background md:hidden"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 bg-background md:hidden pt-20"
           >
-            <div className="flex flex-col items-center justify-center h-full gap-8">
+            <div className="flex flex-col items-start px-6 gap-8 pt-12">
               {navLinks.map((link, index) => (
                 <motion.div
                   key={link.path}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
                 >
                   <Link
                     to={link.path}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`text-3xl font-sans font-semibold ${
+                    className={`text-4xl font-sans font-bold tracking-tighter uppercase ${
                       isActive(link.path) ? "text-accent" : "text-foreground"
                     }`}
                   >

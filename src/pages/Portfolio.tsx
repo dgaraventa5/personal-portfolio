@@ -6,6 +6,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { projects, getProjectsByCategory } from "@/data/projects";
 import { projectCategories } from "@/data/categories";
+import { SEO } from "@/components/SEO";
 
 const Portfolio = () => {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -13,6 +14,15 @@ const Portfolio = () => {
 
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="Portfolio"
+        description="A collection of projects spanning marketing, growth, web3, and side projects."
+        openGraph={{
+          title: "Portfolio | Dom Garaventa",
+          description: "A collection of projects spanning marketing, growth, web3, and side projects.",
+          url: "https://domgaraventa.com/portfolio",
+        }}
+      />
       <Navigation />
       
       <main className="pt-32 pb-24">
