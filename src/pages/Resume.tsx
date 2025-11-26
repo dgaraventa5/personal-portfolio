@@ -18,7 +18,7 @@ const Resume = () => {
             className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
             <div>
-              <h1 className="text-5xl lg:text-6xl font-serif font-semibold mb-3">
+              <h1 className="text-5xl lg:text-6xl font-sans font-semibold mb-3">
                 Resume
               </h1>
               <p className="text-sm text-muted-foreground">

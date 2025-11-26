@@ -11,7 +11,7 @@ const NotFound = () => {
         animate={{ opacity: 1, y: 0 }}
         className="text-center px-4"
       >
-        <h1 className="text-8xl lg:text-9xl font-serif font-bold mb-4 gradient-text">
+        <h1 className="text-8xl lg:text-9xl font-sans font-bold mb-4 gradient-text">
           404
         </h1>
         <p className="text-2xl lg:text-3xl mb-2 text-foreground">Page not found</p>

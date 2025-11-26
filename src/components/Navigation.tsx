@@ -48,7 +48,7 @@ export const Navigation = () => {
       >
         <div className="container mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16 lg:h-20">
-            <Link to="/" className="font-serif text-xl lg:text-2xl font-semibold hover:text-accent transition-colors">
+            <Link to="/" className="font-sans text-xl lg:text-2xl font-semibold hover:text-accent transition-colors">
               {siteConfig.name}
             </Link>
 
@@ -123,7 +123,7 @@ export const Navigation = () => {
                   <Link
                     to={link.path}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`text-3xl font-serif font-semibold ${
+                    className={`text-3xl font-sans font-semibold ${
                       isActive(link.path) ? "text-accent" : "text-foreground"
                     }`}
                   >

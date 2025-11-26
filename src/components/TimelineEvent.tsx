@@ -50,7 +50,7 @@ export const TimelineEvent = ({ event, index }: TimelineEventProps) => {
           </div>
         </div>
 
-        <h3 className="text-xl font-serif font-semibold mb-3">{event.title}</h3>
+        <h3 className="text-xl font-sans font-semibold mb-3">{event.title}</h3>
         
         <p className="text-muted-foreground mb-4">{event.description}</p>
 

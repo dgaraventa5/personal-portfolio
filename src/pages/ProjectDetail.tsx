@@ -18,7 +18,7 @@ const ProjectDetail = () => {
   const renderContent = (markdown: string) => {
     return markdown.split('\n').map((line, index) => {
       if (line.startsWith('## ')) {
-        return <h2 key={index} className="text-3xl font-serif font-semibold mt-12 mb-6">{line.slice(3)}</h2>;
+        return <h2 key={index} className="text-3xl font-sans font-semibold mt-12 mb-6">{line.slice(3)}</h2>;
       }
       if (line.trim() === '') {
         return <div key={index} className="h-4" />;
@@ -51,7 +51,7 @@ const ProjectDetail = () => {
               </div>
             </div>
 
-            <h1 className="text-4xl lg:text-5xl font-serif font-semibold mb-6">
+            <h1 className="text-4xl lg:text-5xl font-sans font-semibold mb-6">
               {project.title}
             </h1>
 
