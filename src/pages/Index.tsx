@@ -18,34 +18,6 @@ const Index = () => {
       
       <Hero />
 
-      {/* About Snippet */}
-      <section id="about-section" className="py-24">
-        <div className="container mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-4xl mx-auto text-center"
-          >
-            <p className="text-xl lg:text-2xl text-muted-foreground mb-8 leading-relaxed">
-              I'm a marketing and growth professional who loves solving hard problems at the
-              intersection of strategy, data, and creativity. Currently exploring the wild world of
-              web3 while building{" "}
-              <Link to="/portfolio/friday" className="text-accent hover:underline">
-                Friday
-              </Link>
-              .
-            </p>
-            <Link to="/lore">
-              <Button variant="outline" className="group">
-                Learn more about me
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
       {/* Featured Work */}
       <section className="py-24 bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6">
