@@ -37,7 +37,7 @@ export const BlogPostCard = ({ post, featured = false, index = 0 }: BlogPostCard
               </div>
               
               <div className="flex flex-col justify-center">
-                <h3 className="text-2xl lg:text-3xl font-serif font-semibold mb-3 group-hover:text-accent transition-colors">
+                <h3 className="text-2xl lg:text-3xl font-sans font-semibold mb-3 group-hover:text-accent transition-colors">
                   {post.title}
                 </h3>
                 
@@ -75,7 +75,7 @@ export const BlogPostCard = ({ post, featured = false, index = 0 }: BlogPostCard
     >
       <Link to={`/blog/${post.slug}`}>
         <Card className="group hover-lift border border-border bg-card p-6">
-          <h3 className="text-xl lg:text-2xl font-serif font-semibold mb-3 group-hover:text-accent transition-colors">
+          <h3 className="text-xl lg:text-2xl font-sans font-semibold mb-3 group-hover:text-accent transition-colors">
             {post.title}
           </h3>
           

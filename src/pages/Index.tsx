@@ -54,7 +54,7 @@ const Index = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-4xl lg:text-5xl font-serif font-semibold"
+              className="text-4xl lg:text-5xl font-sans font-semibold"
             >
               Featured Work
             </motion.h2>
@@ -91,7 +91,7 @@ const Index = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-4xl lg:text-5xl font-serif font-semibold"
+              className="text-4xl lg:text-5xl font-sans font-semibold"
             >
               Latest Posts
             </motion.h2>

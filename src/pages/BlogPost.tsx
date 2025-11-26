@@ -27,13 +27,13 @@ const BlogPost = () => {
     return markdown.split('\n').map((line, index) => {
       // Headings
       if (line.startsWith('# ')) {
-        return <h1 key={index} className="text-4xl font-serif font-semibold mt-8 mb-4">{line.slice(2)}</h1>;
+        return <h1 key={index} className="text-4xl font-sans font-semibold mt-8 mb-4">{line.slice(2)}</h1>;
       }
       if (line.startsWith('## ')) {
-        return <h2 key={index} className="text-3xl font-serif font-semibold mt-12 mb-6">{line.slice(3)}</h2>;
+        return <h2 key={index} className="text-3xl font-sans font-semibold mt-12 mb-6">{line.slice(3)}</h2>;
       }
       if (line.startsWith('### ')) {
-        return <h3 key={index} className="text-2xl font-serif font-semibold mt-8 mb-4">{line.slice(4)}</h3>;
+        return <h3 key={index} className="text-2xl font-sans font-semibold mt-8 mb-4">{line.slice(4)}</h3>;
       }
       
       // Bold text
@@ -67,7 +67,7 @@ const BlogPost = () => {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-3xl mx-auto"
           >
-            <h1 className="text-4xl lg:text-5xl font-serif font-semibold mb-6">
+            <h1 className="text-4xl lg:text-5xl font-sans font-semibold mb-6">
               {post.title}
             </h1>
 

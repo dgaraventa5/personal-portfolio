@@ -22,7 +22,7 @@ const Portfolio = () => {
             animate={{ opacity: 1, y: 0 }}
             className="mb-12"
           >
-            <h1 className="text-5xl lg:text-6xl font-serif font-semibold mb-6">
+            <h1 className="text-5xl lg:text-6xl font-sans font-semibold mb-6">
               Portfolio
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl">
