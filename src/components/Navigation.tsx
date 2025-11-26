@@ -24,10 +24,9 @@ export const Navigation = () => {
   }, [theme]);
 
   const navLinks = [
-    { name: "Home", path: "/" },
     { name: "Portfolio", path: "/portfolio" },
-    { name: "Blog", path: "/blog" },
     { name: "Lore", path: "/lore" },
+    { name: "Blog", path: "/blog" },
   ];
 
   const isActive = (path: string) => {
