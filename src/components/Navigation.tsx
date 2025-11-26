@@ -27,7 +27,6 @@ export const Navigation = () => {
     { name: "Home", path: "/" },
     { name: "Portfolio", path: "/portfolio" },
     { name: "Lore", path: "/lore" },
-    { name: "Resume", path: "/resume" },
     { name: "Blog", path: "/blog" },
   ];
 
