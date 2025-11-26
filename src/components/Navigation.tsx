@@ -26,8 +26,8 @@ export const Navigation = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Portfolio", path: "/portfolio" },
-    { name: "Lore", path: "/lore" },
     { name: "Blog", path: "/blog" },
+    { name: "Lore", path: "/lore" },
   ];
 
   const isActive = (path: string) => {
