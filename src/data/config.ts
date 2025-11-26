@@ -9,17 +9,17 @@ export const siteConfig: SiteConfig = {
   socialLinks: [
     {
       platform: "Twitter",
-      url: "https://twitter.com/yourhandle",
+      url: "https://twitter.com/dom_garaventa",
       icon: "Twitter"
     },
     {
       platform: "LinkedIn",
-      url: "https://linkedin.com/in/yourprofile",
+      url: "https://www.linkedin.com/in/domgaraventa/",
       icon: "Linkedin"
     },
     {
       platform: "GitHub",
-      url: "https://github.com/yourusername",
+      url: "https://github.com/dgaraventa5",
       icon: "Github"
     }
   ]
