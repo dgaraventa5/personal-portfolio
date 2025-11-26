@@ -11,7 +11,7 @@ export const Hero = () => {
         className="max-w-2xl"
       >
         {/* Name */}
-        <h1 className="text-4xl sm:text-5xl font-serif font-semibold mb-8 text-foreground">
+        <h1 className="text-4xl sm:text-5xl font-sans font-semibold mb-8 text-foreground">
           {siteConfig.name}
         </h1>
 
