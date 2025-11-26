@@ -1,72 +1,41 @@
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import { siteConfig } from "@/data/config";
-import headshot from "@/assets/headshot.jpeg";
 
 export const Hero = () => {
   return (
-    <section className="min-h-screen flex items-center relative px-6 sm:px-12 lg:px-16 xl:px-24 py-24">
-      <div className="w-full max-w-7xl mx-auto">
-        {/* Main Content */}
-        <div className="grid grid-cols-1 gap-12 items-end">
-          {/* Text Content */}
-          <div className="max-w-4xl">
-            {/* Large Description */}
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-light leading-tight mb-12 text-foreground"
-            >
-              {siteConfig.tagline}
-            </motion.h1>
-
-            {/* Roles and Experience */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-              className="flex flex-wrap items-center gap-2 text-lg sm:text-xl text-muted-foreground"
-            >
-              <span className="font-medium text-foreground">Marketing Strategist</span>
-              <span className="text-muted-foreground/40">and</span>
-              <span className="font-medium text-foreground">Growth Lead</span>
-              <span className="text-muted-foreground/60">,</span>
-              <span>building at the intersection of Web3 and traditional marketing</span>
-            </motion.div>
-          </div>
-
-          {/* Headshot - Bottom Right */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="flex justify-end"
-          >
-            <div className="relative w-64 h-80 sm:w-72 sm:h-96 lg:w-80 lg:h-[28rem] overflow-hidden">
-              <img
-                src={headshot}
-                alt={siteConfig.name}
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
+    <section className="min-h-screen flex items-center justify-center px-6 py-24">
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="max-w-2xl"
       >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-        >
-          <ChevronDown className="h-6 w-6 text-muted-foreground" />
-        </motion.div>
+        {/* Name */}
+        <h1 className="text-4xl sm:text-5xl font-serif font-semibold mb-8 text-foreground">
+          {siteConfig.name}
+        </h1>
+
+        {/* Bio/Introduction */}
+        <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
+          <p>
+            I'm a <span className="text-foreground underline decoration-accent/30 underline-offset-4">marketing strategist</span> and{" "}
+            <span className="text-foreground underline decoration-accent/30 underline-offset-4">growth lead</span>. 
+            {" "}{siteConfig.tagline}
+          </p>
+
+          <p>
+            I've spent the last decade building go-to-market strategies, scaling user acquisition, 
+            and bridging the gap between Web3 innovation and mainstream adoption. I work at the 
+            intersection of traditional marketing expertise and emerging crypto ecosystems.
+          </p>
+
+          <p>
+            You can read my <a href="/blog" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">writing</a>, 
+            check out my <a href="/portfolio" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">work</a>, 
+            or view my <a href="/resume" className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">resume</a>. 
+            {" "}<a href={`mailto:${siteConfig.email}`} className="text-foreground underline decoration-accent underline-offset-4 hover:decoration-accent/60 transition-colors">Reach out</a> if you'd like to connect.
+          </p>
+        </div>
       </motion.div>
     </section>
   );
