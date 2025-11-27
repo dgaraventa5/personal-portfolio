@@ -1,22 +1,21 @@
 import { motion } from "framer-motion";
 import { siteConfig } from "@/data/config";
 import { ArrowRight } from "lucide-react";
-
 export const Hero = () => {
-  return (
-    <section className="min-h-screen flex items-center px-6 py-24 border-b border-border">
+  return <section className="min-h-screen flex items-center px-6 py-24 border-b border-border">
       <div className="container mx-auto">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-4xl"
-        >
+        <motion.div initial={{
+        opacity: 0
+      }} animate={{
+        opacity: 1
+      }} transition={{
+        duration: 0.5
+      }} className="max-w-4xl">
           {/* Role/Tag - Super Swiss */}
           <div className="mb-8 flex items-center gap-4">
             <div className="w-12 h-1 bg-accent"></div>
             <span className="font-mono uppercase tracking-widest text-sm text-accent font-bold">
-              Marketing Strategist & Growth Lead
+              Growth | Marketing | Strategy          
             </span>
           </div>
 
@@ -41,23 +40,16 @@ export const Hero = () => {
 
           {/* CTAs */}
           <div className="flex flex-wrap gap-6 mt-16 pl-8 md:pl-12">
-            <a 
-              href="/portfolio" 
-              className="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest hover:text-accent transition-colors"
-            >
+            <a href="/portfolio" className="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest hover:text-accent transition-colors">
               View Work
               <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </a>
-            <a 
-              href="/blog" 
-              className="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
-            >
+            <a href="/blog" className="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors">
               Read Writing
               <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </a>
           </div>
         </motion.div>
       </div>
-    </section>
-  );
+    </section>;
 };
