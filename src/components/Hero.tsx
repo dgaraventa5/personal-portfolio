@@ -32,7 +32,7 @@ export const Hero = () => {
                 {siteConfig.tagline}
               </p>
               <p>
-                I've spent the last decade building <span className="text-foreground bg-accent/10 px-1">go-to-market strategies</span>, scaling user acquisition, 
+                I've spent the last decade crafting <span className="text-foreground bg-accent/10 px-1">go-to-market strategies</span>, scaling user acquisition, 
                 and bridging the gap between Web3 innovation and mainstream adoption.
               </p>
             </div>
