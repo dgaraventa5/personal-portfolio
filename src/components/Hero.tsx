@@ -45,7 +45,7 @@ export const Hero = () => {
                 </p>
                 <p>
                   I've spent the last decade crafting go-to-market strategies, scaling user acquisition, 
-                  and bridging the gap between Web3 innovation and mainstream adoption.
+                  and building world-class marketing teams.
                 </p>
               </div>
             </div>
