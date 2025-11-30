@@ -33,7 +33,7 @@ export const Hero = () => {
               <img 
                 src={domHeadshot} 
                 alt="Dom Garaventa headshot" 
-                className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-full object-cover border-2 border-border"
+                className="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-cover border-2 border-border"
               />
             </div>
             
