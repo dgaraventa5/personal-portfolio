@@ -32,8 +32,7 @@ const Lore = () => {
               The Story So Far
             </h1>
             <p className="text-xl text-muted-foreground">
-              A timeline of the journey - the roles, the pivots, the lessons, and the moments that
-              shaped everything. Still writing this story, one chapter at a time.
+              Started as a performance marketer, evolved into a full-stack growth leader, now building and leading marketing teams at the frontier of crypto.
             </p>
           </motion.div>
 
