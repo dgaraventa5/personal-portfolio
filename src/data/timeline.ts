@@ -6,7 +6,7 @@ export const timelineEvents: TimelineEvent[] = [
     year: 2024,
     month: 12,
     title: "Head of Growth Marketing & Product Marketing at Uniswap Labs",
-    description: "Promoted to lead growth marketing and product marketing at Uniswap Labs. I now oversee GTM strategy and execution across the full Uniswap portfolio: Apps, API, Unichain, and Protocols.\n\nThis role sits at the intersection of brand, product, and growth. I own everything from positioning and launches to acquisition and retention, partnering closely with Product, Engineering, and Comms to drive adoption across a suite of products serving millions of users.",
+    description: "Promoted to lead growth marketing and product marketing at Uniswap Labs. I now oversee GTM strategy and execution across the full Uniswap portfolio: Apps, API, Unichain, and Protocols.\n\nThis role sits at the intersection of brand, product, and growth. I own everything from positioning and launches to acquisition and retention.\n\nI partner closely with Product, Engineering, and Comms to drive adoption across a suite of products serving millions of users.",
     type: "career",
     tags: ["Leadership", "Web3", "DeFi", "Growth"]
   },
@@ -33,7 +33,7 @@ export const timelineEvents: TimelineEvent[] = [
     year: 2022,
     month: 2,
     title: "Product Marketing Lead, Acquisition at Dapper Labs",
-    description: "Joined Dapper Labs to fuel new user growth across their sports products: NBA Top Shot and NFL All Day. At the time, the NFT market was red hot, and Top Shot was a category leader. I started as an IC, a mix between a PMM and a growth marketer, leading GTM strategy for the upcoming NBA season and the Marketplace pod.\n\nI also led channel execution on paid media across Dapper Sports. After some early wins, my scope quickly evolved into building a small growth pod across paid, lifecycle, and onboarding.\n\nHighlights: launched the 'Refer A Friend' referral channel on NBA Top Shot, and led strategy for a seven-figure media buy with the NFL for NFL All Day.",
+    description: "Joined Dapper Labs to fuel new user growth across their sports products: NBA Top Shot and NFL All Day. At the time, the NFT market was red hot, and Top Shot was a category leader.\n\nI started as an IC, a mix between a PMM and a growth marketer, leading GTM strategy for the upcoming NBA season and the Marketplace pod.\n\nI also led channel execution on paid media across Dapper Sports. After some early wins, my scope quickly evolved into building a small growth pod across paid, lifecycle, and onboarding.\n\nHighlights: launched the 'Refer A Friend' referral channel on NBA Top Shot, and led strategy for a seven-figure media buy with the NFL for NFL All Day.",
     type: "career",
     tags: ["Web3", "NFT", "Growth", "Performance Marketing"]
   },
@@ -42,7 +42,7 @@ export const timelineEvents: TimelineEvent[] = [
     year: 2020,
     month: 4,
     title: "Senior User Acquisition Manager at Electronic Arts",
-    description: "When I heard EA was starting a new Mobile Growth team, I raised my hand to join as the 2nd member underneath our new Director of UA. Early on I was the sole IC, managing paid campaigns across all titles we supported. This gave me significant exposure to building out strategy and infrastructure from scratch.\n\nBy the end of my time at EA, I helped grow the Mobile Growth team to 20+ members across UA, creative, and data. Led UA for EA Sports titles like FIFA Mobile and Madden Mobile. But I'd been feeling the pull toward the startup world—smaller teams, faster pace, more ownership.",
+    description: "When I heard EA was starting a new Mobile Growth team, I raised my hand to join as the 2nd member underneath our new Director of UA. Early on I was the sole IC, managing paid campaigns across all titles we supported. This gave me significant exposure to building out strategy and infrastructure from scratch.\n\nBy the end of my time at EA, I helped grow the Mobile Growth team to 20+ members across UA, creative, and data. Led UA for EA Sports titles like FIFA Mobile and Madden Mobile.\n\nBut I'd been feeling the pull toward the startup world—smaller teams, faster pace, more ownership.",
     type: "career",
     tags: ["Gaming", "Mobile", "Growth", "Leadership"]
   },
@@ -51,7 +51,7 @@ export const timelineEvents: TimelineEvent[] = [
     year: 2019,
     month: 4,
     title: "Joined Reforge",
-    description: "Completed the Growth Series in-person in SF with an old co-worker from Fetch, after religiously reading Brian Balfour and Andrew Chen's blog content.\n\nReforge helped me level up from thinking like a paid UA manager to thinking like a growth leader. I started to understand loops, flywheels, and how acquisition fits into the broader product and business strategy. As someone without a degree from a top-tier university, I view their programs as my version of an MBA. I credit much of my transition from IC to manager to what I learned there.",
+    description: "Completed the Growth Series in-person in SF with an old co-worker from Fetch, after religiously reading Brian Balfour and Andrew Chen's blog content.\n\nReforge helped me level up from thinking like a paid UA manager to thinking like a growth leader. I started to understand loops, flywheels, and how acquisition fits into the broader product and business strategy.\n\nAs someone without a degree from a top-tier university, I view their programs as my version of an MBA. I credit much of my transition from IC to manager to what I learned there.",
     type: "milestone",
     tags: ["Education", "Growth"]
   },
@@ -96,7 +96,7 @@ export const timelineEvents: TimelineEvent[] = [
     year: 2016,
     month: 6,
     title: "Coding Bootcamp at Coding Dojo",
-    description: "Attended Coding Dojo, a 14-week coding bootcamp, to learn web development. Honed my skills on the basics (HTML, CSS, SQL), practiced writing algorithms in JavaScript, and learned to build web apps in LAMP, Ruby, and React. Graduated with Triple Black Belt Honors. Hi-ya.\n\nEnjoyed the experience, but ultimately didn't feel a deep passion for entry-level SWE roles. I remained passionate about marketing and wanted a role where I could shape strategy and make key decisions. It was a tough decision to pivot back, but I trusted my gut.",
+    description: "Attended Coding Dojo, a 14-week coding bootcamp, to learn web development. Honed my skills on the basics (HTML, CSS, SQL), practiced writing algorithms in JavaScript, and learned to build web apps in LAMP, Ruby, and React. Graduated with Triple Black Belt Honors. Hi-ya.\n\nEnjoyed the experience, but ultimately didn't feel a deep passion for entry-level SWE roles. I remained passionate about marketing and wanted a role where I could shape strategy and make key decisions.\n\nIt was a tough decision to pivot back, but I trusted my gut.",
     type: "education",
     tags: ["Education", "Engineering"]
   },

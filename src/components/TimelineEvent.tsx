@@ -52,7 +52,7 @@ export const TimelineEvent = ({ event, index }: TimelineEventProps) => {
 
         <h3 className="text-xl font-sans font-semibold mb-3">{event.title}</h3>
         
-        <p className="text-muted-foreground mb-4">{event.description}</p>
+        <p className="text-muted-foreground mb-4 whitespace-pre-line">{event.description}</p>
 
         {event.tags.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4">
