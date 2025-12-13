@@ -8,7 +8,7 @@ export const timelineEvents: TimelineEvent[] = [
     title: "Head of Growth Marketing & Product Marketing at Uniswap Labs",
     description: "Promoted to lead growth marketing and product marketing at Uniswap Labs. I now oversee GTM strategy and execution across the full Uniswap portfolio: Apps, API, Unichain, and Protocols.\n\nThis role sits at the intersection of brand, product, and growth. I own everything from positioning and launches to acquisition and retention.\n\nI partner closely with Product, Engineering, and Comms to drive adoption across a suite of products serving millions of users.",
     type: "career",
-    tags: ["Leadership", "Web3", "DeFi", "Growth"]
+    tags: ["Leadership", "Crypto", "DeFi", "Growth"]
   },
   {
     id: "2023-uniswap-senior",
@@ -17,7 +17,7 @@ export const timelineEvents: TimelineEvent[] = [
     title: "Senior Manager, Growth Marketing at Uniswap Labs",
     description: "Joined Uniswap to lead growth marketing strategy and execution across Consumer Apps. This was my second chapter in crypto, this time in DeFi on Ethereum.\n\nSome highlights: launched the Uniswap Wallet on Android and Extension, led GTM for our first integrated campaign ('Swap Smarter'), and built out our martech data stack including attribution and pLTV modeling.\n\nI also started building the marketing team, hiring a growth marketer, SEO content marketer, and lead product marketer. Went from inheriting a function to shaping a team.",
     type: "career",
-    tags: ["Web3", "DeFi", "Growth", "Product Marketing"]
+    tags: ["Crypto", "DeFi", "Growth", "Product Marketing"]
   },
   {
     id: "2022-dapper-lead",
@@ -26,7 +26,7 @@ export const timelineEvents: TimelineEvent[] = [
     title: "Marketing Team Lead at Dapper Labs",
     description: "Managed an 8-person team responsible for strategy and execution across all marketing disciplines: product marketing, GTM, social, performance marketing, brand media, CRM, growth, and affiliates.\n\nCulminated in co-leading strategy for NBA Top Shot alongside my Product Lead, including the Redemptions campaign, an interactive product experience designed to drive engagement during the 2023 NBA Playoffs.\n\nOther highlights: led GTM strategy for the NBA Top Shot app launch, shipped Pack Gifting (a referral feature) on NFL All Day, and created a portfolio-wide affiliate program to grow the creator ecosystem and increase UGC across social.",
     type: "career",
-    tags: ["Leadership", "Web3", "NFT", "Growth"]
+    tags: ["Leadership", "Crypto", "NFT", "Growth"]
   },
   {
     id: "2022-dapper-pmm",
@@ -35,7 +35,7 @@ export const timelineEvents: TimelineEvent[] = [
     title: "Product Marketing Lead, Acquisition at Dapper Labs",
     description: "Joined Dapper Labs to fuel new user growth across their sports products: NBA Top Shot and NFL All Day. At the time, the NFT market was red hot, and Top Shot was a category leader.\n\nI started as an IC, a mix between a PMM and a growth marketer, leading GTM strategy for the upcoming NBA season and the Marketplace pod.\n\nI also led channel execution on paid media across Dapper Sports. After some early wins, my scope quickly evolved into building a small growth pod across paid, lifecycle, and onboarding.\n\nHighlights: launched the 'Refer A Friend' referral channel on NBA Top Shot, and led strategy for a seven-figure media buy with the NFL for NFL All Day.",
     type: "career",
-    tags: ["Web3", "NFT", "Growth", "Performance Marketing"]
+    tags: ["Crypto", "NFT", "Growth", "Performance Marketing"]
   },
   {
     id: "2020-ea-senior",
