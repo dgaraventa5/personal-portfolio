@@ -112,6 +112,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     id: "2014-graduation",
     year: 2014,
+    month: 12,
     title: "Graduated from SJSU",
     description: "Received a B.S. in Marketing with Cum Laude Honors.",
     type: "education",
