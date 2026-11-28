@@ -7,7 +7,7 @@ interface Props {
 
 const { design } = Astro.props;
 const path = Astro.url.pathname;
-const swap = (id: DesignId) => path.replace(/^\/preview\/[abc]/, `/preview/${id}`);
+const swap = (id: DesignId) => path.replace(/^\/preview\/[def]/, `/preview/${id}`);
 ---
 
 <nav class="preview-bar" aria-label="Design preview switcher">

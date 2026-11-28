@@ -1,4 +1,4 @@
-export type DesignId = 'a' | 'b' | 'c';
+export type DesignId = 'd' | 'e' | 'f';
 export type Theme = 'light' | 'dark';
 
 export interface Design {
@@ -9,63 +9,73 @@ export interface Design {
   oneLiner: string;
   rationale: string;
   signals: string;
+  accent: string;
   fonts: string[];
   palette: { name: string; value: string }[];
 }
 
 export const designs: Record<DesignId, Design> = {
-  a: {
-    id: 'a',
-    name: 'Index',
-    base: '/preview/a',
-    defaultTheme: 'dark',
-    oneLiner: 'The current Swiss system, elevated into a numbered catalogue.',
-    rationale:
-      'An elevated take on the existing Swiss system, organized like a museum catalogue or an annual-report index. Everything is numbered and hung on a visible 12-column grid; Geist is used at real scale contrast (an enormous name against small, exact mono labels); and International Blue becomes a solid field and a duotone portrait instead of thin text that fails contrast on black. It keeps the brand equity Dom already has (black, blue, Geist, zero radius) while adding a structure people remember.',
-    signals:
-      'Rigor, operating cadence, and quiet confidence. Reads well to hiring managers, execs, and recruiters who want a growth leader who runs a tight system.',
-    fonts: ['Geist Sans', 'Geist Mono'],
-    palette: [
-      { name: 'Ink', value: '#050505' },
-      { name: 'Paper', value: '#F2F2F0' },
-      { name: 'International Blue', value: '#0047AB' },
-      { name: 'Signal Blue (text on dark)', value: '#6B9BFF' },
-    ],
-  },
-  b: {
-    id: 'b',
-    name: 'Broadsheet',
-    base: '/preview/b',
+  d: {
+    id: 'd',
+    name: 'Manifesto',
+    base: '/preview/d',
     defaultTheme: 'light',
-    oneLiner: 'A warm editorial publication: nameplate, serif headlines, footnotes.',
+    oneLiner: 'Editorial and personal: a serif manifesto over a dense typographic index.',
     rationale:
-      'Treats the site like a well-edited publication rather than a portfolio. A newspaper nameplate and double rules, Instrument Serif headlines, Newsreader body copy with drop caps, pull quotes, footnotes, marginalia, and a faint paper grain. Lore becomes a chronicle, case studies read like features, and the 404 is an erratum. It frames Dom as the person who writes the narrative, which is the core of product marketing, and it breaks hard from the sea of dark developer templates. Light-first, with an evening edition for dark mode.',
+      'The closest to Talia Cotton. The homepage opens on one wide-measure paragraph in Source Serif 4 at its display optical size, set by itself with no buttons. Below it, the rest of the site is a single typographic system: hairline rows with a quiet grotesk label on the left and content on the right. Work, writing, experience and Lore all use that system, and case studies and posts use it too, with each section heading moved into the left column. Hanken Grotesk carries the nav, labels and body, so the serif only shows up where Dom is speaking. There are no cards or images in the chrome.',
     signals:
-      'Taste, narrative, positioning. Speaks to founders, CMOs, and people who read before they hire.',
-    fonts: ['Instrument Serif', 'Newsreader', 'Instrument Sans'],
+      'Taste and judgment first. It reads as someone who edits hard and says things plainly, which is what founders hiring a marketing lead look for.',
+    accent:
+      'Pine green (#2C5A45, lifted to #8FC2A8 in dark) on a barely warm paper. Green is the color of money without being crypto-neon, and it reads like fountain-pen ink. It appears only on hover, focus and footnote markers, so the page stays nearly monochrome.',
+    fonts: ['Source Serif 4 (display + text optical sizes)', 'Hanken Grotesk'],
     palette: [
-      { name: 'Newsprint', value: '#F4F0E8' },
-      { name: 'Ink', value: '#1B1916' },
-      { name: 'Oxblood', value: '#9B2915' },
-      { name: 'Evening', value: '#16130F' },
+      { name: 'Paper', value: '#F6F5F1' },
+      { name: 'Ink', value: '#1A1A18' },
+      { name: 'Pine', value: '#2C5A45' },
+      { name: 'Night', value: '#121312' },
+      { name: 'Pine, night', value: '#8FC2A8' },
     ],
   },
-  c: {
-    id: 'c',
-    name: 'Signal',
-    base: '/preview/c',
+  e: {
+    id: 'e',
+    name: 'Instrument',
+    base: '/preview/e',
     defaultTheme: 'dark',
-    oneLiner: 'Kinetic and crypto-native: dashboards, tickers, and a live career chart.',
+    oneLiner: 'Product-precise: tight Swiss display type and the career as a real instrument.',
     rationale:
-      'Borrows the language of trading terminals and onchain explorers without the clichés: Bricolage Grotesque at compressed widths, JetBrains Mono metadata, one acid-lime signal color on near-black, a ticker band, keyboard shortcuts, and a career swimlane chart drawn from the real Lore data. Case studies open like a dashboard, Lore reads like a changelog with expandable entries, and work can be filtered. Of the three it is the most memorable and the most opinionated, and the copy and motion need restraint so it lands as data fluency rather than hype.',
+      'Grotesk-led and built like a product page, without being a SaaS page. Archivo is set slightly wide (108%) and tight for display, which gives Column-style Swiss authority, and Fragment Mono handles dates and figures. The one artifact sits directly under a two-tone headline: Dom\u2019s career drawn to the month from the real Lore data. You can hover or tab through every role to read its dates, tenure and first line. Everything else is quiet tables on hairline rules: case studies, writing, and a Lore log you can filter by type.',
     signals:
-      'Momentum, data fluency, and native comfort in crypto culture. Lands with growth teams, crypto founders, and peers who find Dom on X.',
-    fonts: ['Bricolage Grotesque', 'JetBrains Mono'],
+      'Operator and builder. It shows data fluency through the data itself, not through dashboard costume, which suits crypto and fintech hiring leaders.',
+    accent:
+      'Cobalt (#2D4AD6, #8D9CFF in dark) on a cool fog or blue-black ground. It is the fintech register (Column, Stripe, Linear) without copying any of them. It marks two things: now (the current role and the today line in the chart) and interaction (hover rails, focus, links).',
+    fonts: ['Archivo (width + weight axes)', 'Fragment Mono'],
     palette: [
-      { name: 'Void', value: '#0B0B0C' },
-      { name: 'Bone', value: '#F1F1EC' },
-      { name: 'Signal Lime', value: '#CBFF4D' },
-      { name: 'Ember', value: '#FF7A45' },
+      { name: 'Fog', value: '#F4F5F7' },
+      { name: 'Ink', value: '#0D1120' },
+      { name: 'Cobalt', value: '#2D4AD6' },
+      { name: 'Blue-black', value: '#0A0B0F' },
+      { name: 'Cobalt, night', value: '#8D9CFF' },
+    ],
+  },
+  f: {
+    id: 'f',
+    name: 'Annotated',
+    base: '/preview/f',
+    defaultTheme: 'light',
+    oneLiner: 'The hybrid: Dom\u2019s voice in the main column, the evidence in the margin.',
+    rationale:
+      'My recommendation. It takes D\u2019s serif manifesto and E\u2019s precision and gives each a job. Newsreader carries Dom\u2019s voice, left-aligned at a wide measure. Every claim in the manifesto has a numbered note, and the notes sit in a margin column behind a single hairline margin rule that runs down every page. The notes hold the facts: dates, titles, team sizes, companies. Under the manifesto, a one-line career track shows five companies since 2017 at true proportion. Case studies and posts keep the same margin for metadata, contents and sidenotes, so the system is the brand. Schibsted Grotesk handles the facts.',
+    signals:
+      'Strategic and specific. Every sentence is backed by a fact, which is the product marketer\u2019s discipline made visible. It also reads well as a personal site for peers on X and LinkedIn.',
+    accent:
+      'Persimmon (#B5441B, #EE8A5F in dark) on warm stone. It is warm, human and maker-ish, and clearly not crypto pink or fintech blue. It appears only on note and list markers, the current segment of the career track, sample flags and hover, so it works like an editor\u2019s pencil.',
+    fonts: ['Newsreader (optical sizes + true italics)', 'Schibsted Grotesk'],
+    palette: [
+      { name: 'Stone', value: '#EFEDE7' },
+      { name: 'Ink', value: '#1A1916' },
+      { name: 'Persimmon', value: '#B5441B' },
+      { name: 'Charcoal', value: '#151412' },
+      { name: 'Persimmon, night', value: '#EE8A5F' },
     ],
   },
 };
