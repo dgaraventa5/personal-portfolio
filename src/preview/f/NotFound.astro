@@ -1,0 +1,21 @@
+---
+import Layout from './Layout.astro';
+import { designs } from '../designs';
+
+const base = designs.f.base;
+---
+
+<Layout title="Not found">
+  <section class="sub lost">
+    <h1 class="main manifesto">This page doesn&rsquo;t exist.<a class="ref" href="#n1" data-note="1" aria-label="Note 1">1</a></h1>
+    <ol class="margin notes" aria-label="Notes">
+      <li id="n1" data-note="1">
+        <span class="n">1</span>
+        <span>
+          Or it moved when the site was rebuilt. Try <a href={`${base}/`}>home</a>, the
+          <a href={`${base}/work/`}>case studies</a>, or <a href={`${base}/lore/`}>Lore</a>.
+        </span>
+      </li>
+    </ol>
+  </section>
+</Layout>

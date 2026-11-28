@@ -1,0 +1,43 @@
+---
+import Layout from './Layout.astro';
+import { designs, SAMPLE_NOTE } from '../designs';
+import { getPreviewPosts, formatDate } from '../content';
+
+const base = designs.f.base;
+const posts = await getPreviewPosts();
+const hasSamples = posts.some((p) => p.sample);
+---
+
+<Layout title="Writing">
+  <header class="sub head">
+    <div class="main">
+      <h1 class="title rise">Writing</h1>
+      <p class="deck rise rise-2">
+        On marketing, growth, crypto and building products, mostly lessons from scaling products at Uniswap, Dapper Labs
+        and EA.
+      </p>
+    </div>
+    <div class="margin rise rise-3">
+      <p class="tnum">{posts.length} posts, newest first.</p>
+      {hasSamples && <p class="sample">{SAMPLE_NOTE}</p>}
+    </div>
+  </header>
+
+  <section class="sub row" aria-label="All posts">
+    <p class="row-label">Index</p>
+    <ul class="row-list">
+      {posts.map((p) => (
+        <li>
+          <a class="item" href={`${base}/blog/${p.slug}/`}>
+            <span class="item-title">{p.title}</span>
+            <span class="item-summary">{p.summary}</span>
+          </a>
+          <p class="meta margin tnum">
+            <time datetime={formatDate(p.date, 'iso')}>{formatDate(p.date, 'long')}</time> &middot; {p.readingMinutes} min
+            {p.sample && <span class="flag"> &middot; sample</span>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
