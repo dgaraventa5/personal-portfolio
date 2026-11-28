@@ -1,0 +1,12 @@
+---
+import CaseStudy from '../../../../preview/c/CaseStudy.astro';
+import { getPreviewProjects, type PreviewProject } from '../../../../preview/content';
+
+export async function getStaticPaths() {
+  return (await getPreviewProjects()).map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: PreviewProject };
+---
+
+<CaseStudy project={project} />

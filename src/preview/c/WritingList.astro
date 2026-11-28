@@ -1,0 +1,40 @@
+---
+import Layout from './Layout.astro';
+import { designs, SAMPLE_NOTE } from '../designs';
+import { getPreviewPosts, formatDate, pad } from '../content';
+
+const base = designs.c.base;
+const posts = await getPreviewPosts();
+---
+
+<Layout title="Writing">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="section-label"><b>~/writing</b> {pad(posts.length)} posts</p>
+      <h1>Writing<sup>[{pad(posts.length)}]</sup></h1>
+      <p class="intro">Thoughts on marketing, growth, crypto, and building products.</p>
+    </div>
+  </header>
+
+  <section class="section" style="border-bottom:0">
+    <div class="wrap">
+      {posts.some((p) => p.sample) && <p class="sample-banner" style="margin-bottom:24px">{SAMPLE_NOTE}</p>}
+      <ul class="feed">
+        {posts.map((post) => (
+          <li>
+            <a href={`${base}/blog/${post.slug}/`}>
+              <time class="mono muted" datetime={formatDate(post.date, 'iso')}>{formatDate(post.date, 'iso')}</time>
+              <div>
+                <h3>{post.title} {post.sample && <span class="chip chip--sample">Sample</span>}</h3>
+                <p>{post.summary}</p>
+                <div class="chips" style="margin-top:10px">{post.tags.map((t) => <span class="chip">#{t.toLowerCase().replace(/\s+/g, '-')}</span>)}</div>
+              </div>
+              <span class="mono muted len">{pad(post.readingMinutes)} min</span>
+              <span class="mono go sig" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>

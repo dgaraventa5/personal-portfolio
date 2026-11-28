@@ -1,0 +1,149 @@
+---
+import Layout from './Layout.astro';
+import ChartArt from './ChartArt.astro';
+import SignalChart from './SignalChart.astro';
+import { designs } from '../designs';
+import { siteConfig } from '../../data/config';
+import { getPreviewProjects, getPreviewPosts, currentRoles, previousCompanies, timeline, formatDate, pad } from '../content';
+
+const base = designs.c.base;
+const projects = (await getPreviewProjects()).filter((p) => p.featured).slice(0, 3);
+const posts = (await getPreviewPosts()).slice(0, 4);
+const tags = [...new Set(timeline.flatMap((e) => e.tags))].filter((t) => !['Education', 'Personal'].includes(t));
+const [taglineStart, taglineEnd] = siteConfig.tagline.split('marketing, growth and product');
+---
+
+<Layout title="Home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-tags">
+        <span class="chip live">Growth Marketing</span>
+        <span class="chip">Product Marketing</span>
+        <span class="chip">GTM</span>
+        <span class="chip">Crypto / DeFi</span>
+      </div>
+      <h1 class="name">
+        <span>Dom</span>
+        <span>Garaventa<i class="cursor" aria-hidden="true"></i></span>
+      </h1>
+      <div class="hero-grid">
+        <div>
+          <p class="tagline">
+            {taglineEnd !== undefined ? (
+              <>{taglineStart}<mark>marketing, growth and product</mark>{taglineEnd}</>
+            ) : (
+              siteConfig.tagline
+            )}
+          </p>
+          <p class="sub">Head of Growth Marketing &amp; Product Marketing at Uniswap Labs. Marketing contracting for Available Warehouses.</p>
+          <div class="ctas">
+            <a class="btn btn--sig" href={`${base}/work/`}>View work →</a>
+            <a class="btn" href={`${base}/lore/`}>Read the Lore</a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-bar">
+            <span class="mono muted">status.log</span>
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="panel-body">
+            <div class="duotone">
+              <img src="/dom-headshot.jpg" alt="Portrait of Dom Garaventa" width="240" height="240" />
+            </div>
+            <dl class="status">
+              {currentRoles.map((r, i) => (
+                <div class="status-row">
+                  <dt class="mono sig">{i === 0 ? 'Now' : 'Also'}</dt>
+                  <dd><p>{r.org}<span>{r.role}</span></p></dd>
+                </div>
+              ))}
+              <div class="status-row">
+                <dt class="mono muted">Prev</dt>
+                <dd><p>{previousCompanies.join(' · ')}</p></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Focus areas">
+    <div class="ticker-track">
+      <ul>{tags.map((t) => <li>{t}</li>)}</ul>
+      <ul aria-hidden="true">{tags.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="signal-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label"><b>§ 01</b> Career signal</p>
+        <div class="row">
+          <h2 id="signal-h">The Lore, plotted</h2>
+          <a class="link" href={`${base}/lore/`}>Open the changelog →</a>
+        </div>
+      </div>
+      <SignalChart />
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+    <section class="section" aria-labelledby="work-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label"><b>§ 02</b> Work</p>
+          <div class="row">
+            <h2 id="work-h">Selected work</h2>
+            <a class="link" href={`${base}/work/`}>All case studies →</a>
+          </div>
+        </div>
+        <div class="cards">
+          {projects.map((p, i) => (
+            <a class="card" href={`${base}/work/${p.slug}/`}>
+              <div class="card-top">
+                <span class="mono muted">W/{pad(i + 1)} · {p.date}</span>
+                {p.sample && <span class="chip chip--sample">Sample</span>}
+              </div>
+              <div class="card-art"><ChartArt slug={p.slug} variant={i} /></div>
+              <div class="card-body">
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                <div class="chips">{p.tags.map((t) => <span class="chip">#{t.toLowerCase().replace(/\s+/g, '-')}</span>)}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {posts.length > 0 && (
+    <section class="section" aria-labelledby="writing-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label"><b>§ 03</b> Writing</p>
+          <div class="row">
+            <h2 id="writing-h">Writing</h2>
+            <a class="link" href={`${base}/blog/`}>All writing →</a>
+          </div>
+        </div>
+        <ul class="feed">
+          {posts.map((post) => (
+            <li>
+              <a href={`${base}/blog/${post.slug}/`}>
+                <time class="mono muted" datetime={formatDate(post.date, 'iso')}>{formatDate(post.date, 'iso')}</time>
+                <div>
+                  <h3>{post.title} {post.sample && <span class="chip chip--sample">Sample</span>}</h3>
+                  <p>{post.summary}</p>
+                </div>
+                <span class="mono muted len">{pad(post.readingMinutes)} min</span>
+                <span class="mono go sig" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Layout>

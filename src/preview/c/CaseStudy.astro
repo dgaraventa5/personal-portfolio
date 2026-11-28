@@ -1,0 +1,78 @@
+---
+import Layout from './Layout.astro';
+import ChartArt from './ChartArt.astro';
+import Toc from './Toc.astro';
+import { designs, SAMPLE_NOTE } from '../designs';
+import { getPreviewProjects, neighbors, pad, type PreviewProject } from '../content';
+
+interface Props {
+  project: PreviewProject;
+}
+
+const { project } = Astro.props;
+const base = designs.c.base;
+const all = await getPreviewProjects();
+const { prev, next } = neighbors(all, project.slug);
+const index = all.findIndex((p) => p.slug === project.slug);
+const { Content } = project;
+---
+
+<Layout title={project.title} description={project.summary}>
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <p class="path"><a href={`${base}/`}>~</a>/<a href={`${base}/work/`}>work</a>/<span class="sig">{project.slug}</span></p>
+        <h1>{project.title}</h1>
+        <p class="summary">{project.summary}</p>
+        <dl class="kpis">
+          <div class="kpi"><dt class="mono muted">Year</dt><dd>{project.date}</dd></div>
+          <div class="kpi"><dt class="mono muted">Disciplines</dt><dd>{project.tags.slice(0, 2).join(' / ')}</dd></div>
+          <div class="kpi"><dt class="mono muted">Read</dt><dd>{pad(project.readingMinutes)} min</dd></div>
+          <div class="kpi">
+            <dt class="mono muted">Link</dt>
+            <dd>
+              {project.link ? (
+                <a href={project.link} target="_blank" rel="noopener noreferrer">{new URL(project.link).hostname} ↗</a>
+              ) : (
+                <span class="muted">—</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      {project.sample && <p class="sample-banner" style="margin-bottom:20px">{SAMPLE_NOTE}</p>}
+      <figure class="window">
+        <div class="panel-bar">
+          <span class="mono muted">cover.svg</span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        {project.coverImage ? <img src={project.coverImage} alt="" /> : <ChartArt slug={project.slug} variant={index} ratio="wide" />}
+      </figure>
+    </div>
+
+    <div class="wrap article-body">
+      <Toc headings={project.headings} />
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <nav class="wrap pager" aria-label="More case studies">
+    {prev && (
+      <a href={`${base}/work/${prev.slug}/`}>
+        <span class="mono muted">← Prev</span>
+        <strong>{prev.title}</strong>
+      </a>
+    )}
+    {next && (
+      <a class="next" href={`${base}/work/${next.slug}/`}>
+        <span class="mono muted">Next →</span>
+        <strong>{next.title}</strong>
+      </a>
+    )}
+  </nav>
+</Layout>

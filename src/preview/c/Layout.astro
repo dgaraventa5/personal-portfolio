@@ -1,0 +1,107 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/jetbrains-mono';
+import './c.css';
+import PreviewHead from '../shared/PreviewHead.astro';
+import PreviewBar from '../shared/PreviewBar.astro';
+import { designs } from '../designs';
+import { siteConfig } from '../../data/config';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const base = designs.c.base;
+const path = Astro.url.pathname;
+const nav = [
+  { href: `${base}/work/`, label: 'Work', key: 'W', match: `${base}/work` },
+  { href: `${base}/blog/`, label: 'Writing', key: 'R', match: `${base}/blog` },
+  { href: `${base}/lore/`, label: 'Lore', key: 'L', match: `${base}/lore` },
+];
+const shortcuts = { h: `${base}/`, w: `${base}/work/`, r: `${base}/blog/`, l: `${base}/lore/` };
+const socialLabel = (p: string) => (p === 'Twitter' ? 'X' : p);
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <PreviewHead design="c" title={title} description={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href={`${base}/`} aria-label={`${siteConfig.name}, home`}>
+          <span class="logo-mark" aria-hidden="true">DG</span>
+          <span class="logo-name">{siteConfig.name}</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path.startsWith(item.match) ? 'page' : undefined} aria-keyshortcuts={item.key}>
+              <kbd aria-hidden="true">{item.key}</kbd>{item.label}
+            </a>
+          ))}
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" aria-keyshortcuts="T">
+          <span class="knob" aria-hidden="true"></span>
+          <span class="label when-dark">Dark</span>
+          <span class="label when-light">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <p class="section-label"><b>EOF</b> Elsewhere</p>
+            <ul class="footer-links">
+              {siteConfig.socialLinks.map((link) => (
+                <li>
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {socialLabel(link.platform)}<span class="mono muted" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="shortcuts" aria-label="Keyboard shortcuts">
+            <p class="mono muted">Keyboard</p>
+            <div><kbd>H</kbd><span class="mono">Home</span></div>
+            <div><kbd>W</kbd><span class="mono">Work</span></div>
+            <div><kbd>R</kbd><span class="mono">Writing</span></div>
+            <div><kbd>L</kbd><span class="mono">Lore</span></div>
+            <div><kbd>T</kbd><span class="mono">Toggle theme</span></div>
+          </div>
+        </div>
+        <div class="fineprint">
+          <span class="mono muted">© {new Date().getFullYear()} {siteConfig.name}</span>
+          <span class="mono muted">Bricolage Grotesque + JetBrains Mono · Direction C / Signal</span>
+        </div>
+      </div>
+    </footer>
+
+    <PreviewBar design="c" />
+
+    <script is:inline define:vars={{ shortcuts }}>
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        var t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        var k = e.key.toLowerCase();
+        if (k === 't') {
+          var btn = document.querySelector('[data-theme-toggle]');
+          if (btn) btn.click();
+        } else if (shortcuts[k]) {
+          location.href = shortcuts[k];
+        }
+      });
+    </script>
+  </body>
+</html>

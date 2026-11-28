@@ -1,0 +1,64 @@
+---
+import { designs } from '../designs';
+import { timeline, timelineSpan, eventTypes, monthName } from '../content';
+
+const base = designs.c.base;
+const W = 1200;
+const left = 150;
+const right = 40;
+const top = 34;
+const lane = 54;
+const bottom = 46;
+const H = top + lane * eventTypes.length + bottom;
+const from = timelineSpan.from;
+const to = timelineSpan.to + 1;
+const x = (year: number, month = 6) => left + ((year + (month - 1) / 12 - from) / (to - from)) * (W - left - right);
+const y = (type: (typeof eventTypes)[number]) => top + lane * eventTypes.indexOf(type) + lane / 2;
+const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const career = timeline
+  .filter((e) => e.type === 'career')
+  .map((e) => [x(e.year, e.month), y('career')] as const)
+  .sort((a, b) => a[0] - b[0]);
+const trace = career.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)} ${py}`).join(' ');
+---
+
+<figure class="signal-chart">
+  <div class="panel-bar">
+    <span class="mono muted">lore.chart · {timeline.length} entries · {from}–{timelineSpan.to}</span>
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Timeline of ${timeline.length} Lore entries by type, ${from} to ${timelineSpan.to}`}>
+    {eventTypes.map((t, i) => (
+      <g>
+        <line x1={left} x2={W - right} y1={y(t)} y2={y(t)} style="stroke:var(--rule)" stroke-width="1" />
+        <text x="20" y={y(t) + 4} class={`lane-label c-${t}`} style="fill:var(--type)">{t}</text>
+        {i > 0 && <line x1="0" x2={W} y1={top + lane * i} y2={top + lane * i} style="stroke:var(--rule)" stroke-dasharray="2 6" />}
+      </g>
+    ))}
+    {years.map((yr) => (
+      <g>
+        <line x1={x(yr, 1)} x2={x(yr, 1)} y1={top} y2={H - bottom + 6} style="stroke:var(--rule)" stroke-width="1" />
+        {yr % 2 === 0 && yr <= timelineSpan.to && (
+          <text x={x(yr, 1) + 4} y={H - bottom + 26} class="tick-label" style="fill:var(--muted)">{yr}</text>
+        )}
+      </g>
+    ))}
+    <path class="trace" d={trace} fill="none" style="stroke:var(--sig-text)" stroke-width="2.5" stroke-linejoin="round" />
+    {timeline.map((e) => (
+      <a href={`${base}/lore/#${e.id}`} class={`c-${e.type}`} aria-label={`${e.title}, ${monthName(e.month, 'long')} ${e.year}`}>
+        <title>{`${monthName(e.month)} ${e.year}: ${e.title}`}</title>
+        {e.type === 'career' ? (
+          <rect x={x(e.year, e.month) - 7} y={y(e.type) - 7} width="14" height="14" rx="3" style="fill:var(--type);stroke:var(--bg)" stroke-width="3" />
+        ) : (
+          <circle cx={x(e.year, e.month)} cy={y(e.type)} r="7" style="fill:var(--type);stroke:var(--bg)" stroke-width="3" />
+        )}
+      </a>
+    ))}
+  </svg>
+  <figcaption class="chart-foot">
+    <span class="legend mono">
+      {eventTypes.map((t) => <span class={`c-${t}`}><i aria-hidden="true"></i>{t}</span>)}
+    </span>
+    <span class="mono muted">Plotted from the Lore timeline</span>
+  </figcaption>
+</figure>

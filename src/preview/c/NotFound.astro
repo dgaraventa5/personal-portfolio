@@ -1,0 +1,30 @@
+---
+import Layout from './Layout.astro';
+import { designs } from '../designs';
+
+const base = designs.c.base;
+---
+
+<Layout title="404: Route not found">
+  <section class="lost">
+    <div class="wrap">
+      <h1>4<span>0</span>4</h1>
+      <div class="panel terminal">
+        <div class="panel-bar">
+          <span class="mono muted">zsh · domgaraventa.com</span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <pre><span class="sig">$</span> open this-page
+error: route not found (404)
+hint: it may have moved, or never existed.
+<span class="sig">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+        <nav class="terminal-links" aria-label="Suggested routes">
+          <a class="chip" href={`${base}/`}><kbd>H</kbd> home</a>
+          <a class="chip" href={`${base}/work/`}><kbd>W</kbd> work</a>
+          <a class="chip" href={`${base}/blog/`}><kbd>R</kbd> writing</a>
+          <a class="chip" href={`${base}/lore/`}><kbd>L</kbd> lore</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</Layout>
