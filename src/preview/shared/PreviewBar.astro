@@ -1,0 +1,89 @@
+---
+import { designList, type DesignId } from '../designs';
+
+interface Props {
+  design: DesignId;
+}
+
+const { design } = Astro.props;
+const path = Astro.url.pathname;
+const swap = (id: DesignId) => path.replace(/^\/preview\/[abc]/, `/preview/${id}`);
+---
+
+<nav class="preview-bar" aria-label="Design preview switcher">
+  <a class="label" href="/preview/">Preview</a>
+  {designList.map((d) => (
+    <a href={swap(d.id)} aria-current={d.id === design ? 'page' : undefined} title={d.name}>
+      <span class="id">{d.id.toUpperCase()}</span>
+      <span class="name">{d.name}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .preview-bar {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 9999;
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    padding: 3px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 999px;
+    font: 500 12px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    letter-spacing: 0;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.35);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    color: #bbb;
+    text-decoration: none;
+    border-radius: 999px;
+  }
+  a:hover {
+    color: #fff;
+    background: #222;
+  }
+  a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+  }
+  a[aria-current='page'] {
+    color: #111;
+    background: #fff;
+  }
+  .label {
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 10px;
+  }
+  .id {
+    font-weight: 700;
+  }
+  @media (max-width: 640px) {
+    .preview-bar {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
+    .name {
+      display: none;
+    }
+  }
+  :global([data-clean]) .preview-bar {
+    display: none;
+  }
+  @media print {
+    .preview-bar {
+      display: none;
+    }
+  }
+</style>

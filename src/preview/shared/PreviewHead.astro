@@ -1,0 +1,36 @@
+---
+import { designs, type DesignId } from '../designs';
+
+interface Props {
+  design: DesignId;
+  title: string;
+  description?: string;
+}
+
+const { design, title, description = 'Design exploration preview for domgaraventa.com. Not indexed.' } = Astro.props;
+const d = designs[design];
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>{`${title} · Preview ${design.toUpperCase()}: ${d.name}`}</title>
+<meta name="description" content={description} />
+<script is:inline define:vars={{ id: design, fallback: d.defaultTheme }}>
+  var key = 'dg-preview-theme-' + id;
+  var root = document.documentElement;
+  var params = new URLSearchParams(location.search);
+  var requested = params.get('theme');
+  var stored = null;
+  try { stored = localStorage.getItem(key); } catch (e) {}
+  root.dataset.theme = requested === 'light' || requested === 'dark' ? requested : stored || fallback;
+  if (params.has('clean')) root.dataset.clean = '';
+  document.addEventListener('click', function (event) {
+    var toggle = event.target.closest && event.target.closest('[data-theme-toggle]');
+    if (!toggle) return;
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+</script>
