@@ -5,21 +5,21 @@ Personal website and portfolio built with Astro, showcasing marketing and growth
 ## Tech Stack
 
 - **Framework**: [Astro](https://astro.build) 4.x (static site generation)
-- **Styling**: Tailwind CSS with custom design system
+- **Styling**: Hand-written CSS in `src/styles/global.css` (no framework)
 - **Content**: Astro Content Collections (Markdown/MDX)
-- **Fonts**: Geist Sans & Geist Mono (self-hosted via fontsource)
+- **Fonts**: Source Serif 4 and Hanken Grotesk (variable, self-hosted via Fontsource, OFL)
 - **Deployment**: Vercel (static)
 
 ## Design
 
-Dark-first minimalist design system inspired by Swiss typography:
+Editorial and typographic: a serif manifesto, hairline rules and a 12-column grid.
 
-- Background: `#050505`
-- Accent: International Blue `#0047AB`
-- Typography: Geist font family
-- Zero border radius throughout
-- Uppercase mono labels
-- Tight letter spacing on headings
+- Light (default unless the system prefers dark): paper `#F6F5F1`, ink `#1A1A18`, accent ink blue `#1F3D8A`
+- Dark: `#121312`, text `#E8E6E0`, accent `#9FB4EC`
+- One accent only, used for in-text links, note and list markers, the current role and small details
+- Source Serif 4 (optical sizes, real small caps) for display and long-form prose; Hanken Grotesk for UI and body
+- Light/Dark text toggle in the nav, stored in `localStorage` as `theme`
+- Motion is limited to short fades, and is off under `prefers-reduced-motion`
 
 ## Development
 
@@ -83,6 +83,8 @@ Your case study content...
 │   ├── data/
 │   │   ├── config.ts          # Site configuration
 │   │   └── timeline.ts        # Career timeline data
+│   ├── lib/
+│   │   └── content.ts         # Collection queries, dates, career list
 │   ├── layouts/
 │   │   └── BaseLayout.astro   # Base HTML layout
 │   ├── components/

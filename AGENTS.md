@@ -5,9 +5,9 @@ This is Dom Garaventa's personal portfolio site, rebuilt on Astro from a Vite+Re
 ## Site Structure
 
 - **Framework**: Astro 4.x with static output
-- **Styling**: Tailwind CSS, custom design system (dark-first, International Blue accent #0047AB)
+- **Styling**: Plain CSS in `src/styles/global.css`; warm paper ground, one ink-blue accent (#1F3D8A light, #9FB4EC dark), light and dark themes via `data-theme` on `<html>`
 - **Content**: Astro Content Collections for posts and projects
-- **Fonts**: Geist Sans & Mono (self-hosted via fontsource)
+- **Fonts**: Source Serif 4 and Hanken Grotesk (self-hosted via Fontsource)
 - **Deployment**: Vercel (static)
 
 ## Content Management
@@ -36,5 +36,5 @@ This is already configured in this repository.
 
 - Draft content (draft: true) is excluded from production builds
 - Timeline data is in `src/data/timeline.ts` (TypeScript, not content collection)
-- Design: 0 border radius, dark-first, Swiss/minimalist aesthetic
+- Design: editorial and typographic; hairline rules, a 12-column grid, no cards, shadows, gradients or icons. Keep text colors at WCAG AA or better in both themes
 - No secrets, API keys, or paid services in the repository
