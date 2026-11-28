@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Geist', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+        sans: ['Geist Sans', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
         mono: ['Geist Mono', 'monospace'],
       },
       colors: {
@@ -17,6 +17,7 @@ export default {
         },
         accent: {
           DEFAULT: 'hsl(var(--accent))',
+          text: 'hsl(var(--accent-text))',
           foreground: 'hsl(var(--accent-foreground))',
         },
         border: 'hsl(var(--border))',

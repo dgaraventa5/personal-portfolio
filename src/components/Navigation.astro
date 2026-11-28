@@ -14,7 +14,7 @@ const currentPath = Astro.url.pathname;
           href="/work" 
           class:list={[
             "text-sm font-mono uppercase tracking-widest transition-colors",
-            currentPath.startsWith('/work') ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
+            currentPath.startsWith('/work') ? 'text-accent-text' : 'text-muted-foreground hover:text-foreground'
           ]}
         >
           Work
@@ -23,7 +23,7 @@ const currentPath = Astro.url.pathname;
           href="/blog" 
           class:list={[
             "text-sm font-mono uppercase tracking-widest transition-colors",
-            currentPath.startsWith('/blog') ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
+            currentPath.startsWith('/blog') ? 'text-accent-text' : 'text-muted-foreground hover:text-foreground'
           ]}
         >
           Writing
@@ -32,12 +32,12 @@ const currentPath = Astro.url.pathname;
           href="/lore" 
           class:list={[
             "text-sm font-mono uppercase tracking-widest transition-colors",
-            currentPath === '/lore' ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
+            currentPath === '/lore' ? 'text-accent-text' : 'text-muted-foreground hover:text-foreground'
           ]}
         >
           Lore
         </a>
-        <button id="theme-toggle" aria-label="Toggle theme" class="p-2 hover:text-accent transition-colors">
+        <button id="theme-toggle" aria-label="Toggle theme" class="p-2 hover:text-accent-text transition-colors">
           <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
             <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
           </svg>

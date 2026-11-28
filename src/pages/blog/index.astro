@@ -20,7 +20,7 @@ const posts = (await getCollection('posts'))
       <div class="mb-16">
         <div class="mb-8 flex items-center gap-4">
           <div class="w-12 h-1 bg-accent"></div>
-          <span class="font-mono uppercase tracking-widest text-sm text-accent font-bold">Writing</span>
+          <span class="font-mono uppercase tracking-widest text-sm text-accent-text font-bold">Writing</span>
         </div>
         <h1 class="text-5xl sm:text-7xl font-bold tracking-tighter mb-6">
           Blog<span class="text-accent">.</span>
@@ -40,7 +40,7 @@ const posts = (await getCollection('posts'))
           {posts.map((post) => (
             <article class="border-b border-border pb-8 last:border-0">
               <a href={`/blog/${post.slug}`} class="group">
-                <h2 class="text-3xl font-bold mb-3 group-hover:text-accent transition-colors">
+                <h2 class="text-3xl font-bold mb-3 group-hover:text-accent-text-text transition-colors">
                   {post.data.title}
                 </h2>
                 <p class="text-muted-foreground mb-4">{post.data.summary}</p>

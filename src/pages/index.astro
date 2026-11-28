@@ -25,7 +25,7 @@ const posts = (await getCollection('posts'))
       <div class="max-w-4xl">
         <div class="mb-8 flex items-center gap-4">
           <div class="w-12 h-1 bg-accent"></div>
-          <span class="font-mono uppercase tracking-widest text-sm text-accent font-bold">
+          <span class="font-mono uppercase tracking-widest text-sm text-accent-text font-bold">
             Growth | Marketing | Strategy
           </span>
         </div>
@@ -56,7 +56,7 @@ const posts = (await getCollection('posts'))
         </div>
 
         <div class="flex flex-wrap gap-6 mt-16 md:pl-52 lg:pl-60">
-          <a href="/work" class="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest hover:text-accent transition-colors">
+          <a href="/work" class="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest hover:text-accent-text transition-colors">
             View Work
             <svg class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -79,7 +79,7 @@ const posts = (await getCollection('posts'))
       <div class="container mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between mb-12">
           <h2 class="text-4xl lg:text-5xl font-bold tracking-tighter">Featured Work</h2>
-          <a href="/work" class="hidden sm:flex items-center gap-2 text-sm font-mono uppercase tracking-widest hover:text-accent transition-colors">
+          <a href="/work" class="hidden sm:flex items-center gap-2 text-sm font-mono uppercase tracking-widest hover:text-accent-text transition-colors">
             View all
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -89,9 +89,9 @@ const posts = (await getCollection('posts'))
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
-            <a href={`/work/${project.slug}`} class="group border border-border p-6 hover:border-accent transition-colors">
+            <a href={`/work/${project.slug}`} class="group border border-border p-6 hover:border-accent-text transition-colors">
               <div class="mb-4">
-                <h3 class="text-xl font-bold mb-2 group-hover:text-accent transition-colors">{project.data.title}</h3>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-accent-text transition-colors">{project.data.title}</h3>
                 <p class="text-sm text-muted-foreground">{project.data.summary}</p>
               </div>
               <div class="flex flex-wrap gap-2">
@@ -112,7 +112,7 @@ const posts = (await getCollection('posts'))
       <div class="container mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between mb-12">
           <h2 class="text-4xl lg:text-5xl font-bold tracking-tighter">Latest Posts</h2>
-          <a href="/blog" class="hidden sm:flex items-center gap-2 text-sm font-mono uppercase tracking-widest hover:text-accent transition-colors">
+          <a href="/blog" class="hidden sm:flex items-center gap-2 text-sm font-mono uppercase tracking-widest hover:text-accent-text transition-colors">
             Read all
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -122,9 +122,9 @@ const posts = (await getCollection('posts'))
 
         <div class="space-y-6">
           {posts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="group flex flex-col sm:flex-row sm:items-center justify-between p-6 border border-border hover:border-accent transition-colors">
+            <a href={`/blog/${post.slug}`} class="group flex flex-col sm:flex-row sm:items-center justify-between p-6 border border-border hover:border-accent-text transition-colors">
               <div class="flex-1 mb-4 sm:mb-0">
-                <h3 class="text-2xl font-bold mb-2 group-hover:text-accent transition-colors">{post.data.title}</h3>
+                <h3 class="text-2xl font-bold mb-2 group-hover:text-accent-text transition-colors">{post.data.title}</h3>
                 <p class="text-muted-foreground mb-3">{post.data.summary}</p>
                 <div class="flex flex-wrap gap-2">
                   {post.data.tags.map((tag) => (
