@@ -1,82 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
   <url>
     <loc>https://domgaraventa.com/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1</priority>
-    
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://domgaraventa.com/portfolio</loc>
+    <loc>https://domgaraventa.com/work/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    
   </url>
   <url>
-    <loc>https://domgaraventa.com/blog</loc>
+    <loc>https://domgaraventa.com/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    
   </url>
   <url>
-    <loc>https://domgaraventa.com/lore</loc>
+    <loc>https://domgaraventa.com/lore/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    
-  </url>
-  <url>
-    <loc>https://domgaraventa.com/blog/welcome</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2024-06-15</lastmod>
-  </url>
-  <url>
-    <loc>https://domgaraventa.com/blog/growth-lessons-scaling-startup</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2024-05-20</lastmod>
-  </url>
-  <url>
-    <loc>https://domgaraventa.com/blog/defi-summer-reflections</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2024-04-10</lastmod>
-  </url>
-  <url>
-    <loc>https://domgaraventa.com/blog/friday-month-one</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2024-03-01</lastmod>
-  </url>
-  <url>
-    <loc>https://domgaraventa.com/portfolio/project-1</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2024-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://domgaraventa.com/portfolio/project-2</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2023-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://domgaraventa.com/portfolio/friday</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2024-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://domgaraventa.com/portfolio/project-3</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2023-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://domgaraventa.com/portfolio/project-4</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2022-01-01</lastmod>
   </url>
 </urlset>

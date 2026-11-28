@@ -1,10 +1,10 @@
-import { SiteConfig } from "@/types";
-
-export const siteConfig: SiteConfig = {
+export const siteConfig = {
   name: "Dom Garaventa",
-  title: "Dom Garaventa - Marketing, Growth & Web3",
+  title: "Dom Garaventa - Head of Growth Marketing & Product Marketing",
   tagline: "Building at the intersection of marketing, growth and product.",
-  description: "Personal website and portfolio showcasing work in marketing, growth strategies, and web3 innovation.",
+  description: "Head of Growth Marketing & Product Marketing at Uniswap Labs. Marketing contracting for Available Warehouses.",
+  url: "https://domgaraventa.com",
+  ogImage: "/og-image.png",
   socialLinks: [
     {
       platform: "Twitter",

@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 100%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 215 100% 34%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+  }
+
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 2%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 215 100% 34%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'ss01', 'ss02', 'cv01', 'cv02';
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .article-content h2 {
+    @apply text-3xl font-bold mt-12 mb-6 tracking-tighter;
+  }
+
+  .article-content h3 {
+    @apply text-2xl font-bold mt-8 mb-4 tracking-tighter;
+  }
+
+  .article-content p {
+    @apply text-lg leading-relaxed mb-6 text-muted-foreground;
+  }
+
+  .article-content ul,
+  .article-content ol {
+    @apply mb-6 pl-6 space-y-2;
+  }
+
+  .article-content li {
+    @apply text-lg text-muted-foreground;
+  }
+
+  .article-content blockquote {
+    @apply border-l-4 border-accent pl-6 italic my-8 text-lg;
+  }
+
+  .article-content code {
+    @apply bg-muted px-1.5 py-0.5 text-sm font-mono;
+  }
+
+  .article-content pre {
+    @apply bg-muted p-6 overflow-x-auto my-8 border border-border;
+  }
+
+  .article-content img {
+    @apply max-w-full my-8 border border-border;
+  }
+
+  .article-content a {
+    @apply text-accent hover:underline font-medium;
+  }
+}

@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects
+    .filter(p => !p.data.draft)
+    .map(project => ({
+      params: { slug: project.slug },
+      props: { project },
+    }));
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+---
+
+<BaseLayout 
+  title={`${project.data.title} - Dom Garaventa`} 
+  description={project.data.summary}
+>
+  <Navigation />
+  
+  <main class="min-h-screen py-24 px-4 sm:px-6">
+    <article class="container mx-auto max-w-4xl">
+      <header class="mb-12">
+        <div class="mb-6 flex items-center gap-4">
+          <a href="/work" class="text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors">
+            ← Back to Work
+          </a>
+        </div>
+        
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tighter mb-6">
+          {project.data.title}
+        </h1>
+        
+        <div class="flex items-center gap-6 text-sm text-muted-foreground mb-6">
+          <span class="font-mono">{project.data.date}</span>
+        </div>
+        
+        <div class="flex flex-wrap gap-2 mb-8">
+          {project.data.tags.map((tag) => (
+            <span class="px-3 py-1 text-xs font-mono uppercase tracking-wider border border-border">
+              {tag}
+            </span>
+          ))}
+        </div>
+        
+        {project.data.link && (
+          <a 
+            href={project.data.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-accent hover:underline font-medium"
+          >
+            View Project
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+          </a>
+        )}
+      </header>
+
+      <div class="article-content prose prose-invert max-w-none">
+        <Content />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

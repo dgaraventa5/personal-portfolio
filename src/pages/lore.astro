@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import { getEventsByYear } from '../data/timeline';
+
+const eventsByYear = getEventsByYear();
+
+const typeColors = {
+  career: 'text-accent',
+  education: 'text-blue-400',
+  personal: 'text-purple-400',
+  milestone: 'text-green-400',
+};
+---
+
+<BaseLayout 
+  title="Lore - Dom Garaventa" 
+  description="My professional and personal journey from San Jose State to Uniswap Labs."
+>
+  <Navigation />
+  
+  <main class="min-h-screen py-24 px-4 sm:px-6">
+    <div class="container mx-auto max-w-4xl">
+      <div class="mb-16">
+        <div class="mb-8 flex items-center gap-4">
+          <div class="w-12 h-1 bg-accent"></div>
+          <span class="font-mono uppercase tracking-widest text-sm text-accent font-bold">Timeline</span>
+        </div>
+        <h1 class="text-5xl sm:text-7xl font-bold tracking-tighter mb-6">
+          Lore<span class="text-accent">.</span>
+        </h1>
+        <p class="text-xl text-muted-foreground">
+          The journey from coding bootcamp grad to leading growth marketing at Uniswap Labs.
+        </p>
+      </div>
+
+      <div class="space-y-16">
+        {eventsByYear.map(({ year, events }) => (
+          <div class="relative">
+            <div class="sticky top-6 z-10 inline-block mb-8 bg-background pr-4">
+              <h2 class="text-4xl font-bold tracking-tighter">{year}</h2>
+            </div>
+            
+            <div class="space-y-8 border-l-2 border-border pl-8 ml-2">
+              {events.map((event) => (
+                <article class="relative">
+                  <div class="absolute -left-[2.6rem] w-5 h-5 border-2 border-border bg-background"></div>
+                  
+                  <div class="mb-3">
+                    <div class="flex items-center gap-3 mb-2">
+                      <span class:list={["text-xs font-mono uppercase tracking-wider", typeColors[event.type]]}>
+                        {event.type}
+                      </span>
+                      {event.month && (
+                        <span class="text-xs font-mono text-muted-foreground">
+                          {new Date(event.year, event.month - 1).toLocaleDateString('en-US', { month: 'short' })}
+                        </span>
+                      )}
+                    </div>
+                    <h3 class="text-2xl font-bold">{event.title}</h3>
+                  </div>
+                  
+                  <p class="text-muted-foreground leading-relaxed whitespace-pre-line mb-4">
+                    {event.description}
+                  </p>
+                  
+                  <div class="flex flex-wrap gap-2">
+                    {event.tags.map((tag) => (
+                      <span class="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

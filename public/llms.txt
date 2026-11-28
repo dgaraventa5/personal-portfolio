@@ -1,28 +1,34 @@
 # Dom Garaventa - Personal Portfolio
 
 ## About
-This website belongs to Dom Garaventa, a marketing and growth professional exploring web3 and building side projects. The site showcases his portfolio of work, blog posts on marketing and crypto, and his personal journey ("Lore").
+This website belongs to Dom Garaventa, Head of Growth Marketing & Product Marketing at Uniswap Labs. He also does marketing contracting for Available Warehouses (availablewarehouses.com).
+
+## Current Role
+- **Position**: Head of Growth Marketing & Product Marketing at Uniswap Labs
+- **Focus**: GTM strategy and execution across Uniswap Apps, API, Unichain, and Protocols
+- **Also**: Marketing contracting for Available Warehouses
+
+## Background
+Dom has spent over a decade in marketing and growth, working at:
+- Uniswap Labs (2023-present)
+- Dapper Labs (2022-2023) - NBA Top Shot, NFL All Day
+- Electronic Arts (2019-2022) - Mobile growth, FIFA Mobile, Madden Mobile
+- Merkle/Fetch agencies (2017-2019)
+
+He completed Reforge's Growth Series and attended Coding Dojo coding bootcamp before transitioning into marketing.
+
+## Site Navigation
+- Home: /
+- Portfolio: /work
+- Blog: /blog
+- Timeline (Lore): /lore
 
 ## Content
-- **Portfolio**: Case studies and projects including growth strategy transformations, DeFi community building, and "Friday" (a side project).
-- **Blog**: Articles covering:
-  - Marketing & Growth (e.g., Scaling a Startup 10x)
-  - Crypto & DeFi (e.g., Reflections on Crypto Cycles)
-  - Building in Public (e.g., Friday updates)
-- **Lore**: A timeline of professional and personal milestones.
-
-## Key Entities
-- **Dom Garaventa**: The author and subject of this site.
-- **Friday**: A side project being built in public.
-
-## Navigation
-- Home: /
-- Portfolio: /portfolio
-- Blog: /blog
-- Lore: /lore
+- **Portfolio**: Case studies from Uniswap, Dapper Labs, Available Warehouses, and Friday
+- **Blog**: Writing on marketing, growth, crypto/DeFi, and building products
+- **Lore**: Career timeline from SJSU to leading growth at Uniswap
 
 ## Contact
 - Twitter: https://twitter.com/dom_garaventa
 - LinkedIn: https://www.linkedin.com/in/domgaraventa/
 - GitHub: https://github.com/dgaraventa5
-
