@@ -1,0 +1,39 @@
+---
+import Layout from './Layout.astro';
+import { timelineByYear, monthName, paragraphs } from '../content';
+---
+
+<Layout title="Lore" description="My professional and personal journey from San Jose State to Uniswap Labs.">
+  <header class="page-head wrap">
+    <p class="kicker kicker--accent">The Chronicle</p>
+    <h1>Lore</h1>
+    <p>The journey from coding bootcamp grad to leading growth marketing at Uniswap Labs.</p>
+  </header>
+
+  <div class="wrap">
+    <nav class="year-index" aria-label="Jump to year">
+      {timelineByYear.map(({ year }) => <a href={`#y${year}`}>{year}</a>)}
+    </nav>
+  </div>
+
+  <div class="chronicle">
+    {timelineByYear.map(({ year, events }) => (
+      <section class="chron-year" id={`y${year}`} aria-labelledby={`h${year}`}>
+        <h2 id={`h${year}`}>{year}</h2>
+        {events.map((e) => {
+          const paras = paragraphs(e.description);
+          return (
+            <article class="entry" id={e.id}>
+              <p class="dl kicker kicker--accent">{[monthName(e.month, 'long'), e.type].filter(Boolean).join(' · ')}</p>
+              <h3>{e.title}</h3>
+              <div class:list={['entry-body', { 'entry-body--cols': e.description.length > 560 }]}>
+                {paras.map((p) => <p>{p}</p>)}
+              </div>
+              <p class="filed">Filed under {e.tags.join(', ')}</p>
+            </article>
+          );
+        })}
+      </section>
+    ))}
+  </div>
+</Layout>
