@@ -1,0 +1,80 @@
+---
+import Layout from './Layout.astro';
+import Career from './Career.astro';
+import { designs } from '../designs';
+import { getPreviewProjects, getPreviewPosts, formatDate } from '../content';
+import { siteConfig } from '../../data/config';
+
+const base = designs.e.base;
+const projects = (await getPreviewProjects()).slice(0, 4);
+const posts = (await getPreviewPosts()).slice(0, 3);
+const social = siteConfig.socialLinks.map((l) => ({ href: l.url, label: l.platform === 'Twitter' ? 'X' : l.platform }));
+const dot = (d: Date) => formatDate(d, 'iso').replaceAll('-', '.');
+---
+
+<Layout title="Dom Garaventa" description={siteConfig.description}>
+  <section class="wrap hero">
+    <h1 class="display rise">
+      I lead growth and product marketing at Uniswap&nbsp;Labs.
+      <span class="dim">Before that, Dapper Labs and Electronic Arts. I also build my own&nbsp;products.</span>
+    </h1>
+    <div class="hero-foot rise rise-2">
+      <p>
+        Head of Growth Marketing &amp; Product Marketing, across Apps, API, Unichain and Protocols. Marketing contractor for
+        Available Warehouses. Building Friday, a calendar and scheduling app.
+      </p>
+      <p class="ext">
+        {social.map((s) => <a href={s.href} rel="noopener noreferrer">{s.label}</a>)}
+      </p>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Career chart">
+    <div class="wrap">
+      <Career />
+      <p class="career-note mono">
+        Each bar runs from a role&rsquo;s start month to the next one&rsquo;s. Hover or tab through for detail; everything
+        links to <a href={`${base}/lore/`}>Lore</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="work-h">
+    <div class="wrap block">
+      <div class="block-head">
+        <h2 class="h-section" id="work-h">Case studies</h2>
+        <span class="mono muted">{projects.length} shown</span>
+        <a class="more" href={`${base}/work/`}>All case studies &rarr;</a>
+      </div>
+      <div class="table">
+        {projects.map((p) => (
+          <a class="trow" href={`${base}/work/${p.slug}/`}>
+            <span class="mono muted">{p.date}</span>
+            <span class="trow-title">{p.title}{p.sample && <span class="tag-sample">Sample</span>}</span>
+            <span class="trow-tags">{p.tags.slice(0, 2).join(', ')}</span>
+            <span class="trow-go" aria-hidden="true">&rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="writing-h">
+    <div class="wrap block">
+      <div class="block-head">
+        <h2 class="h-section" id="writing-h">Writing</h2>
+        <a class="more" href={`${base}/blog/`}>All writing &rarr;</a>
+      </div>
+      <div class="table">
+        {posts.map((p) => (
+          <a class="trow" href={`${base}/blog/${p.slug}/`}>
+            <time class="mono muted" datetime={formatDate(p.date, 'iso')}>{dot(p.date)}</time>
+            <span class="trow-title">{p.title}{p.sample && <span class="tag-sample">Sample</span>}</span>
+            <span class="trow-tags mono">{p.readingMinutes} min</span>
+            <span class="trow-go" aria-hidden="true">&rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

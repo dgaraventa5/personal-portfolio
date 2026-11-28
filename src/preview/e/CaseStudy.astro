@@ -1,0 +1,50 @@
+---
+import Layout from './Layout.astro';
+import Toc from './Toc.astro';
+import { designs, SAMPLE_NOTE } from '../designs';
+import { getPreviewProjects, neighbors, type PreviewProject } from '../content';
+
+interface Props {
+  project: PreviewProject;
+}
+
+const { project } = Astro.props;
+const base = designs.e.base;
+const { prev, next } = neighbors(await getPreviewProjects(), project.slug);
+const { Content } = project;
+---
+
+<Layout title={project.title} description={project.summary}>
+  <header class="wrap doc-head">
+    <p class="crumbs mono rise"><a href={`${base}/work/`}>Case studies</a> / {project.date}</p>
+    <h1 class="h-page rise">{project.title}</h1>
+    <p class="lede rise rise-2">{project.summary}</p>
+    {project.sample && <p class="sample-line mono">{SAMPLE_NOTE}</p>}
+  </header>
+
+  <div class="wrap doc">
+    <aside class="doc-side" aria-label="Details">
+      <div class="doc-side-inner">
+        <dl class="props">
+          <div><dt>Year</dt><dd class="tnum">{project.date}</dd></div>
+          <div><dt>Disciplines</dt><dd>{project.tags.join(', ')}</dd></div>
+          <div><dt>Length</dt><dd class="tnum">{project.readingMinutes} min read</dd></div>
+          {project.link && (
+            <div><dt>Link</dt><dd><a href={project.link} rel="noopener noreferrer">{new URL(project.link).hostname} &#8599;</a></dd></div>
+          )}
+        </dl>
+        <Toc headings={project.headings} />
+      </div>
+    </aside>
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
+
+  <nav class="band" aria-label="More case studies">
+    <div class="wrap pager">
+      {prev ? <a href={`${base}/work/${prev.slug}/`}><small>&larr; Newer</small><b>{prev.title}</b></a> : <span></span>}
+      {next && <a href={`${base}/work/${next.slug}/`}><small>Older &rarr;</small><b>{next.title}</b></a>}
+    </div>
+  </nav>
+</Layout>

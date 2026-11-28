@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource/fragment-mono/400.css';
+import './e.css';
+import PreviewHead from '../shared/PreviewHead.astro';
+import PreviewBar from '../shared/PreviewBar.astro';
+import { designs } from '../designs';
+import { siteConfig } from '../../data/config';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const base = designs.e.base;
+const path = Astro.url.pathname;
+const nav = [
+  { href: `${base}/work/`, label: 'Work' },
+  { href: `${base}/blog/`, label: 'Writing' },
+  { href: `${base}/lore/`, label: 'Lore' },
+];
+const social = siteConfig.socialLinks.map((l) => ({ href: l.url, label: l.platform === 'Twitter' ? 'X' : l.platform }));
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <PreviewHead design="e" title={title} description={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={`${base}/`}>{siteConfig.name}</a>
+        <span class="brand-role">Growth &amp; Product Marketing</span>
+        <nav class="nav" aria-label="Primary">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+        <button class="toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme">
+          <span class="t-light">Light</span><span class="t-dark">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot band">
+      <div class="wrap mono">
+        <span class="tnum">&copy; {new Date().getFullYear()} {siteConfig.name}</span>
+        <span class="ext">
+          {social.map((s) => <a href={s.href} rel="noopener noreferrer">{s.label}</a>)}
+        </span>
+        <span>Archivo + Fragment Mono</span>
+      </div>
+    </footer>
+
+    <PreviewBar design="e" />
+  </body>
+</html>

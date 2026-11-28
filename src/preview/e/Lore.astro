@@ -1,0 +1,69 @@
+---
+import Layout from './Layout.astro';
+import Career from './Career.astro';
+import { timeline, eventTypes, paragraphs, pad } from '../content';
+
+const label = { career: 'Career', education: 'Education', milestone: 'Milestone', personal: 'Personal' } as const;
+const count = (t: string) => timeline.filter((e) => e.type === t).length;
+---
+
+<Layout title="Lore" description="My professional and personal journey from San Jose State to Uniswap Labs.">
+  <header class="wrap page-head">
+    <h1 class="h-page rise">Lore</h1>
+    <p class="lede rise rise-2">
+      The long version, from San Jose State to Uniswap Labs. <span class="tnum">{timeline.length}</span> entries, in my
+      own words, including the detours.
+    </p>
+  </header>
+
+  <section class="band" aria-label="Career chart">
+    <div class="wrap">
+      <Career expanded />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="log-h">
+    <div class="wrap block">
+      <div class="block-head">
+        <h2 class="h-section" id="log-h">Log</h2>
+        <span class="mono muted">Newest first</span>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by type" data-filters hidden>
+        <button type="button" data-type="" aria-pressed="true">All<span class="mono">{timeline.length}</span></button>
+        {eventTypes.map((t) => (
+          <button type="button" data-type={t} aria-pressed="false">{label[t]}<span class="mono">{count(t)}</span></button>
+        ))}
+      </div>
+      <div>
+        {timeline.map((e) => (
+          <article class="log-row" id={e.id} data-type={e.type}>
+            <span class="mono">{e.year}.{e.month ? pad(e.month) : '\u2013'}</span>
+            <span class="mono muted">{label[e.type]}</span>
+            <div>
+              <h3>{e.title}</h3>
+              <div class="log-body">
+                {paragraphs(e.description).map((p) => <p>{p}</p>)}
+              </div>
+              <p class="log-tags mono">{e.tags.join(' \u00b7 ')}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const group = document.querySelector<HTMLElement>('[data-filters]');
+  const rows = [...document.querySelectorAll<HTMLElement>('.log-row')];
+  if (group) {
+    group.hidden = false;
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!btn) return;
+      const type = btn.dataset.type ?? '';
+      group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      rows.forEach((r) => (r.hidden = Boolean(type) && r.dataset.type !== type));
+    });
+  }
+</script>
