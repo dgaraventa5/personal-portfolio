@@ -1,0 +1,108 @@
+---
+import Layout from './Layout.astro';
+import { designs } from '../designs';
+import { getPreviewProjects, getPreviewPosts, roles, formatDate } from '../content';
+import { siteConfig } from '../../data/config';
+
+const base = designs.d.base;
+const projects = (await getPreviewProjects()).slice(0, 4);
+const posts = (await getPreviewPosts()).slice(0, 3);
+const cv = [...roles].reverse();
+const social = siteConfig.socialLinks.map((l) => ({ href: l.url, label: l.platform === 'Twitter' ? 'X' : l.platform }));
+const years = (r: (typeof roles)[number]) => (r.current ? 'Now' : String(r.start.y));
+---
+
+<Layout title="Dom Garaventa" description={siteConfig.description}>
+  <h1 class="manifesto rise">
+    I lead growth and product marketing at Uniswap&nbsp;Labs, across Apps, API, Unichain and Protocols. Before that I led
+    the marketing team behind NBA Top Shot at Dapper Labs, and ran user acquisition for EA Sports mobile titles. I learned
+    to code before I bought my first ad, and I still build my own&nbsp;products.
+  </h1>
+
+  <dl class="facts rise rise-2">
+    <div>
+      <dt>Currently</dt>
+      <dd>Head of Growth Marketing &amp; Product Marketing, Uniswap Labs</dd>
+    </div>
+    <div>
+      <dt>Also</dt>
+      <dd>Marketing contractor for <a href="https://availablewarehouses.com" rel="noopener noreferrer">Available Warehouses</a></dd>
+    </div>
+    <div>
+      <dt>Building</dt>
+      <dd><a href="https://usefriday.vercel.app" rel="noopener noreferrer">Friday</a>, a calendar and scheduling app</dd>
+    </div>
+    <div>
+      <dt>Elsewhere</dt>
+      <dd>
+        {social.map((s, i) => (
+          <>
+            <a href={s.href} rel="noopener noreferrer">{s.label}</a>{i < social.length - 1 ? ', ' : ''}
+          </>
+        ))}
+      </dd>
+    </div>
+  </dl>
+
+  <section class="row" aria-labelledby="about">
+    <h2 class="row-label" id="about">About</h2>
+    <div class="row-body--text">
+      <p>
+        I came up through performance media: Warner Bros. Gaming at Merkle, Microsoft at Fetch, then The Sims 4, Apex Legends
+        and EA Sports mobile titles at Electronic Arts. I joined EA&rsquo;s Mobile Growth team as its second member and helped
+        grow it past twenty people.
+      </p>
+      <p>
+        At Dapper Labs I went from IC to running an eight-person team across product marketing, GTM, performance, CRM and
+        affiliates. At Uniswap Labs I launched the Uniswap Wallet on Android and Extension, led GTM for our first integrated
+        campaign, built the martech stack behind attribution and pLTV modeling, and hired a growth marketer, an SEO content marketer and a
+        lead product marketer.
+      </p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="experience">
+    <h2 class="row-label" id="experience">Experience</h2>
+    <div class="row-body">
+      <ul class="cv">
+        {cv.map((r) => (
+          <li>
+            <span class="cv-years">{years(r)}</span>
+            <span>{r.title}, <span class="org">{r.org}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p class="row-more"><a href={`${base}/lore/`}>The long version, from 2010</a></p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="work">
+    <h2 class="row-label" id="work"><a href={`${base}/work/`}>Case studies</a></h2>
+    <ul class="row-body">
+      {projects.map((p) => (
+        <li>
+          <a class="ix" href={`${base}/work/${p.slug}/`}>
+            <span class="ix-year">{p.date}</span>
+            <span class="ix-title">{p.title}</span>
+            <span class="ix-meta">{p.sample ? 'Sample' : p.tags[0]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="row" aria-labelledby="writing">
+    <h2 class="row-label" id="writing"><a href={`${base}/blog/`}>Writing</a></h2>
+    <ul class="row-body">
+      {posts.map((p) => (
+        <li>
+          <a class="ix" href={`${base}/blog/${p.slug}/`}>
+            <time class="ix-year" datetime={formatDate(p.date, 'iso')}>{p.date.getUTCFullYear()}</time>
+            <span class="ix-title">{p.title}</span>
+            <span class="ix-meta tnum">{p.readingMinutes} min</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

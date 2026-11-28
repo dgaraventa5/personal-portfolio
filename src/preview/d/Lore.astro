@@ -1,0 +1,39 @@
+---
+import Layout from './Layout.astro';
+import { timelineByYear, timeline, monthName, paragraphs } from '../content';
+
+const kind = { career: 'Career', education: 'Education', milestone: 'Milestone', personal: 'Personal' } as const;
+---
+
+<Layout title="Lore" description="My professional and personal journey from San Jose State to Uniswap Labs.">
+  <header class="page-head">
+    <h1 class="rise">Lore</h1>
+    <p class="rise rise-2">
+      The long version, from San Jose State to Uniswap Labs: <span class="tnum">{timeline.length}</span> entries, the wins
+      and the detours, in my own words.
+    </p>
+  </header>
+
+  <nav class="years" aria-label="Jump to year">
+    {timelineByYear.map(({ year }) => <a href={`#y${year}`}>{year}</a>)}
+  </nav>
+
+  {timelineByYear.map(({ year, events }) => (
+    <section class="year-row" id={`y${year}`} aria-labelledby={`y${year}-h`}>
+      <h2 id={`y${year}-h`}>{year}</h2>
+      <div class="entries">
+        {events.map((e) => (
+          <article class="entry" id={e.id}>
+            <p class="entry-meta">
+              <span class="smcp">{monthName(e.month, 'long')}</span> &middot; {kind[e.type]}
+            </p>
+            <h3>{e.title}</h3>
+            <div class="entry-body">
+              {paragraphs(e.description).map((p) => <p>{p}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Layout>

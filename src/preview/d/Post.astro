@@ -1,0 +1,39 @@
+---
+import Layout from './Layout.astro';
+import { designs, SAMPLE_NOTE } from '../designs';
+import { getPreviewPosts, neighbors, formatDate, type PreviewPost } from '../content';
+
+interface Props {
+  post: PreviewPost;
+}
+
+const { post } = Astro.props;
+const base = designs.d.base;
+const { prev, next } = neighbors(await getPreviewPosts(), post.slug);
+const { Content } = post;
+---
+
+<Layout title={post.title} description={post.summary}>
+  <header class="detail-head">
+    <p class="detail-kicker rise tnum">
+      <a href={`${base}/blog/`}>Writing</a>, <time datetime={formatDate(post.date, 'iso')}>{formatDate(post.date, 'long')}</time>
+      &middot; {post.readingMinutes} min read
+    </p>
+    <h1 class="rise">{post.title}</h1>
+    <p class="detail-summary rise rise-2">{post.summary}</p>
+    {post.sample && <p class="sample-note rise rise-2">{SAMPLE_NOTE}</p>}
+  </header>
+
+  <article class="split">
+    <Content />
+  </article>
+
+  <nav class="pager" aria-label="More writing">
+    {prev ? (
+      <a class="pager-prev" href={`${base}/blog/${prev.slug}/`}><small>Newer</small><span>{prev.title}</span></a>
+    ) : (
+      <span class="pager-prev"></span>
+    )}
+    {next && <a class="pager-next" href={`${base}/blog/${next.slug}/`}><small>Older</small><span>{next.title}</span></a>}
+  </nav>
+</Layout>

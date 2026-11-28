@@ -1,0 +1,63 @@
+---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import './d.css';
+import PreviewHead from '../shared/PreviewHead.astro';
+import PreviewBar from '../shared/PreviewBar.astro';
+import { designs } from '../designs';
+import { siteConfig } from '../../data/config';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const base = designs.d.base;
+const path = Astro.url.pathname;
+const nav = [
+  { href: `${base}/work/`, label: 'Work' },
+  { href: `${base}/blog/`, label: 'Writing' },
+  { href: `${base}/lore/`, label: 'Lore' },
+];
+const social = siteConfig.socialLinks.map((l) => ({ href: l.url, label: l.platform === 'Twitter' ? 'X' : l.platform }));
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <PreviewHead design="d" title={title} description={description} />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-name" href={`${base}/`} aria-current={path === `${base}/` ? 'page' : undefined}>{siteConfig.name}</a>
+        {nav.map((item) => (
+          <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+        ))}
+        <a class="nav-ext nav-hide-md" href="https://uniswap.org" rel="noopener noreferrer">Uniswap Labs</a>
+        <a class="nav-ext nav-hide-md" href="https://usefriday.vercel.app" rel="noopener noreferrer">Friday</a>
+        {social.map((item) => (
+          <a href={item.href} rel="noopener noreferrer">{item.label}</a>
+        ))}
+        <button class="toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme">
+          <span class="t-light">Light</span> / <span class="t-dark">Dark</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" class="grid">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <span class="tnum">&copy; {new Date().getFullYear()} {siteConfig.name}</span>
+      <span>Set in Source Serif 4 and Hanken Grotesk</span>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <PreviewBar design="d" />
+  </body>
+</html>
