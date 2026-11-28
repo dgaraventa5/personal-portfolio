@@ -1,0 +1,104 @@
+---
+import Layout from './Layout.astro';
+import Cover from './Cover.astro';
+import { designs, SAMPLE_NOTE } from '../designs';
+import { getPreviewProjects, neighbors, pad, type PreviewProject } from '../content';
+
+interface Props {
+  project: PreviewProject;
+}
+
+const { project } = Astro.props;
+const base = designs.a.base;
+const all = await getPreviewProjects();
+const index = all.findIndex((p) => p.slug === project.slug) + 1;
+const { prev, next } = neighbors(all, project.slug);
+const toc = project.headings.filter((h) => h.depth === 2);
+const { Content } = project;
+---
+
+<Layout title={project.title} description={project.summary}>
+  <article>
+    <header class="article-head">
+      <div class="wrap grid">
+        <nav class="crumbs label" aria-label="Breadcrumb">
+          <a href={`${base}/`}>Index</a><span aria-hidden="true">/</span><a href={`${base}/work/`}>Work</a><span aria-hidden="true">/</span><span>{pad(index)}</span>
+        </nav>
+        <dl class="meta">
+          <div>
+            <dt class="label">Year</dt>
+            <dd>{project.date}</dd>
+          </div>
+          <div>
+            <dt class="label">Disciplines</dt>
+            <dd>{project.tags.join(', ')}</dd>
+          </div>
+          <div>
+            <dt class="label">Reading time</dt>
+            <dd>{project.readingMinutes} min</dd>
+          </div>
+          {project.link && (
+            <div>
+              <dt class="label">Link</dt>
+              <dd><a href={project.link} target="_blank" rel="noopener noreferrer">{new URL(project.link).hostname} ↗</a></dd>
+            </div>
+          )}
+        </dl>
+        <div class="headline">
+          <p class="label label--blue" style="margin-bottom:20px">Case study {pad(index)}</p>
+          <h1>{project.title}</h1>
+          <p class="deck">{project.summary}</p>
+        </div>
+      </div>
+    </header>
+
+    {project.sample && (
+      <div class="wrap" style="margin-bottom:24px">
+        <p class="sample-strip label">{SAMPLE_NOTE}</p>
+      </div>
+    )}
+
+    <div class="wrap article-cover">
+      <div class="cover">
+        {project.coverImage ? (
+          <img src={project.coverImage} alt="" />
+        ) : (
+          <Cover slug={project.slug} index={index} variant={index} ratio="wide" />
+        )}
+      </div>
+    </div>
+
+    <div class="wrap grid article-body">
+      {toc.length > 0 && (
+        <nav class="toc" aria-label="On this page">
+          <span class="label">(Contents)</span>
+          <ol>
+            {toc.map((h, i) => (
+              <li><a href={`#${h.slug}`}><span class="label">{pad(i + 1)}</span>{h.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <nav class="pager" aria-label="More case studies">
+    <div class="wrap grid">
+      {prev && (
+        <a href={`${base}/work/${prev.slug}/`}>
+          <span class="label">← Previous</span>
+          <strong>{prev.title}</strong>
+        </a>
+      )}
+      {next && (
+        <a href={`${base}/work/${next.slug}/`} class:list={{ 'next-only': !prev }}>
+          <span class="label">Next →</span>
+          <strong>{next.title}</strong>
+        </a>
+      )}
+    </div>
+  </nav>
+</Layout>

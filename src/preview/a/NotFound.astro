@@ -1,0 +1,35 @@
+---
+import Layout from './Layout.astro';
+import { designs } from '../designs';
+
+const base = designs.a.base;
+const links = [
+  { href: `${base}/`, label: 'Index' },
+  { href: `${base}/work/`, label: 'Work' },
+  { href: `${base}/blog/`, label: 'Writing' },
+  { href: `${base}/lore/`, label: 'Lore' },
+];
+---
+
+<Layout title="404: Page not found">
+  <section class="lost">
+    <div class="wrap grid">
+      <h1 class="lost-num">404<i class="dot" aria-hidden="true"></i></h1>
+      <div class="lost-copy">
+        <span class="label label--blue">(Error) Not in the index</span>
+        <p>This page doesn't exist, or it moved. Try one of these instead.</p>
+      </div>
+      <ol class="index lost-links">
+        {links.map((l, i) => (
+          <li>
+            <a class="index-row" href={l.href}>
+              <span class="num label">0{i}</span>
+              <span class="title" style="grid-column: 2 / span 9">{l.label}</span>
+              <span class="go arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Layout>

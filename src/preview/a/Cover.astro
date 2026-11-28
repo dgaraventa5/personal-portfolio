@@ -1,0 +1,74 @@
+---
+import { seeded, pad } from '../content';
+
+interface Props {
+  slug: string;
+  index: number;
+  ratio?: 'wide' | 'standard';
+  variant?: number;
+}
+
+const { slug, index, ratio = 'standard', variant } = Astro.props;
+const rand = seeded(slug);
+const W = 1200;
+const H = ratio === 'wide' ? 600 : 900;
+const roll = Math.floor(rand() * 3);
+const kind = variant === undefined ? roll : variant % 3;
+
+const blue = 'var(--blue)';
+const fg = 'var(--fg)';
+const rule = 'var(--rule-strong)';
+
+const cols = 12;
+const colW = W / cols;
+const bars = Array.from({ length: 8 }, (_, i) => ({
+  x: colW * (2 + i) + 6,
+  h: H * (0.18 + rand() * 0.6),
+  accent: i === 2 + Math.floor(rand() * 5),
+}));
+const cells = Array.from({ length: 6 * 4 }, (_, i) => ({
+  x: (i % 6) * (W / 6),
+  y: Math.floor(i / 6) * (H / 4),
+  fill: rand() < 0.28 ? blue : rand() < 0.08 ? fg : 'none',
+}));
+const r = H * (0.42 + rand() * 0.2);
+const cx = W * (0.55 + rand() * 0.25);
+const cy = H * (0.35 + rand() * 0.3);
+---
+
+<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Generated cover illustration" preserveAspectRatio="xMidYMid slice">
+  <g style={`stroke:${rule}`} stroke-width="1" opacity="0.6">
+    {Array.from({ length: cols - 1 }, (_, i) => (
+      <line x1={colW * (i + 1)} y1="0" x2={colW * (i + 1)} y2={H} />
+    ))}
+  </g>
+  {kind === 0 && (
+    <g>
+      <circle cx={cx} cy={cy} r={r} style={`fill:${blue}`} />
+      <rect x={colW} y={H * 0.62} width={colW * 5} height={H * 0.06} style={`fill:${fg}`} />
+      <rect x={colW} y={H * 0.72} width={colW * 3} height={H * 0.02} style={`fill:${fg}`} />
+    </g>
+  )}
+  {kind === 1 && (
+    <g>
+      {cells.map((c) => (
+        <rect x={c.x + 1} y={c.y + 1} width={W / 6 - 2} height={H / 4 - 2} style={`fill:${c.fill};stroke:${rule}`} />
+      ))}
+    </g>
+  )}
+  {kind === 2 && (
+    <g>
+      {bars.map((b) => (
+        <rect x={b.x} y={H - b.h} width={colW - 12} height={b.h} style={`fill:${b.accent ? fg : blue}`} />
+      ))}
+    </g>
+  )}
+  <text
+    x={W - 32}
+    y={H - 32}
+    text-anchor="end"
+    style={`fill:${fg}`}
+    font-family="Geist Mono, monospace"
+    font-size="28"
+    letter-spacing="3">{`NO. ${pad(index)}`}</text>
+</svg>

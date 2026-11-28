@@ -1,0 +1,21 @@
+---
+import { designs } from '../designs';
+import { timeline, timelineSpan } from '../content';
+
+const base = designs.a.base;
+const years = Array.from({ length: timelineSpan.to - timelineSpan.from + 1 }, (_, i) => timelineSpan.from + i);
+const byYear = (y: number) => timeline.filter((e) => e.year === y).sort((a, b) => (a.month ?? 0) - (b.month ?? 0));
+---
+
+<div>
+  <nav class="ribbon" style={`--years:${years.length}`} aria-label="Timeline entries by year">
+    {years.map((y) => (
+      <a href={`${base}/lore/#y${y}`} aria-label={`${y}: ${byYear(y).length} entries`}>
+        {byYear(y).map((e) => <i class:list={['tick', `type-${e.type}`]} title={e.title} />)}
+      </a>
+    ))}
+  </nav>
+  <div class="ribbon-years" style={`--years:${years.length}`} aria-hidden="true">
+    {years.map((y) => <span>’{String(y).slice(2)}</span>)}
+  </div>
+</div>

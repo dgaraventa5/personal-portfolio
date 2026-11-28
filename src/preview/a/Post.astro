@@ -1,0 +1,75 @@
+---
+import Layout from './Layout.astro';
+import { designs, SAMPLE_NOTE } from '../designs';
+import { getPreviewPosts, neighbors, formatDate, type PreviewPost } from '../content';
+
+interface Props {
+  post: PreviewPost;
+}
+
+const { post } = Astro.props;
+const base = designs.a.base;
+const { prev, next } = neighbors(await getPreviewPosts(), post.slug);
+const { Content } = post;
+---
+
+<Layout title={post.title} description={post.summary}>
+  <article>
+    <header class="article-head">
+      <div class="wrap grid">
+        <nav class="crumbs label" aria-label="Breadcrumb">
+          <a href={`${base}/`}>Index</a><span aria-hidden="true">/</span><a href={`${base}/blog/`}>Writing</a>
+        </nav>
+        <dl class="meta">
+          <div>
+            <dt class="label">Published</dt>
+            <dd><time datetime={formatDate(post.date, 'iso')}>{formatDate(post.date, 'long')}</time></dd>
+          </div>
+          <div>
+            <dt class="label">Reading time</dt>
+            <dd>{post.readingMinutes} min</dd>
+          </div>
+          {post.tags.length > 0 && (
+            <div>
+              <dt class="label">Filed under</dt>
+              <dd>{post.tags.join(', ')}</dd>
+            </div>
+          )}
+        </dl>
+        <div class="headline headline--post">
+          <h1>{post.title}</h1>
+          <p class="deck">{post.summary}</p>
+        </div>
+      </div>
+    </header>
+
+    {post.sample && (
+      <div class="wrap" style="margin-bottom:48px">
+        <p class="sample-strip label">{SAMPLE_NOTE}</p>
+      </div>
+    )}
+
+    <div class="wrap grid article-body">
+      <div class="prose prose--narrow">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <nav class="pager" aria-label="More writing">
+    <div class="wrap grid">
+      {prev && (
+        <a href={`${base}/blog/${prev.slug}/`}>
+          <span class="label">← Newer</span>
+          <strong>{prev.title}</strong>
+        </a>
+      )}
+      {next && (
+        <a href={`${base}/blog/${next.slug}/`} class:list={{ 'next-only': !prev }}>
+          <span class="label">Older →</span>
+          <strong>{next.title}</strong>
+        </a>
+      )}
+    </div>
+  </nav>
+</Layout>
