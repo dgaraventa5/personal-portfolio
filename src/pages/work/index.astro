@@ -1,72 +1,51 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Navigation from '../../components/Navigation.astro';
-import Footer from '../../components/Footer.astro';
-import { getCollection } from 'astro:content';
+import { getProjects } from '../../lib/content';
 
-const projects = (await getCollection('projects'))
-  .filter(p => !p.data.draft)
-  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+const projects = await getProjects();
 ---
 
-<BaseLayout 
-  title="Work - Dom Garaventa" 
+<BaseLayout
+  title="Work - Dom Garaventa"
   description="Marketing and growth case studies from Uniswap Labs, Dapper Labs, Electronic Arts, and more."
 >
-  <Navigation />
-  
-  <main class="min-h-screen py-24 px-4 sm:px-6">
-    <div class="container mx-auto max-w-6xl">
-      <div class="mb-16">
-        <div class="mb-8 flex items-center gap-4">
-          <div class="w-12 h-1 bg-accent"></div>
-          <span class="font-mono uppercase tracking-widest text-sm text-accent font-bold">Portfolio</span>
-        </div>
-        <h1 class="text-5xl sm:text-7xl font-bold tracking-tighter mb-6">
-          Selected Work<span class="text-accent">.</span>
-        </h1>
-        <p class="text-xl text-muted-foreground max-w-2xl">
-          Case studies and projects from my work in growth marketing, product marketing, and web3.
-        </p>
-      </div>
+  <header class="page-head">
+    <h1 class="rise">Case studies</h1>
+    <p class="rise rise-2">
+      Case studies and projects from my work in growth marketing, product marketing, and crypto at Uniswap Labs, Dapper
+      Labs, Electronic Arts and more.
+    </p>
+  </header>
 
-      {projects.length === 0 ? (
-        <div class="text-center py-24">
-          <p class="text-2xl text-muted-foreground mb-6">Case studies coming soon.</p>
-          <p class="text-muted-foreground">I'm currently writing up detailed breakdowns of projects from Uniswap, Dapper Labs, and more.</p>
-        </div>
-      ) : (
-        <div class="grid md:grid-cols-2 gap-8">
-          {projects.map((project) => (
-            <a 
-              href={`/work/${project.slug}`} 
-              class="group border border-border p-8 hover:border-accent transition-colors"
-            >
-              <div class="mb-6">
-                <div class="flex items-center justify-between mb-4">
-                  <span class="text-sm font-mono text-muted-foreground">{project.data.date}</span>
-                  {project.data.featured && (
-                    <span class="text-xs font-mono uppercase tracking-wider text-accent">Featured</span>
-                  )}
-                </div>
-                <h2 class="text-2xl font-bold mb-3 group-hover:text-accent transition-colors">
-                  {project.data.title}
-                </h2>
-                <p class="text-muted-foreground">{project.data.summary}</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                {project.data.tags.map((tag) => (
-                  <span class="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </a>
+  <section class="row" aria-label="All case studies">
+    {projects.length > 0 ? (
+      <>
+        <p class="row-label tnum muted">{projects.length} {projects.length === 1 ? 'entry' : 'entries'}</p>
+        <ul class="row-body">
+          {projects.map((p) => (
+            <li>
+              <a class="ix" href={`/work/${p.slug}`}>
+                <span class="ix-year">{p.data.date}</span>
+                <span class="ix-title">
+                  {p.data.title}
+                  <span class="ix-summary">{p.data.summary}</span>
+                </span>
+                <span class="ix-meta">
+                  {p.data.featured && <span class="flag">Featured</span>}
+                  {p.data.tags.slice(0, 2).join(', ')}
+                </span>
+              </a>
+            </li>
           ))}
-        </div>
-      )}
-    </div>
-  </main>
-
-  <Footer />
+        </ul>
+      </>
+    ) : (
+      <>
+        <p class="row-label muted">Coming soon</p>
+        <p class="row-body empty">
+          I&rsquo;m currently writing up detailed breakdowns of projects from Uniswap, Dapper Labs, and more.
+        </p>
+      </>
+    )}
+  </section>
 </BaseLayout>

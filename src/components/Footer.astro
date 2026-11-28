@@ -2,26 +2,8 @@
 import { siteConfig } from '../data/config';
 ---
 
-<footer class="border-t border-border mt-24">
-  <div class="container mx-auto px-4 sm:px-6 py-12">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-      <p class="text-sm text-muted-foreground">
-        © {new Date().getFullYear()} {siteConfig.name}
-      </p>
-      
-      <div class="flex items-center gap-6">
-        {siteConfig.socialLinks.map((link) => (
-          <a 
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-muted-foreground hover:text-accent transition-colors text-sm uppercase tracking-widest font-mono"
-            aria-label={link.platform}
-          >
-            {link.platform}
-          </a>
-        ))}
-      </div>
-    </div>
-  </div>
+<footer class="foot">
+  <span class="tnum">&copy; {new Date().getFullYear()} {siteConfig.name}</span>
+  <span>Set in Source Serif 4 and Hanken Grotesk</span>
+  <a href="#top">Back to top</a>
 </footer>

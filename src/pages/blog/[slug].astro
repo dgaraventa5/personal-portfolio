@@ -1,62 +1,41 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Navigation from '../../components/Navigation.astro';
-import Footer from '../../components/Footer.astro';
-import { getCollection } from 'astro:content';
+import { getPosts, neighbors, readingMinutes, formatDate } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
-  return posts
-    .filter(p => !p.data.draft)
-    .map(post => ({
-      params: { slug: post.slug },
-      props: { post },
-    }));
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, ...neighbors(posts, post.slug) },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, prev, next } = Astro.props;
 const { Content } = await post.render();
+const { title, summary, date, tags } = post.data;
 ---
 
-<BaseLayout 
-  title={`${post.data.title} - Dom Garaventa`} 
-  description={post.data.summary}
->
-  <Navigation />
-  
-  <main class="min-h-screen py-24 px-4 sm:px-6">
-    <article class="container mx-auto max-w-3xl">
-      <header class="mb-12">
-        <div class="mb-6">
-          <a href="/blog" class="text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors">
-            ← Back to Writing
-          </a>
-        </div>
-        
-        <h1 class="text-4xl sm:text-6xl font-bold tracking-tighter mb-6">
-          {post.data.title}
-        </h1>
-        
-        <div class="flex items-center gap-6 text-sm text-muted-foreground mb-6">
-          <time datetime={post.data.date.toISOString()}>
-            {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-          </time>
-        </div>
-        
-        <div class="flex flex-wrap gap-2">
-          {post.data.tags.map((tag) => (
-            <span class="px-3 py-1 text-xs font-mono uppercase tracking-wider border border-border">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </header>
+<BaseLayout title={`${title} - Dom Garaventa`} description={summary}>
+  <header class="detail-head">
+    <p class="detail-kicker rise tnum">
+      <a href="/blog">Writing</a>, <time datetime={formatDate(date, 'iso')}>{formatDate(date, 'long')}</time>
+      &middot; {readingMinutes(post.body)} min read
+    </p>
+    <h1 class="rise">{title}</h1>
+    <p class="detail-summary rise rise-2">{summary}</p>
+    {tags.length > 0 && <p class="detail-tags rise rise-2">{tags.join(' \u00b7 ')}</p>}
+  </header>
 
-      <div class="article-content prose prose-invert max-w-none">
-        <Content />
-      </div>
-    </article>
-  </main>
+  <article class="split">
+    <Content />
+  </article>
 
-  <Footer />
+  <nav class="pager" aria-label="More writing">
+    {prev ? (
+      <a class="pager-prev" href={`/blog/${prev.slug}`}><small>Newer</small><span>{prev.data.title}</span></a>
+    ) : (
+      <span class="pager-prev"></span>
+    )}
+    {next && <a class="pager-next" href={`/blog/${next.slug}`}><small>Older</small><span>{next.data.title}</span></a>}
+  </nav>
 </BaseLayout>

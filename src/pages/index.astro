@@ -1,146 +1,116 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Navigation from '../components/Navigation.astro';
-import Footer from '../components/Footer.astro';
 import { siteConfig } from '../data/config';
-import { getCollection } from 'astro:content';
+import { getProjects, getPosts, roles, readingMinutes, formatDate, socialLinks } from '../lib/content';
 
-const projects = (await getCollection('projects'))
-  .filter(p => !p.data.draft && p.data.featured)
-  .sort((a, b) => b.data.date.localeCompare(a.data.date))
-  .slice(0, 3);
-
-const posts = (await getCollection('posts'))
-  .filter(p => !p.data.draft)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
+const projects = (await getProjects()).slice(0, 4);
+const posts = (await getPosts()).slice(0, 3);
+const social = socialLinks(siteConfig.socialLinks);
 ---
 
 <BaseLayout title={siteConfig.title} description={siteConfig.description}>
-  <Navigation />
-  
-  <!-- Hero -->
-  <section class="min-h-screen flex items-center px-6 py-24 border-b border-border">
-    <div class="container mx-auto">
-      <div class="max-w-4xl">
-        <div class="mb-8 flex items-center gap-4">
-          <div class="w-12 h-1 bg-accent"></div>
-          <span class="font-mono uppercase tracking-widest text-sm text-accent font-bold">
-            Growth | Marketing | Strategy
-          </span>
-        </div>
+  <h1 class="manifesto rise">
+    I lead growth and product marketing at Uniswap&nbsp;Labs, across Apps, API, Unichain and Protocols. Before that I led
+    the marketing team behind NBA Top Shot at Dapper Labs, and ran user acquisition for EA Sports mobile titles. I learned
+    to code before I bought my first ad, and I still build my own&nbsp;products.
+  </h1>
 
-        <h1 class="text-6xl sm:text-8xl font-bold tracking-tighter mb-12 text-foreground leading-[0.9]">
-          {siteConfig.name.toUpperCase()}<span class="text-accent">.</span>
-        </h1>
+  <dl class="facts rise rise-2">
+    <div>
+      <dt>Currently</dt>
+      <dd>Head of Growth Marketing &amp; Product Marketing, Uniswap Labs</dd>
+    </div>
+    <div>
+      <dt>Also</dt>
+      <dd>Marketing contractor for <a href="https://availablewarehouses.com" rel="noopener noreferrer">Available Warehouses</a></dd>
+    </div>
+    <div>
+      <dt>Building</dt>
+      <dd><a href="https://usefriday.vercel.app" rel="noopener noreferrer">Friday</a>, a calendar and scheduling app</dd>
+    </div>
+    <div>
+      <dt>Elsewhere</dt>
+      <dd>
+        {social.map((s, i) => (
+          <>
+            <a href={s.href} rel="noopener noreferrer">{s.label}</a>{i < social.length - 1 ? ', ' : ''}
+          </>
+        ))}
+      </dd>
+    </div>
+  </dl>
 
-        <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
-          <div class="flex-shrink-0">
-            <img 
-              src="/dom-headshot.jpg" 
-              alt="Dom Garaventa headshot" 
-              class="w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 object-cover border-2 border-border"
-            />
-          </div>
-          
-          <div class="border-l-2 border-border pl-8 md:pl-12">
-            <div class="space-y-8 text-xl md:text-2xl font-medium leading-tight text-muted-foreground max-w-2xl">
-              <p class="text-foreground">
-                {siteConfig.tagline}
-              </p>
-              <p>
-                Head of Growth Marketing & Product Marketing at Uniswap Labs. Marketing contracting for Available Warehouses.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap gap-6 mt-16 md:pl-52 lg:pl-60">
-          <a href="/work" class="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest hover:text-accent transition-colors">
-            View Work
-            <svg class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
-          <a href="/blog" class="group flex items-center gap-3 text-lg font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors">
-            Read Writing
-            <svg class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
+  <section class="row" aria-labelledby="about">
+    <h2 class="row-label" id="about">About</h2>
+    <div class="row-body--text">
+      <p>
+        I came up through performance media: Warner Bros. Gaming at Merkle, Microsoft at Fetch, then The Sims 4, Apex Legends
+        and EA Sports mobile titles at Electronic Arts. I joined EA&rsquo;s Mobile Growth team as its second member and helped
+        grow it past twenty people.
+      </p>
+      <p>
+        At Dapper Labs I went from IC to running an eight-person team across product marketing, GTM, performance, CRM and
+        affiliates. At Uniswap Labs I launched the Uniswap Wallet on Android and Extension, led GTM for our first integrated
+        campaign, built the martech stack behind attribution and pLTV modeling, and hired a growth marketer, an SEO content
+        marketer and a lead product marketer.
+      </p>
     </div>
   </section>
 
-  <!-- Featured Work -->
-  {projects.length > 0 && (
-    <section class="py-24 bg-muted/30">
-      <div class="container mx-auto px-4 sm:px-6">
-        <div class="flex items-center justify-between mb-12">
-          <h2 class="text-4xl lg:text-5xl font-bold tracking-tighter">Featured Work</h2>
-          <a href="/work" class="hidden sm:flex items-center gap-2 text-sm font-mono uppercase tracking-widest hover:text-accent transition-colors">
-            View all
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
-        </div>
+  <section class="row" aria-labelledby="experience">
+    <h2 class="row-label" id="experience">Experience</h2>
+    <div class="row-body">
+      <ul class="cv">
+        {roles.map((r) => (
+          <li class:list={{ 'is-current': r.current }}>
+            <span class="cv-years">{r.current ? 'Now' : r.year}</span>
+            <span>{r.title}, <span class="org">{r.org}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p class="row-more"><a href="/lore">The long version, from 2010</a></p>
+    </div>
+  </section>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <a href={`/work/${project.slug}`} class="group border border-border p-6 hover:border-accent transition-colors">
-              <div class="mb-4">
-                <h3 class="text-xl font-bold mb-2 group-hover:text-accent transition-colors">{project.data.title}</h3>
-                <p class="text-sm text-muted-foreground">{project.data.summary}</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                {project.data.tags.map((tag) => (
-                  <span class="text-xs font-mono uppercase tracking-wider text-muted-foreground">{tag}</span>
-                ))}
-              </div>
+  <section class="row" aria-labelledby="work">
+    <h2 class="row-label" id="work"><a href="/work">Case studies</a></h2>
+    {projects.length > 0 ? (
+      <ul class="row-body">
+        {projects.map((p) => (
+          <li>
+            <a class="ix" href={`/work/${p.slug}`}>
+              <span class="ix-year">{p.data.date}</span>
+              <span class="ix-title">{p.data.title}</span>
+              <span class="ix-meta">{p.data.tags[0]}</span>
             </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="row-body empty">
+        I&rsquo;m writing up detailed breakdowns of projects from Uniswap, Dapper Labs, and more.
+      </p>
+    )}
+  </section>
 
-  <!-- Latest Posts -->
-  {posts.length > 0 && (
-    <section class="py-24">
-      <div class="container mx-auto px-4 sm:px-6">
-        <div class="flex items-center justify-between mb-12">
-          <h2 class="text-4xl lg:text-5xl font-bold tracking-tighter">Latest Posts</h2>
-          <a href="/blog" class="hidden sm:flex items-center gap-2 text-sm font-mono uppercase tracking-widest hover:text-accent transition-colors">
-            Read all
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
-        </div>
-
-        <div class="space-y-6">
-          {posts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="group flex flex-col sm:flex-row sm:items-center justify-between p-6 border border-border hover:border-accent transition-colors">
-              <div class="flex-1 mb-4 sm:mb-0">
-                <h3 class="text-2xl font-bold mb-2 group-hover:text-accent transition-colors">{post.data.title}</h3>
-                <p class="text-muted-foreground mb-3">{post.data.summary}</p>
-                <div class="flex flex-wrap gap-2">
-                  {post.data.tags.map((tag) => (
-                    <span class="text-xs font-mono uppercase tracking-wider text-muted-foreground">{tag}</span>
-                  ))}
-                </div>
-              </div>
-              <div class="text-sm font-mono text-muted-foreground whitespace-nowrap sm:ml-6">
-                {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-              </div>
+  <section class="row" aria-labelledby="writing">
+    <h2 class="row-label" id="writing"><a href="/blog">Writing</a></h2>
+    {posts.length > 0 ? (
+      <ul class="row-body">
+        {posts.map((p) => (
+          <li>
+            <a class="ix" href={`/blog/${p.slug}`}>
+              <time class="ix-year" datetime={formatDate(p.data.date, 'iso')}>{p.data.date.getUTCFullYear()}</time>
+              <span class="ix-title">{p.data.title}</span>
+              <span class="ix-meta tnum">{readingMinutes(p.body)} min</span>
             </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <Footer />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="row-body empty">
+        I&rsquo;m working on sharing lessons learned from scaling products at Uniswap, Dapper Labs, and EA.
+      </p>
+    )}
+  </section>
 </BaseLayout>

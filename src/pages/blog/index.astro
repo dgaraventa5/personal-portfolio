@@ -1,68 +1,45 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Navigation from '../../components/Navigation.astro';
-import Footer from '../../components/Footer.astro';
-import { getCollection } from 'astro:content';
+import { getPosts, readingMinutes, formatDate } from '../../lib/content';
 
-const posts = (await getCollection('posts'))
-  .filter(p => !p.data.draft)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const posts = await getPosts();
 ---
 
-<BaseLayout 
-  title="Writing - Dom Garaventa" 
-  description="Thoughts on marketing, growth, crypto, and building products."
->
-  <Navigation />
-  
-  <main class="min-h-screen py-24 px-4 sm:px-6">
-    <div class="container mx-auto max-w-4xl">
-      <div class="mb-16">
-        <div class="mb-8 flex items-center gap-4">
-          <div class="w-12 h-1 bg-accent"></div>
-          <span class="font-mono uppercase tracking-widest text-sm text-accent font-bold">Writing</span>
-        </div>
-        <h1 class="text-5xl sm:text-7xl font-bold tracking-tighter mb-6">
-          Blog<span class="text-accent">.</span>
-        </h1>
-        <p class="text-xl text-muted-foreground">
-          Thoughts on marketing, growth, crypto, and building products.
-        </p>
-      </div>
+<BaseLayout title="Writing - Dom Garaventa" description="Thoughts on marketing, growth, crypto, and building products.">
+  <header class="page-head">
+    <h1 class="rise">Writing</h1>
+    <p class="rise rise-2">Thoughts on marketing, growth, crypto, and building products.</p>
+  </header>
 
-      {posts.length === 0 ? (
-        <div class="text-center py-24">
-          <p class="text-2xl text-muted-foreground mb-6">Posts coming soon.</p>
-          <p class="text-muted-foreground">I'm working on sharing lessons learned from scaling products at Uniswap, Dapper Labs, and EA.</p>
-        </div>
-      ) : (
-        <div class="space-y-8">
-          {posts.map((post) => (
-            <article class="border-b border-border pb-8 last:border-0">
-              <a href={`/blog/${post.slug}`} class="group">
-                <h2 class="text-3xl font-bold mb-3 group-hover:text-accent transition-colors">
-                  {post.data.title}
-                </h2>
-                <p class="text-muted-foreground mb-4">{post.data.summary}</p>
-                <div class="flex items-center justify-between">
-                  <div class="flex flex-wrap gap-2">
-                    {post.data.tags.map((tag) => (
-                      <span class="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <time class="text-sm font-mono text-muted-foreground" datetime={post.data.date.toISOString()}>
-                    {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-                  </time>
-                </div>
+  <section class="row" aria-label="All posts">
+    {posts.length > 0 ? (
+      <>
+        <p class="row-label tnum muted">{posts.length} {posts.length === 1 ? 'entry' : 'entries'}</p>
+        <ul class="row-body">
+          {posts.map((p) => (
+            <li>
+              <a class="ix" href={`/blog/${p.slug}`}>
+                <span class="ix-year">{p.data.date.getUTCFullYear()}</span>
+                <span class="ix-title">
+                  {p.data.title}
+                  <span class="ix-summary">{p.data.summary}</span>
+                </span>
+                <span class="ix-meta tnum">
+                  <time datetime={formatDate(p.data.date, 'iso')}>{formatDate(p.data.date)}</time> &middot;
+                  {readingMinutes(p.body)} min
+                </span>
               </a>
-            </article>
+            </li>
           ))}
-        </div>
-      )}
-    </div>
-  </main>
-
-  <Footer />
+        </ul>
+      </>
+    ) : (
+      <>
+        <p class="row-label muted">Coming soon</p>
+        <p class="row-body empty">
+          I&rsquo;m working on sharing lessons learned from scaling products at Uniswap, Dapper Labs, and EA.
+        </p>
+      </>
+    )}
+  </section>
 </BaseLayout>
