@@ -246,7 +246,7 @@ img {
 }
 
 
-/* Intro: headshot close beside name, lead, and a muted current-role line */
+/* Intro: modest name, reading-size lead with one italic accent and an inline link */
 
 .intro {
   grid-column: 1 / -1;
@@ -273,31 +273,45 @@ img {
 .intro-copy {
   flex: 1 1 auto;
   min-width: 0;
-  max-width: 34em;
+  max-width: 32em;
 }
 
 .intro-name {
   font-family: var(--serif);
   font-optical-sizing: auto;
-  font-size: clamp(26px, 2.2vw, 34px);
+  font-size: clamp(18px, 1.35vw, 22px);
   font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.014em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .intro-lead {
-  margin-top: 12px;
-  font-size: var(--t-lead);
-  line-height: 1.45;
+  margin-top: 10px;
+  font-size: clamp(17px, 1.15vw, 19px);
+  line-height: 1.5;
   color: var(--ink-2);
   text-wrap: pretty;
 }
 
-.intro-meta {
-  margin-top: 12px;
-  font-size: var(--t-small);
-  line-height: 1.4;
-  color: var(--muted);
+.intro-accent {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.intro-lead a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--rule-strong);
+}
+
+.intro-lead a:hover,
+.intro-lead a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 .facts {
@@ -1171,13 +1185,11 @@ a:focus-visible .thumb::after {
     max-width: none;
   }
   .intro-name {
-    font-size: 28px;
+    font-size: 20px;
   }
   .intro-lead {
     margin-top: 10px;
-  }
-  .intro-meta {
-    margin-top: 10px;
+    font-size: 17.5px;
   }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
