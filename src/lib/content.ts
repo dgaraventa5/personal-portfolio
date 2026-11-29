@@ -47,13 +47,19 @@ const careerEvents = allTimelineEvents
   .filter((e) => e.type === 'career' && e.year >= 2017 && companyOf(e))
   .sort((a, b) => b.year * 12 + (b.month ?? 1) - (a.year * 12 + (a.month ?? 1)));
 
+const monthYear = (e: TimelineEvent) => [monthName(e.month), e.year].filter(Boolean).join(' ');
+
 export const roles = careerEvents.map((e, i) => {
-  const end = i === 0 ? undefined : careerEvents[i - 1].year;
+  const next = i === 0 ? undefined : careerEvents[i - 1];
+  const end = next?.year;
   return {
     id: e.id,
     title: e.title.replace(/ at .+$/, ''),
     org: companyOf(e)!,
     years: end === undefined ? `${e.year} – Now` : end === e.year ? `${e.year}` : `${e.year} – ${end}`,
+    /** e.g. "December 2024 – August 2026" */
+    span: `${monthYear(e)} – ${next ? monthYear(next) : 'present'}`,
+    description: e.description,
     current: i === 0,
   };
 });

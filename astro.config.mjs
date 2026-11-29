@@ -1,5 +1,6 @@
 import { defineConfig, passthroughImageService } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel/static';
 
 // If sharp's native binary can't load (wrong Node architecture, skipped optional
@@ -22,7 +23,13 @@ const devImageFallback = {
 
 export default defineConfig({
   site: 'https://domgaraventa.com',
-  integrations: [mdx(), devImageFallback],
+  // Canonical URLs end in a slash; Vercel 308-redirects the slashless form.
+  trailingSlash: 'always',
+  integrations: [
+    mdx(),
+    sitemap({ filter: (page) => !page.endsWith('/404/') }),
+    devImageFallback,
+  ],
   output: 'static',
   adapter: vercel({
     webAnalytics: { enabled: true }
