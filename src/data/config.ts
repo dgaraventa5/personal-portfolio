@@ -5,7 +5,7 @@ export const siteConfig = {
   title: "Dom Garaventa – Head of Marketing at Uniswap Labs",
   description:
     "Dom Garaventa is Head of Marketing at Uniswap Labs, based in Encinitas, California. Previously marketing at Dapper Labs and user acquisition at EA.",
-  statement: "I’m a marketer who learned to code first. I’d rather build the tool, the test or the team than buy the answer.",
+  statement: "I’m the marketer you hand the messy problem to. Technical enough to build it, operational enough to run it, scrappy enough to ship it before the deadline.",
   url: "https://domgaraventa.com",
   locale: "en_US",
   ogImage: "/og/default.png",

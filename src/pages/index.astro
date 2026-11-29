@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig, location } from '../data/config';
+import { siteConfig } from '../data/config';
 import Thumb from '../components/Thumb.astro';
 import { getProjects, getPosts, roles, readingMinutes, formatDate, socialLinks } from '../lib/content';
 
@@ -48,10 +48,6 @@ const statement = siteConfig.statement.replace(/ (\S+)$/, '\u00a0$1');
     <div>
       <dt>Also</dt>
       <dd>Marketing contractor for <a href={person.contracting.url} rel="noopener noreferrer">{person.contracting.name}</a></dd>
-    </div>
-    <div>
-      <dt>Based</dt>
-      <dd>{location}</dd>
     </div>
     <div>
       <dt>Elsewhere</dt>
