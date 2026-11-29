@@ -12,7 +12,7 @@ Personal website and portfolio built with Astro, showcasing marketing and growth
 
 ## Design
 
-Editorial and typographic: a serif manifesto, hairline rules and a 12-column grid.
+Editorial and typographic: quiet serif titles, hairline rules and a 12-column grid.
 
 - Light theme only: paper `#F6F5F1`, ink `#1A1A18`, accent ink blue `#1F3D8A`
 - One accent only, used for in-text links, note and list markers, the current role and small details

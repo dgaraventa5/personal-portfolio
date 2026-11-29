@@ -1,15 +1,19 @@
 // Regenerates the homepage portrait from src/assets/dom-headshot.jpg.
 // The output is committed to public/ so the image is a plain static file in dev
 // and production, with no on-demand processing (and no native sharp binary) at runtime.
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readdir, unlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const source = fileURLToPath(new URL('../src/assets/dom-headshot.jpg', import.meta.url));
 const outDir = fileURLToPath(new URL('../public/images/', import.meta.url));
-const widths = [80, 136, 160, 272];
+// 1x / 2x for the quiet hero sizes (100 mobile, 170 desktop).
+const widths = [100, 170, 200, 340];
 
 await mkdir(outDir, { recursive: true });
+for (const file of await readdir(outDir)) {
+  if (/^dom-headshot-\d+\.webp$/.test(file)) await unlink(`${outDir}${file}`);
+}
 for (const w of widths) {
   await sharp(source)
     .rotate()
