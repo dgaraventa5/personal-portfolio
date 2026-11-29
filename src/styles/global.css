@@ -443,6 +443,9 @@ a.ix:hover {
   border-radius: 2px;
   outline: 1px solid var(--rule);
   outline-offset: -1px;
+}
+
+.thumb {
   background: var(--duo);
   isolation: isolate;
 }
@@ -452,17 +455,12 @@ a.ix:hover {
   height: 100%;
   object-fit: cover;
   object-position: center;
-}
-
-.thumb img,
-.portrait img {
   filter: var(--duo-filter);
   transition: filter 0.4s var(--ease);
 }
 
 /* Duotone: grayscale under one blended accent layer, so mixed images read as a set. */
-.thumb::after,
-.portrait::after {
+.thumb::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -474,14 +472,12 @@ a.ix:hover {
 }
 
 a:hover .thumb img,
-a:focus-visible .thumb img,
-.portrait:hover img {
+a:focus-visible .thumb img {
   filter: none;
 }
 
 a:hover .thumb::after,
-a:focus-visible .thumb::after,
-.portrait:hover::after {
+a:focus-visible .thumb::after {
   opacity: 0;
 }
 

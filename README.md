@@ -17,7 +17,7 @@ Editorial and typographic: a serif manifesto, hairline rules and a 12-column gri
 - Light theme only: paper `#F6F5F1`, ink `#1A1A18`, accent ink blue `#1F3D8A`
 - One accent only, used for in-text links, note and list markers, the current role and small details
 - Source Serif 4 (optical sizes, real small caps) for display and long-form prose; Hanken Grotesk for UI and body
-- Social links are small monochrome inline SVG icons in the nav; the headshot and cover thumbnails share an ink-blue duotone
+- Social links are small monochrome inline SVG icons in the nav; cover thumbnails use an ink-blue duotone (the homepage headshot is full color)
 - Motion is limited to short fades, and is off under `prefers-reduced-motion`
 
 ## Development
