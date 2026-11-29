@@ -122,7 +122,7 @@ Configured for Vercel with static output. Pushes to `main` auto-deploy.
 # Build locally
 npm run build
 
-# Output in dist/
+# Output in .vercel/output/static/
 ```
 
 ## License
