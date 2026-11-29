@@ -27,8 +27,8 @@ const headshotWidths = [80, 136, 160, 272];
       />
     </figure>
     <h1 class="manifesto rise" id="intro">
-      I lead marketing at Uniswap&nbsp;Labs. Before that I led the marketing team behind NBA Top Shot at Dapper Labs and
-      ran user acquisition at EA, and I learned to code before I bought my first&nbsp;ad.
+      I&rsquo;m a marketer who learned to code first. I&rsquo;d rather build the tool, the test or the team than buy
+      the&nbsp;answer.
     </h1>
   </section>
 
@@ -40,6 +40,10 @@ const headshotWidths = [80, 136, 160, 272];
     <div>
       <dt>Also</dt>
       <dd>Marketing contractor for <a href="https://availablewarehouses.com" rel="noopener noreferrer">Available Warehouses</a></dd>
+    </div>
+    <div>
+      <dt>Based</dt>
+      <dd>Encinitas, California</dd>
     </div>
     <div>
       <dt>Elsewhere</dt>
@@ -118,14 +122,14 @@ const headshotWidths = [80, 136, 160, 272];
     <h2 class="row-label" id="experience">Experience</h2>
     <div class="row-body">
       <ul class="cv">
-        {roles.map((r) => (
+        {roles.slice(0, 5).map((r) => (
           <li class:list={{ 'is-current': r.current }}>
-            <span class="cv-years tnum">{r.start} &ndash; {r.end ?? 'Now'}</span>
+            <span class="cv-years tnum">{r.years}</span>
             <span>{r.title}, <span class="org">{r.org}</span></span>
           </li>
         ))}
       </ul>
-      <p class="row-more"><a href="/lore">The long version, from 2010</a></p>
+      <p class="row-more"><a href="/lore">Full history in Lore, from 2010</a></p>
     </div>
   </section>
 </BaseLayout>

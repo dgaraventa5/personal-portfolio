@@ -304,11 +304,16 @@ img {
   text-wrap: balance;
 }
 
+/* On the page grid: Currently under the portrait, Also at the statement's left edge. */
 .facts--intro {
-  grid-column: 5 / -1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: subgrid;
   text-align: left;
 }
+
+.facts--intro > :nth-child(1) { grid-column: 1 / span 4; }
+.facts--intro > :nth-child(2) { grid-column: 5 / span 3; }
+.facts--intro > :nth-child(3) { grid-column: 8 / span 3; }
+.facts--intro > :nth-child(4) { grid-column: 11 / span 2; }
 
 .facts--intro dd {
   text-wrap: pretty;
@@ -498,7 +503,7 @@ a:focus-visible .thumb::after,
 
 .cv li {
   display: grid;
-  grid-template-columns: 9.4em minmax(0, 1fr);
+  grid-template-columns: 7.4em minmax(0, 1fr);
   column-gap: var(--gutter);
   padding-block: 9px;
   border-top: 1px solid var(--rule);
@@ -515,6 +520,7 @@ a:focus-visible .thumb::after,
   font-variant-numeric: tabular-nums lining-nums;
   font-size: var(--t-small);
   padding-top: 2px;
+  white-space: nowrap;
 }
 
 .cv .org {
@@ -1164,13 +1170,13 @@ a:focus-visible .thumb::after,
     text-align: left;
   }
   .facts--intro {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .facts--intro > :nth-child(n) {
+    grid-column: auto;
   }
   .cv li {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2px;
+    grid-template-columns: 6.6em minmax(0, 1fr);
   }
   .row,
   .page-head,

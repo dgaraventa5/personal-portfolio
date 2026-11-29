@@ -42,21 +42,21 @@ export const paragraphs = (text: string) =>
 
 const companyOf = (e: TimelineEvent) => e.title.match(/ at (.+)$/)?.[1];
 
-const ym = (e: TimelineEvent) => `${e.year}.${String(e.month ?? 1).padStart(2, '0')}`;
-
 // Full-time roles since 2017, newest first. Each role ends when the next one starts; the newest is current.
 const careerEvents = allTimelineEvents
   .filter((e) => e.type === 'career' && e.year >= 2017 && companyOf(e))
   .sort((a, b) => b.year * 12 + (b.month ?? 1) - (a.year * 12 + (a.month ?? 1)));
 
-export const roles = careerEvents.map((e, i) => ({
-  id: e.id,
-  title: e.title.replace(/ at .+$/, ''),
-  org: companyOf(e)!,
-  start: ym(e),
-  end: i === 0 ? undefined : ym(careerEvents[i - 1]),
-  current: i === 0,
-}));
+export const roles = careerEvents.map((e, i) => {
+  const end = i === 0 ? undefined : careerEvents[i - 1].year;
+  return {
+    id: e.id,
+    title: e.title.replace(/ at .+$/, ''),
+    org: companyOf(e)!,
+    years: end === undefined ? `${e.year} – Now` : end === e.year ? `${e.year}` : `${e.year} – ${end}`,
+    current: i === 0,
+  };
+});
 
 export const socialLinks = (links: { platform: string; url: string }[]) =>
   links.map((l) => ({ href: l.url, label: l.platform === 'Twitter' ? 'X' : l.platform }));
