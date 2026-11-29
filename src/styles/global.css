@@ -246,18 +246,18 @@ img {
 }
 
 
-/* Intro: compact headshot + name, lead, and a muted current-role line */
+/* Intro: headshot close beside name, lead, and a muted current-role line */
 
 .intro {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
+  display: flex;
   align-items: center;
-  padding-block: clamp(28px, 4vw, 52px) clamp(16px, 2vw, 22px);
+  gap: clamp(20px, 2.2vw, 32px);
+  padding-block: clamp(36px, 5vw, 64px) clamp(36px, 4vw, 56px);
 }
 
 .portrait {
-  grid-column: 1 / span 4;
+  flex: 0 0 auto;
   width: 260px;
   aspect-ratio: 1;
   margin: 0;
@@ -271,7 +271,8 @@ img {
 }
 
 .intro-copy {
-  grid-column: 5 / span 7;
+  flex: 1 1 auto;
+  min-width: 0;
   max-width: 34em;
 }
 
@@ -297,67 +298,6 @@ img {
   font-size: var(--t-small);
   line-height: 1.4;
   color: var(--muted);
-}
-
-/* Featured case study: first large visual after the hero */
-
-.feature {
-  grid-column: 1 / -1;
-  padding-bottom: clamp(36px, 4vw, 56px);
-}
-
-.feature-card {
-  display: grid;
-  gap: 14px;
-  text-decoration: none;
-  color: inherit;
-}
-
-a.feature-card:hover {
-  color: inherit;
-}
-
-.feature-media {
-  display: block;
-  width: 100%;
-  /* Wide crop so cover + title + summary read as one unit on the first screen. */
-  aspect-ratio: 3.1 / 1;
-  max-height: min(400px, 42vw);
-}
-
-.feature-copy {
-  display: grid;
-  gap: 8px;
-  max-width: 40em;
-}
-
-.feature-kicker {
-  font-size: var(--t-small);
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.feature-title {
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-size: clamp(24px, 2.4vw, 34px);
-  font-weight: 400;
-  line-height: 1.18;
-  letter-spacing: -0.014em;
-  text-wrap: balance;
-  transition: color 0.18s var(--ease);
-}
-
-a.feature-card:hover .feature-title,
-a.feature-card:focus-visible .feature-title {
-  color: var(--accent);
-}
-
-.feature-summary {
-  font-size: var(--t-body);
-  line-height: 1.45;
-  color: var(--ink-2);
-  text-wrap: pretty;
 }
 
 .facts {
@@ -505,7 +445,6 @@ a.ix:hover {
 }
 
 .thumb,
-.feature-media,
 .portrait {
   position: relative;
   overflow: hidden;
@@ -526,13 +465,6 @@ a.ix:hover {
   object-position: center;
   filter: var(--duo-filter);
   transition: filter 0.4s var(--ease);
-}
-
-.feature-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
 }
 
 /* Duotone: grayscale under one blended accent layer, so mixed images read as a set. */
@@ -1229,14 +1161,11 @@ a:focus-visible .thumb::after {
   }
   .intro {
     display: block;
-    padding-block: 32px 20px;
+    padding-block: 36px 40px;
   }
   .portrait {
     width: 128px;
     margin: 0 0 16px;
-  }
-  .feature-media {
-    aspect-ratio: 16 / 9;
   }
   .intro-copy {
     max-width: none;
@@ -1249,15 +1178,6 @@ a:focus-visible .thumb::after {
   }
   .intro-meta {
     margin-top: 10px;
-  }
-  .feature {
-    padding-bottom: 40px;
-  }
-  .feature-card {
-    gap: 14px;
-  }
-  .feature-title {
-    font-size: 24px;
   }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));

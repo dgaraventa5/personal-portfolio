@@ -1,12 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/config';
 import Thumb from '../components/Thumb.astro';
-import { getProjects, getFeaturedProject, getPosts, roles, readingMinutes, formatDate } from '../lib/content';
+import { getProjects, getPosts, roles, readingMinutes, formatDate } from '../lib/content';
 
 const projects = (await getProjects()).slice(0, 4);
-const featured = await getFeaturedProject();
 const posts = (await getPosts()).slice(0, 3);
 const projectThumbs = projects.some((p) => p.data.cover);
 const postThumbs = posts.some((p) => p.data.cover);
@@ -15,11 +13,6 @@ const headshotWidths = [128, 260, 280, 520];
 const { person } = siteConfig;
 const statement = siteConfig.statement.replace(/ (\S+)$/, '\u00a0$1');
 const currentLine = `Currently ${person.jobTitle} at ${person.employer.name}`;
-const featureHref = featured && !featured.data.draft ? `/work/${featured.slug}/` : featured ? '/work/' : null;
-const featureCover = featured?.data.cover;
-const featureWidths = featureCover
-  ? [640, 960, 1280, 1600].filter((w) => w <= featureCover.width).concat(featureCover.width > 1600 ? [featureCover.width] : [])
-  : [];
 ---
 
 <BaseLayout
@@ -47,32 +40,6 @@ const featureWidths = featureCover
       <p class="intro-meta">{currentLine}</p>
     </div>
   </section>
-
-  {featured && featureHref && (
-    <section class="feature rise rise-2" aria-labelledby="feature-title">
-      <a class="feature-card" href={featureHref}>
-        {featureCover && (
-          <span class="feature-media">
-            <Image
-              src={featureCover}
-              alt={featured.data.coverAlt ?? ''}
-              width={featureWidths[featureWidths.length - 1] ?? featureCover.width}
-              widths={featureWidths.length ? featureWidths : [featureCover.width]}
-              sizes="(max-width: 760px) calc(100vw - 40px), min(1120px, calc(100vw - 56px))"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </span>
-        )}
-        <span class="feature-copy">
-          <span class="feature-kicker">Case study · {featured.data.date}</span>
-          <span class="feature-title" id="feature-title">{featured.data.title}</span>
-          <span class="feature-summary">{featured.data.summary}</span>
-        </span>
-      </a>
-    </section>
-  )}
 
   <section class="row" aria-labelledby="about">
     <h2 class="row-label" id="about">About</h2>

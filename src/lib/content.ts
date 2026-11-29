@@ -10,17 +10,6 @@ export async function getProjects() {
     .sort((a, b) => b.data.date.localeCompare(a.data.date));
 }
 
-/** Homepage feature: prefer a published featured entry, else the strongest draft. */
-export async function getFeaturedProject() {
-  const all = await getCollection('projects');
-  const byDate = (a: (typeof all)[number], b: (typeof all)[number]) => b.data.date.localeCompare(a.data.date);
-  const pick = (list: typeof all) => {
-    const featured = list.filter((p) => p.data.featured).sort(byDate);
-    return featured[0] ?? [...list].sort(byDate)[0];
-  };
-  return pick(all.filter((p) => !p.data.draft)) ?? pick(all) ?? null;
-}
-
 export async function getPosts() {
   return (await getCollection('posts'))
     .filter((p) => !p.data.draft)
