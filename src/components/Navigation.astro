@@ -3,11 +3,12 @@ import { siteConfig } from '../data/config';
 
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/work', label: 'Work' },
-  { href: '/blog', label: 'Writing' },
-  { href: '/lore', label: 'Lore' },
+  { href: '/work/', label: 'Work' },
+  { href: '/blog/', label: 'Writing' },
+  { href: '/lore/', label: 'Lore' },
 ];
-const current = (href: string) => path === href || path.startsWith(`${href}/`);
+// The exact page is `page`; a case study or post marks its section as `true`.
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 
 const icons: Record<string, { label: string; path: string }> = {
   Twitter: {
@@ -29,7 +30,7 @@ const icons: Record<string, { label: string; path: string }> = {
   <nav class="nav" aria-label="Primary">
     <a class="nav-name" href="/" aria-current={path === '/' ? 'page' : undefined}>{siteConfig.name}</a>
     {nav.map((item) => (
-      <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
+      <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
     ))}
     <ul class="nav-social">
       {siteConfig.socialLinks.map((link) => (

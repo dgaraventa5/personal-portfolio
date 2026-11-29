@@ -8,8 +8,11 @@ const typeLabel = { career: 'Career', education: 'Education', milestone: 'Milest
 ---
 
 <BaseLayout
-  title="Lore - Dom Garaventa"
-  description="My professional and personal journey from San Jose State to Uniswap Labs."
+  title="Lore – Dom Garaventa’s career timeline"
+  description="Dom Garaventa’s story so far, from San José State in 2010 to Head of Marketing at Uniswap Labs: every role, plus education and side projects."
+  image="/og/lore.png"
+  pageType="AboutPage"
+  crumbs={[{ name: 'Lore', path: '/lore/' }]}
 >
   <script is:inline>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {

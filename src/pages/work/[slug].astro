@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects, neighbors, readingMinutes } from '../../lib/content';
+import { absolute, wordCount, workNode } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -15,11 +16,30 @@ const { project, prev, next } = Astro.props;
 const { Content } = await project.render();
 const { title, summary, date, tags, link, cover, coverAlt } = project.data;
 const heroWidths = cover ? [640, 960, 1280, 1600, 1920].filter((w) => w < cover.width).concat(cover.width) : [];
+const path = `/work/${project.slug}/`;
+const ogImage = `/og/work/${project.slug}.png`;
+const schema = workNode({
+  type: 'CreativeWork',
+  url: absolute(path),
+  title,
+  description: summary,
+  date,
+  images: [absolute(ogImage), ...(cover ? [absolute(cover.src)] : [])],
+  tags,
+  wordCount: wordCount(project.body),
+});
 ---
 
-<BaseLayout title={`${title} - Dom Garaventa`} description={summary}>
+<BaseLayout
+  title={`${title} – Case study by Dom Garaventa`}
+  description={summary}
+  image={ogImage}
+  ogType="article"
+  crumbs={[{ name: 'Case studies', path: '/work/' }, { name: title, path }]}
+  schema={[schema]}
+>
   <header class="detail-head">
-    <p class="detail-kicker rise"><a href="/work">Case study</a>, <span class="tnum">{date}</span></p>
+    <p class="detail-kicker rise"><a href="/work/">Case study</a>, <span class="tnum">{date}</span></p>
     <h1 class="rise">{title}</h1>
     <p class="detail-summary rise rise-2">{summary}</p>
   </header>
@@ -63,10 +83,10 @@ const heroWidths = cover ? [640, 960, 1280, 1600, 1920].filter((w) => w < cover.
 
   <nav class="pager" aria-label="More case studies">
     {prev ? (
-      <a class="pager-prev" href={`/work/${prev.slug}`}><small>Newer</small><span>{prev.data.title}</span></a>
+      <a class="pager-prev" href={`/work/${prev.slug}/`}><small>Newer</small><span>{prev.data.title}</span></a>
     ) : (
       <span class="pager-prev"></span>
     )}
-    {next && <a class="pager-next" href={`/work/${next.slug}`}><small>Older</small><span>{next.data.title}</span></a>}
+    {next && <a class="pager-next" href={`/work/${next.slug}/`}><small>Older</small><span>{next.data.title}</span></a>}
   </nav>
 </BaseLayout>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig } from '../data/config';
+import { siteConfig, location } from '../data/config';
 import Thumb from '../components/Thumb.astro';
 import { getProjects, getPosts, roles, readingMinutes, formatDate, socialLinks } from '../lib/content';
 
@@ -11,9 +11,18 @@ const projectThumbs = projects.some((p) => p.data.cover);
 const postThumbs = posts.some((p) => p.data.cover);
 // Pre-sized by `npm run headshot`; see scripts/headshot.mjs.
 const headshotWidths = [80, 136, 160, 272];
+const { person } = siteConfig;
+// Keep the statement's last two words together.
+const statement = siteConfig.statement.replace(/ (\S+)$/, '\u00a0$1');
 ---
 
-<BaseLayout title={siteConfig.title} description={siteConfig.description}>
+<BaseLayout
+  title={siteConfig.title}
+  description={siteConfig.description}
+  pageType="ProfilePage"
+  ogType="profile"
+  imageAlt={`Portrait of ${siteConfig.name}, ${person.jobTitle} at ${person.employer.name}`}
+>
   <section class="intro" aria-labelledby="intro">
     <figure class="portrait rise">
       <img
@@ -22,28 +31,27 @@ const headshotWidths = [80, 136, 160, 272];
         sizes="(max-width: 760px) 80px, 136px"
         width="272"
         height="272"
-        alt="Dom Garaventa"
+        alt="Portrait of Dom Garaventa"
         decoding="async"
       />
     </figure>
     <h1 class="manifesto rise" id="intro">
-      I&rsquo;m a marketer who learned to code first. I&rsquo;d rather build the tool, the test or the team than buy
-      the&nbsp;answer.
+      {statement}
     </h1>
   </section>
 
   <dl class="facts facts--intro rise rise-2">
     <div>
       <dt>Currently</dt>
-      <dd>Head of Marketing, Uniswap Labs</dd>
+      <dd>{person.jobTitle}, {person.employer.name}</dd>
     </div>
     <div>
       <dt>Also</dt>
-      <dd>Marketing contractor for <a href="https://availablewarehouses.com" rel="noopener noreferrer">Available Warehouses</a></dd>
+      <dd>Marketing contractor for <a href={person.contracting.url} rel="noopener noreferrer">{person.contracting.name}</a></dd>
     </div>
     <div>
       <dt>Based</dt>
-      <dd>Encinitas, California</dd>
+      <dd>{location}</dd>
     </div>
     <div>
       <dt>Elsewhere</dt>
@@ -61,7 +69,13 @@ const headshotWidths = [80, 136, 160, 272];
     <h2 class="row-label" id="about">About</h2>
     <div class="row-body--text">
       <p>
-        I came up through performance media: Warner Bros. Gaming at Merkle, Microsoft at Fetch, then The Sims 4, Apex Legends
+        I&rsquo;m Head of Marketing at Uniswap Labs, based in Encinitas, California. I joined Uniswap Labs in October 2023
+        as Senior Manager, Growth Marketing, led growth and product marketing from December 2024, and became Head of
+        Marketing in August 2026.
+      </p>
+      <p>
+        I studied marketing at San Jos&eacute; State and learned to code at Coding Dojo before I bought my first ad. Then I
+        came up through performance media: Warner Bros. Gaming at Merkle, Microsoft at Fetch, then The Sims 4, Apex Legends
         and EA Sports mobile titles at Electronic Arts. I joined EA&rsquo;s Mobile Growth team as its second member and helped
         grow it past twenty people.
       </p>
@@ -75,12 +89,12 @@ const headshotWidths = [80, 136, 160, 272];
   </section>
 
   <section class="row" aria-labelledby="work">
-    <h2 class="row-label" id="work"><a href="/work">Case studies</a></h2>
+    <h2 class="row-label" id="work"><a href="/work/">Case studies</a></h2>
     {projects.length > 0 ? (
       <ul class:list={['row-body', { 'has-thumbs': projectThumbs }]}>
         {projects.map((p) => (
           <li>
-            <a class="ix" href={`/work/${p.slug}`}>
+            <a class="ix" href={`/work/${p.slug}/`}>
               <span class="ix-year">{p.data.date}</span>
               <span class="ix-title">{p.data.title}</span>
               <span class="ix-meta">{p.data.tags[0]}</span>
@@ -97,12 +111,12 @@ const headshotWidths = [80, 136, 160, 272];
   </section>
 
   <section class="row" aria-labelledby="writing">
-    <h2 class="row-label" id="writing"><a href="/blog">Writing</a></h2>
+    <h2 class="row-label" id="writing"><a href="/blog/">Writing</a></h2>
     {posts.length > 0 ? (
       <ul class:list={['row-body', { 'has-thumbs': postThumbs }]}>
         {posts.map((p) => (
           <li>
-            <a class="ix" href={`/blog/${p.slug}`}>
+            <a class="ix" href={`/blog/${p.slug}/`}>
               <time class="ix-year" datetime={formatDate(p.data.date, 'iso')}>{p.data.date.getUTCFullYear()}</time>
               <span class="ix-title">{p.data.title}</span>
               <span class="ix-meta tnum">{readingMinutes(p.body)} min</span>
@@ -129,7 +143,7 @@ const headshotWidths = [80, 136, 160, 272];
           </li>
         ))}
       </ul>
-      <p class="row-more"><a href="/lore">Full history in Lore, from 2010</a></p>
+      <p class="row-more"><a href="/lore/">Full history in Lore, from 2010</a></p>
     </div>
   </section>
 </BaseLayout>

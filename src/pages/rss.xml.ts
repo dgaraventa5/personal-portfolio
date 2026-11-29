@@ -10,8 +10,8 @@ export async function GET(context: APIContext) {
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   return rss({
-    title: `${siteConfig.name} - Writing`,
-    description: 'Thoughts on marketing, growth, crypto, and building products.',
+    title: `${siteConfig.name}: Writing`,
+    description: 'Writing by Dom Garaventa on marketing, growth, crypto and building products.',
     site: context.site || siteConfig.url,
     items: publishedPosts.map((post) => ({
       title: post.data.title,

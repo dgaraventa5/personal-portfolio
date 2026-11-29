@@ -8,8 +8,11 @@ const hasThumbs = projects.some((p) => p.data.cover);
 ---
 
 <BaseLayout
-  title="Work - Dom Garaventa"
-  description="Marketing and growth case studies from Uniswap Labs, Dapper Labs, Electronic Arts, and more."
+  title="Case studies – Dom Garaventa"
+  description="Marketing and growth case studies by Dom Garaventa from Uniswap Labs, Dapper Labs, Electronic Arts and more."
+  image="/og/work.png"
+  pageType="CollectionPage"
+  crumbs={[{ name: 'Case studies', path: '/work/' }]}
 >
   <header class="page-head">
     <h1 class="rise">Case studies</h1>
@@ -26,7 +29,7 @@ const hasThumbs = projects.some((p) => p.data.cover);
         <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
           {projects.map((p) => (
             <li>
-              <a class="ix" href={`/work/${p.slug}`}>
+              <a class="ix" href={`/work/${p.slug}/`}>
                 <span class="ix-year">{p.data.date}</span>
                 <span class="ix-title">
                   {p.data.title}

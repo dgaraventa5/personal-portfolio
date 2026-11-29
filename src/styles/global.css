@@ -206,7 +206,8 @@ img {
   color: var(--accent);
 }
 
-.nav a[aria-current='page'] {
+.nav a[aria-current='page'],
+.nav a[aria-current='true'] {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--accent);
@@ -1078,6 +1079,11 @@ a:focus-visible .thumb::after,
 
 .foot a {
   text-decoration: none;
+}
+
+.foot a:hover,
+.foot a:focus-visible {
+  color: var(--accent);
 }
 
 /* Motion */

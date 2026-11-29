@@ -7,7 +7,13 @@ const posts = await getPosts();
 const hasThumbs = posts.some((p) => p.data.cover);
 ---
 
-<BaseLayout title="Writing - Dom Garaventa" description="Thoughts on marketing, growth, crypto, and building products.">
+<BaseLayout
+  title="Writing – Dom Garaventa"
+  description="Writing by Dom Garaventa on marketing, growth, crypto and building products."
+  image="/og/blog.png"
+  pageType="CollectionPage"
+  crumbs={[{ name: 'Writing', path: '/blog/' }]}
+>
   <header class="page-head">
     <h1 class="rise">Writing</h1>
     <p class="rise rise-2">Thoughts on marketing, growth, crypto, and building products.</p>
@@ -20,7 +26,7 @@ const hasThumbs = posts.some((p) => p.data.cover);
         <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
           {posts.map((p) => (
             <li>
-              <a class="ix" href={`/blog/${p.slug}`}>
+              <a class="ix" href={`/blog/${p.slug}/`}>
                 <span class="ix-year">{p.data.date.getUTCFullYear()}</span>
                 <span class="ix-title">
                   {p.data.title}

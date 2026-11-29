@@ -2,14 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="404 - Page Not Found">
+<BaseLayout
+  title="Page not found – Dom Garaventa"
+  description="This page doesn’t exist. Try Dom Garaventa’s homepage, case studies or Lore."
+  noindex
+>
   <section class="lost">
     <p class="lost-code tnum">404</p>
     <h1>This page doesn&rsquo;t exist, or it moved when the site did.</h1>
     <p class="lost-links">
       <a href="/">Home</a>
-      <a href="/work">Case studies</a>
-      <a href="/lore">Lore</a>
+      <a href="/work/">Case studies</a>
+      <a href="/lore/">Lore</a>
     </p>
   </section>
 </BaseLayout>
