@@ -24,7 +24,7 @@ const socialImageURL = new URL(image, Astro.site);
 ---
 
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,8 +32,8 @@ const socialImageURL = new URL(image, Astro.site);
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121312" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta name="color-scheme" content="light" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -59,7 +59,7 @@ const socialImageURL = new URL(image, Astro.site);
       "@type": "Person",
       "name": siteConfig.name,
       "url": siteConfig.url,
-      "jobTitle": "Head of Growth Marketing & Product Marketing",
+      "jobTitle": "Head of Marketing",
       "worksFor": [
         {
           "@type": "Organization",
@@ -73,23 +73,6 @@ const socialImageURL = new URL(image, Astro.site);
       ],
       "sameAs": siteConfig.socialLinks.map(link => link.url)
     })} />
-
-    <script is:inline>
-      (function () {
-        var root = document.documentElement;
-        var stored = null;
-        try { stored = localStorage.getItem('theme'); } catch (e) {}
-        var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        root.dataset.theme = stored === 'light' || stored === 'dark' ? stored : system;
-        document.addEventListener('click', function (event) {
-          var toggle = event.target.closest && event.target.closest('[data-theme-toggle]');
-          if (!toggle) return;
-          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          root.dataset.theme = next;
-          try { localStorage.setItem('theme', next); } catch (e) {}
-        });
-      })();
-    </script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>

@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import headshot from '../assets/dom-headshot.jpg';
 import { siteConfig } from '../data/config';
 import Thumb from '../components/Thumb.astro';
 import { getProjects, getPosts, roles, readingMinutes, formatDate, socialLinks } from '../lib/content';
@@ -12,24 +14,31 @@ const postThumbs = posts.some((p) => p.data.cover);
 ---
 
 <BaseLayout title={siteConfig.title} description={siteConfig.description}>
-  <h1 class="manifesto rise">
-    I lead growth and product marketing at Uniswap&nbsp;Labs, across Apps, API, Unichain and Protocols. Before that I led
-    the marketing team behind NBA Top Shot at Dapper Labs, and ran user acquisition for EA Sports mobile titles. I learned
-    to code before I bought my first ad, and I still build my own&nbsp;products.
-  </h1>
+  <section class="intro" aria-labelledby="intro">
+    <figure class="portrait rise">
+      <Image
+        src={headshot}
+        alt="Dom Garaventa"
+        width={272}
+        widths={[80, 136, 160, 272]}
+        sizes="(max-width: 760px) 80px, 136px"
+        loading="eager"
+      />
+    </figure>
+    <h1 class="manifesto rise" id="intro">
+      I lead marketing at Uniswap&nbsp;Labs. Before that I led the marketing team behind NBA Top Shot at Dapper Labs and
+      ran user acquisition at EA, and I learned to code before I bought my first&nbsp;ad.
+    </h1>
+  </section>
 
-  <dl class="facts rise rise-2">
+  <dl class="facts facts--intro rise rise-2">
     <div>
       <dt>Currently</dt>
-      <dd>Head of Growth Marketing &amp; Product Marketing, Uniswap Labs</dd>
+      <dd>Head of Marketing, Uniswap Labs</dd>
     </div>
     <div>
       <dt>Also</dt>
       <dd>Marketing contractor for <a href="https://availablewarehouses.com" rel="noopener noreferrer">Available Warehouses</a></dd>
-    </div>
-    <div>
-      <dt>Building</dt>
-      <dd><a href="https://usefriday.vercel.app" rel="noopener noreferrer">Friday</a>, a calendar and scheduling app</dd>
     </div>
     <div>
       <dt>Elsewhere</dt>
@@ -103,13 +112,14 @@ const postThumbs = posts.some((p) => p.data.cover);
       </p>
     )}
   </section>
+
   <section class="row" aria-labelledby="experience">
     <h2 class="row-label" id="experience">Experience</h2>
     <div class="row-body">
       <ul class="cv">
         {roles.map((r) => (
           <li class:list={{ 'is-current': r.current }}>
-            <span class="cv-years">{r.current ? 'Now' : r.year}</span>
+            <span class="cv-years tnum">{r.start} &ndash; {r.end ?? 'Now'}</span>
             <span>{r.title}, <span class="org">{r.org}</span></span>
           </li>
         ))}
