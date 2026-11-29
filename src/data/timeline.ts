@@ -9,6 +9,9 @@ export interface TimelineEvent {
 }
 
 export const allTimelineEvents: TimelineEvent[] = [
+  // 2026
+  { id: "2026-uniswap-head-marketing", year: 2026, month: 8, title: "Head of Marketing at Uniswap Labs", description: "Promoted to Head of Marketing at Uniswap Labs, following my role as Head of Growth Marketing & Product Marketing.", type: "career", tags: ["Leadership", "Crypto", "DeFi"] },
+
   // 2024
   { id: "2024-uniswap-head", year: 2024, month: 12, title: "Head of Growth Marketing & Product Marketing at Uniswap Labs", description: "Promoted to lead growth marketing and product marketing at Uniswap Labs. I now oversee GTM strategy and execution across the full Uniswap portfolio: Apps, API, Unichain, and Protocols.\n\nThis role sits at the intersection of brand, product, and growth. I own everything from positioning and launches to acquisition and retention.\n\nI partner closely with Product, Engineering, and Comms to drive adoption across a suite of products serving millions of users.", type: "career", tags: ["Leadership", "Crypto", "DeFi", "Growth"] },
   

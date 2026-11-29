@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Dom Garaventa",
-  title: "Dom Garaventa - Head of Growth Marketing & Product Marketing",
+  title: "Dom Garaventa - Head of Marketing at Uniswap Labs",
   tagline: "Building at the intersection of marketing, growth and product.",
-  description: "Head of Growth Marketing & Product Marketing at Uniswap Labs. Marketing contracting for Available Warehouses.",
+  description: "Head of Marketing at Uniswap Labs. Marketing contracting for Available Warehouses.",
   url: "https://domgaraventa.com",
   ogImage: "/og-image.png",
   socialLinks: [
