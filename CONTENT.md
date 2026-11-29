@@ -103,7 +103,20 @@ Entries without a cover keep the text-only row.
 
 ## Draft Content
 
-Set `draft: true` in the front matter to exclude content from the production build while keeping it in the repository for later.
+Set `draft: true` in the front matter to exclude content from the production build while keeping it in the repository for later. Drafts are also left out of the sitemap, RSS feed, `llms.txt` and the generated social cards.
+
+## SEO for new content
+
+Every published post and case study gets a unique title, meta description, canonical URL, Open Graph/Twitter card and JSON-LD entry automatically. You only need to write good front matter.
+
+- **`title`:** the page title becomes `{title} – Dom Garaventa` (posts) or `{title} – Case study by Dom Garaventa` (projects). Keep it specific and under ~60 characters when you can.
+- **`summary`:** used as the meta description, the Open Graph description and the short blurb in lists and `llms.txt`. Write one clear sentence (about 120–160 characters) that states what the piece is about. Do not invent metrics.
+- **`date`:** posts use a full date (`YYYY-MM-DD`); case studies use a year string (`"2024"`). Dates feed JSON-LD and the social card kicker.
+- **`tags`:** become `keywords` in structured data and show on the page. Prefer the same vocabulary as existing entries (Growth, Product Marketing, Crypto, DeFi, etc.).
+- **`cover` / `coverAlt`:** when both are set, the cover appears as the list thumbnail and page hero, and the social card uses it (duotoned) beside the title. Without a cover, the card is text-only on paper. Always write real alt text for `coverAlt`.
+- **Body:** start with a short factual lede that could stand alone if quoted. Use one `h1` (the template provides it) and `h2`/`h3` for sections. Link related case studies, Lore entries or posts where it helps.
+
+Site-wide facts (name, job title, employer, location, social profiles) live in `src/data/config.ts`. The About copy on the homepage and the third-person bio in `src/data/bio.ts` must stay in sync; `llms.txt` / `llms-full.txt` are generated from those files plus the timeline.
 
 ## Building
 
