@@ -14,11 +14,10 @@ Personal website and portfolio built with Astro, showcasing marketing and growth
 
 Editorial and typographic: a serif manifesto, hairline rules and a 12-column grid.
 
-- Light (default unless the system prefers dark): paper `#F6F5F1`, ink `#1A1A18`, accent ink blue `#1F3D8A`
-- Dark: `#121312`, text `#E8E6E0`, accent `#9FB4EC`
+- Light theme only: paper `#F6F5F1`, ink `#1A1A18`, accent ink blue `#1F3D8A`
 - One accent only, used for in-text links, note and list markers, the current role and small details
 - Source Serif 4 (optical sizes, real small caps) for display and long-form prose; Hanken Grotesk for UI and body
-- Light/Dark text toggle in the nav, stored in `localStorage` as `theme`
+- Social links are small monochrome inline SVG icons in the nav; the headshot (`src/assets/dom-headshot.jpg`) and cover thumbnails share an ink-blue duotone
 - Motion is limited to short fades, and is off under `prefers-reduced-motion`
 
 ## Development
@@ -83,6 +82,8 @@ Your case study content...
 │   ├── data/
 │   │   ├── config.ts          # Site configuration
 │   │   └── timeline.ts        # Career timeline data
+│   ├── assets/
+│   │   └── dom-headshot.jpg   # Homepage portrait (optimized by astro:assets)
 │   ├── lib/
 │   │   └── content.ts         # Collection queries, dates, career list
 │   ├── layouts/
@@ -99,7 +100,6 @@ Your case study content...
 │   └── styles/
 │       └── global.css         # Global styles
 ├── public/
-│   ├── dom-headshot.jpg
 │   ├── og-image.png
 │   ├── robots.txt
 │   └── llms.txt
