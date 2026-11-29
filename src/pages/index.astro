@@ -57,21 +57,6 @@ const social = socialLinks(siteConfig.socialLinks);
     </div>
   </section>
 
-  <section class="row" aria-labelledby="experience">
-    <h2 class="row-label" id="experience">Experience</h2>
-    <div class="row-body">
-      <ul class="cv">
-        {roles.map((r) => (
-          <li class:list={{ 'is-current': r.current }}>
-            <span class="cv-years">{r.current ? 'Now' : r.year}</span>
-            <span>{r.title}, <span class="org">{r.org}</span></span>
-          </li>
-        ))}
-      </ul>
-      <p class="row-more"><a href="/lore">The long version, from 2010</a></p>
-    </div>
-  </section>
-
   <section class="row" aria-labelledby="work">
     <h2 class="row-label" id="work"><a href="/work">Case studies</a></h2>
     {projects.length > 0 ? (
@@ -112,5 +97,19 @@ const social = socialLinks(siteConfig.socialLinks);
         I&rsquo;m working on sharing lessons learned from scaling products at Uniswap, Dapper Labs, and EA.
       </p>
     )}
+  </section>
+  <section class="row" aria-labelledby="experience">
+    <h2 class="row-label" id="experience">Experience</h2>
+    <div class="row-body">
+      <ul class="cv">
+        {roles.map((r) => (
+          <li class:list={{ 'is-current': r.current }}>
+            <span class="cv-years">{r.current ? 'Now' : r.year}</span>
+            <span>{r.title}, <span class="org">{r.org}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p class="row-more"><a href="/lore">The long version, from 2010</a></p>
+    </div>
   </section>
 </BaseLayout>
