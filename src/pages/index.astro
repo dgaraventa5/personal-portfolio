@@ -1,7 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import headshot from '../assets/dom-headshot.jpg';
 import { siteConfig } from '../data/config';
 import Thumb from '../components/Thumb.astro';
 import { getProjects, getPosts, roles, readingMinutes, formatDate, socialLinks } from '../lib/content';
@@ -11,18 +9,21 @@ const posts = (await getPosts()).slice(0, 3);
 const social = socialLinks(siteConfig.socialLinks);
 const projectThumbs = projects.some((p) => p.data.cover);
 const postThumbs = posts.some((p) => p.data.cover);
+// Pre-sized by `npm run headshot`; see scripts/headshot.mjs.
+const headshotWidths = [80, 136, 160, 272];
 ---
 
 <BaseLayout title={siteConfig.title} description={siteConfig.description}>
   <section class="intro" aria-labelledby="intro">
     <figure class="portrait rise">
-      <Image
-        src={headshot}
-        alt="Dom Garaventa"
-        width={272}
-        widths={[80, 136, 160, 272]}
+      <img
+        src="/images/dom-headshot-272.webp"
+        srcset={headshotWidths.map((w) => `/images/dom-headshot-${w}.webp ${w}w`).join(', ')}
         sizes="(max-width: 760px) 80px, 136px"
-        loading="eager"
+        width="272"
+        height="272"
+        alt="Dom Garaventa"
+        decoding="async"
       />
     </figure>
     <h1 class="manifesto rise" id="intro">

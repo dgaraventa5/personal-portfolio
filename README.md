@@ -17,7 +17,7 @@ Editorial and typographic: a serif manifesto, hairline rules and a 12-column gri
 - Light theme only: paper `#F6F5F1`, ink `#1A1A18`, accent ink blue `#1F3D8A`
 - One accent only, used for in-text links, note and list markers, the current role and small details
 - Source Serif 4 (optical sizes, real small caps) for display and long-form prose; Hanken Grotesk for UI and body
-- Social links are small monochrome inline SVG icons in the nav; the headshot (`src/assets/dom-headshot.jpg`) and cover thumbnails share an ink-blue duotone
+- Social links are small monochrome inline SVG icons in the nav; the headshot and cover thumbnails share an ink-blue duotone
 - Motion is limited to short fades, and is off under `prefers-reduced-motion`
 
 ## Development
@@ -34,7 +34,12 @@ npm run build
 
 # Preview production build
 npm run preview
+
+# Regenerate the homepage portrait after replacing src/assets/dom-headshot.jpg
+npm run headshot
 ```
+
+The portrait is pre-sized into `public/images/dom-headshot-*.webp` and committed, so it's a plain static file in dev and production. Cover images go through `astro:assets`; if sharp can't load in `astro dev`, a fallback serves them unoptimized and logs a warning (`npm rebuild sharp` fixes it).
 
 ## Content Management
 
@@ -83,7 +88,7 @@ Your case study content...
 │   │   ├── config.ts          # Site configuration
 │   │   └── timeline.ts        # Career timeline data
 │   ├── assets/
-│   │   └── dom-headshot.jpg   # Homepage portrait (optimized by astro:assets)
+│   │   └── dom-headshot.jpg   # Portrait source for `npm run headshot`
 │   ├── lib/
 │   │   └── content.ts         # Collection queries, dates, career list
 │   ├── layouts/
@@ -99,7 +104,10 @@ Your case study content...
 │   │   └── 404.astro
 │   └── styles/
 │       └── global.css         # Global styles
+├── scripts/
+│   └── headshot.mjs           # Generates public/images/dom-headshot-*.webp
 ├── public/
+│   ├── images/                # Pre-sized portrait (generated)
 │   ├── og-image.png
 │   ├── robots.txt
 │   └── llms.txt

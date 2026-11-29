@@ -1,10 +1,28 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, passthroughImageService } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import vercel from '@astrojs/vercel/static';
 
+// If sharp's native binary can't load (wrong Node architecture, skipped optional
+// install), `astro dev` would answer every /_image request with a 500. Serve the
+// original files instead so images still show. Builds keep sharp and fail loudly.
+const devImageFallback = {
+  name: 'dev-image-fallback',
+  hooks: {
+    'astro:config:setup': async ({ command, updateConfig, logger }) => {
+      if (command !== 'dev') return;
+      try {
+        await import('sharp');
+      } catch (err) {
+        logger.warn(`sharp failed to load (${err.message.split('\n')[0]}). Serving unoptimized images in dev; run \`npm rebuild sharp\` to fix.`);
+        updateConfig({ image: { service: passthroughImageService() } });
+      }
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://domgaraventa.com',
-  integrations: [mdx()],
+  integrations: [mdx(), devImageFallback],
   output: 'static',
   adapter: vercel({
     webAnalytics: { enabled: true }
