@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Thumb from '../../components/Thumb.astro';
 import { getPosts, readingMinutes, formatDate } from '../../lib/content';
 
 const posts = await getPosts();
+const hasThumbs = posts.some((p) => p.data.cover);
 ---
 
 <BaseLayout title="Writing - Dom Garaventa" description="Thoughts on marketing, growth, crypto, and building products.">
@@ -15,7 +17,7 @@ const posts = await getPosts();
     {posts.length > 0 ? (
       <>
         <p class="row-label tnum muted">{posts.length} {posts.length === 1 ? 'entry' : 'entries'}</p>
-        <ul class="row-body">
+        <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
           {posts.map((p) => (
             <li>
               <a class="ix" href={`/blog/${p.slug}`}>
@@ -28,6 +30,7 @@ const posts = await getPosts();
                   <time datetime={formatDate(p.data.date, 'iso')}>{formatDate(p.data.date)}</time> &middot;
                   {readingMinutes(p.body)} min
                 </span>
+                {p.data.cover && <Thumb src={p.data.cover} />}
               </a>
             </li>
           ))}

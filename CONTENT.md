@@ -12,6 +12,8 @@ title: "Your Post Title"
 date: 2024-11-28
 summary: "A brief summary of your post (shown in lists)"
 tags: ["Marketing", "Growth", "Crypto"]
+cover: "../../assets/covers/your-post.jpg"   # optional
+coverAlt: "What the image shows"            # required when cover is set
 draft: false
 ---
 
@@ -40,6 +42,8 @@ tags: ["Growth", "Product Marketing", "B2B"]
 featured: true
 draft: false
 link: "https://optional-external-link.com"
+cover: "../../assets/covers/project-title.jpg"   # optional
+coverAlt: "What the image shows"                # required when cover is set
 ---
 
 ## Overview
@@ -66,6 +70,8 @@ What was the impact?
 - `date` (required): Publication date (YYYY-MM-DD)
 - `summary` (required): Short description
 - `tags` (optional): Array of tags
+- `cover` (optional): Cover image, see [Cover images](#cover-images)
+- `coverAlt` (required with `cover`): Alt text for the cover
 - `draft` (optional): Set to `true` to hide from production build
 
 ### Projects
@@ -76,6 +82,24 @@ What was the impact?
 - `featured` (optional): Show on homepage
 - `draft` (optional): Set to `true` to hide from production build
 - `link` (optional): External project URL
+- `cover` (optional): Cover image, see [Cover images](#cover-images)
+- `coverAlt` (required with `cover`): Alt text for the cover
+
+## Cover images
+
+Posts and case studies can have an optional cover image. When an entry has one, it appears:
+
+- as a small thumbnail at the right of the entry's row on the homepage and on `/work` or `/blog`
+- as a hero image under the title on the entry's own page
+
+Entries without a cover keep the text-only row.
+
+- **Where to put the file:** anywhere under `src/`. `src/assets/covers/` keeps them together.
+- **How to reference it:** set `cover` to a path relative to the `.mdx` file, e.g. `"../../assets/covers/uniswap-wallet.jpg"`. Remote URLs and files in `public/` are not supported, because covers go through `astro:assets`.
+- **Formats:** JPG, PNG, WebP or AVIF. Use at least 1600px wide so the hero stays sharp. Astro generates resized WebP files and lazy-loads the thumbnails.
+- **Crop:** thumbnails are cropped to 3:2 and heroes to 16:9, from the center, so keep the subject near the middle.
+- **Treatment:** thumbnails get an ink-blue duotone so mixed images read as a set, and return to full color on hover or keyboard focus. Heroes show in full color.
+- **Alt text:** `coverAlt` is required whenever `cover` is set, and the build fails without it. It is used on the hero; the thumbnails are decorative because the row's title already names the entry.
 
 ## Draft Content
 

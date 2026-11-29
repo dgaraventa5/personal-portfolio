@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/config';
+import Thumb from '../components/Thumb.astro';
 import { getProjects, getPosts, roles, readingMinutes, formatDate, socialLinks } from '../lib/content';
 
 const projects = (await getProjects()).slice(0, 4);
 const posts = (await getPosts()).slice(0, 3);
 const social = socialLinks(siteConfig.socialLinks);
+const projectThumbs = projects.some((p) => p.data.cover);
+const postThumbs = posts.some((p) => p.data.cover);
 ---
 
 <BaseLayout title={siteConfig.title} description={siteConfig.description}>
@@ -60,13 +63,14 @@ const social = socialLinks(siteConfig.socialLinks);
   <section class="row" aria-labelledby="work">
     <h2 class="row-label" id="work"><a href="/work">Case studies</a></h2>
     {projects.length > 0 ? (
-      <ul class="row-body">
+      <ul class:list={['row-body', { 'has-thumbs': projectThumbs }]}>
         {projects.map((p) => (
           <li>
             <a class="ix" href={`/work/${p.slug}`}>
               <span class="ix-year">{p.data.date}</span>
               <span class="ix-title">{p.data.title}</span>
               <span class="ix-meta">{p.data.tags[0]}</span>
+              {p.data.cover && <Thumb src={p.data.cover} />}
             </a>
           </li>
         ))}
@@ -81,13 +85,14 @@ const social = socialLinks(siteConfig.socialLinks);
   <section class="row" aria-labelledby="writing">
     <h2 class="row-label" id="writing"><a href="/blog">Writing</a></h2>
     {posts.length > 0 ? (
-      <ul class="row-body">
+      <ul class:list={['row-body', { 'has-thumbs': postThumbs }]}>
         {posts.map((p) => (
           <li>
             <a class="ix" href={`/blog/${p.slug}`}>
               <time class="ix-year" datetime={formatDate(p.data.date, 'iso')}>{p.data.date.getUTCFullYear()}</time>
               <span class="ix-title">{p.data.title}</span>
               <span class="ix-meta tnum">{readingMinutes(p.body)} min</span>
+              {p.data.cover && <Thumb src={p.data.cover} />}
             </a>
           </li>
         ))}

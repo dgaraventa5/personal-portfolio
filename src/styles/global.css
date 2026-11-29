@@ -13,6 +13,7 @@
   --t-display: clamp(40px, 5.2vw, 76px);
   --t-manifesto: clamp(28px, 2.9vw, 46px);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --thumb-w: 144px;
 }
 
 [data-theme='light'] {
@@ -26,6 +27,10 @@
   --accent: #1f3d8a;
   --accent-rule: rgb(31 61 138 / 0.38);
   --select: rgb(31 61 138 / 0.16);
+  /* Screen maps black to the accent and keeps white as paper-light. */
+  --duo: #1f3d8a;
+  --duo-blend: screen;
+  --duo-filter: grayscale(1) contrast(1.08) brightness(1.04);
 }
 
 [data-theme='dark'] {
@@ -39,6 +44,10 @@
   --accent: #9fb4ec;
   --accent-rule: rgb(159 180 236 / 0.42);
   --select: rgb(159 180 236 / 0.24);
+  /* Multiply keeps black near the ground and maps white to the light accent, avoiding glare. */
+  --duo: #9fb4ec;
+  --duo-blend: multiply;
+  --duo-filter: grayscale(1) contrast(1.05) brightness(0.88);
 }
 
 *,
@@ -402,6 +411,74 @@ a.ix:hover .ix-title {
 
 a.ix:hover {
   color: inherit;
+}
+
+/* Thumbnails: lists with any cover reserve a right-hand column so metadata stays aligned. */
+
+.has-thumbs .ix {
+  grid-template-columns: 4.6em minmax(0, 1fr) auto var(--thumb-w);
+}
+
+.ix-thumb {
+  grid-column: 4;
+  align-self: start;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: var(--thumb-w);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 2px;
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+  background: var(--duo);
+  isolation: isolate;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: var(--duo-filter);
+  transition: filter 0.4s var(--ease);
+}
+
+/* Duotone: grayscale under one blended accent layer, so mixed images read as a set. */
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--duo);
+  mix-blend-mode: var(--duo-blend);
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+
+a:hover .thumb img,
+a:focus-visible .thumb img {
+  filter: none;
+}
+
+a:hover .thumb::after,
+a:focus-visible .thumb::after {
+  opacity: 0;
+}
+
+.hero {
+  grid-column: 3 / 11;
+  margin-bottom: clamp(40px, 4.5vw, 64px);
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 2px;
 }
 
 .cv li {
@@ -1025,6 +1102,9 @@ a.ix:hover {
   .lore {
     grid-column: 2 / span 10;
   }
+  .hero {
+    grid-column: 2 / 12;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1033,6 +1113,7 @@ a.ix:hover {
     --gutter: 16px;
     --t-lead: 18px;
     --t-title: 22px;
+    --thumb-w: 96px;
   }
   .masthead {
     padding-top: 16px;
@@ -1084,6 +1165,16 @@ a.ix:hover {
     grid-column: 2;
     text-align: left;
     margin-top: 6px;
+  }
+  .has-thumbs .ix {
+    grid-template-columns: 3.4em minmax(0, 1fr) var(--thumb-w);
+  }
+  .ix-thumb {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .hero {
+    grid-column: 1 / -1;
   }
   .detail-head {
     grid-column: 1 / -1;

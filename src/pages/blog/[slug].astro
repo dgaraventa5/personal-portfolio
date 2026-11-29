@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPosts, neighbors, readingMinutes, formatDate } from '../../lib/content';
 
@@ -12,7 +13,8 @@ export async function getStaticPaths() {
 
 const { post, prev, next } = Astro.props;
 const { Content } = await post.render();
-const { title, summary, date, tags } = post.data;
+const { title, summary, date, tags, cover, coverAlt } = post.data;
+const heroWidths = cover ? [640, 960, 1280, 1600, 1920].filter((w) => w < cover.width).concat(cover.width) : [];
 ---
 
 <BaseLayout title={`${title} - Dom Garaventa`} description={summary}>
@@ -25,6 +27,20 @@ const { title, summary, date, tags } = post.data;
     <p class="detail-summary rise rise-2">{summary}</p>
     {tags.length > 0 && <p class="detail-tags rise rise-2">{tags.join(' \u00b7 ')}</p>}
   </header>
+
+  {cover && (
+    <figure class="hero rise rise-2">
+      <Image
+        src={cover}
+        alt={coverAlt ?? ''}
+        width={heroWidths[heroWidths.length - 1]}
+        widths={heroWidths}
+        sizes="(max-width: 760px) calc(100vw - 40px), 66vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  )}
 
   <article class="split">
     <Content />

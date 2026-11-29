@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Thumb from '../../components/Thumb.astro';
 import { getProjects } from '../../lib/content';
 
 const projects = await getProjects();
+const hasThumbs = projects.some((p) => p.data.cover);
 ---
 
 <BaseLayout
@@ -21,7 +23,7 @@ const projects = await getProjects();
     {projects.length > 0 ? (
       <>
         <p class="row-label tnum muted">{projects.length} {projects.length === 1 ? 'entry' : 'entries'}</p>
-        <ul class="row-body">
+        <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
           {projects.map((p) => (
             <li>
               <a class="ix" href={`/work/${p.slug}`}>
@@ -34,6 +36,7 @@ const projects = await getProjects();
                   {p.data.featured && <span class="flag">Featured</span>}
                   {p.data.tags.slice(0, 2).join(', ')}
                 </span>
+                {p.data.cover && <Thumb src={p.data.cover} />}
               </a>
             </li>
           ))}
