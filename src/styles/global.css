@@ -397,12 +397,6 @@ img {
   max-width: 220px;
 }
 
-/* Bright gradient marks (Sims) wash out under grayscale+opacity — darken them. */
-.logo-strip-set img[data-ink='heavy'] {
-  filter: grayscale(1) contrast(1.45) brightness(0.72);
-  opacity: 0.82;
-}
-
 @keyframes logo-marquee {
   from {
     transform: translateX(0);
