@@ -7,8 +7,8 @@ import sharp from 'sharp';
 
 const source = fileURLToPath(new URL('../src/assets/dom-headshot.jpg', import.meta.url));
 const outDir = fileURLToPath(new URL('../public/images/', import.meta.url));
-// 1x / 2x for the compact hero sizes (128 mobile, 260 desktop).
-const widths = [128, 260, 280, 520];
+// Critique experiment: 140 mobile / 300 desktop (+ 2x).
+const widths = [140, 300, 320, 600];
 
 await mkdir(outDir, { recursive: true });
 for (const file of await readdir(outDir)) {
