@@ -5,21 +5,27 @@ import { getProjects } from '../../lib/content';
 
 const projects = await getProjects();
 const hasThumbs = projects.some((p) => p.data.cover);
+const comingSoon = projects.length === 0;
 ---
 
 <BaseLayout
   title="Case studies – Dom Garaventa"
-  description="Marketing and growth case studies by Dom Garaventa from Uniswap Labs, Dapper Labs, Electronic Arts and more."
+  description={comingSoon ? 'Case studies by Dom Garaventa. Coming soon.' : 'Marketing and growth case studies by Dom Garaventa from Uniswap Labs, Dapper Labs, Electronic Arts and more.'}
   image="/og/work.png"
   pageType="CollectionPage"
   crumbs={[{ name: 'Case studies', path: '/work/' }]}
+  noindex={comingSoon}
 >
   <header class="page-head">
     <h1 class="rise">Case studies</h1>
-    <p class="rise rise-2">
-      Case studies and projects from my work in growth marketing, product marketing, and crypto at Uniswap Labs, Dapper
-      Labs, Electronic Arts and more.
-    </p>
+    {comingSoon ? (
+      <p class="rise rise-2">Coming soon.</p>
+    ) : (
+      <p class="rise rise-2">
+        Case studies and projects from my work in growth marketing, product marketing, and crypto at Uniswap Labs, Dapper
+        Labs, Electronic Arts and more.
+      </p>
+    )}
   </header>
 
   <section class="row" aria-label="All case studies">
@@ -48,9 +54,7 @@ const hasThumbs = projects.some((p) => p.data.cover);
     ) : (
       <>
         <p class="row-label muted">Coming soon</p>
-        <p class="row-body empty">
-          I&rsquo;m currently writing up detailed breakdowns of projects from Uniswap, Dapper Labs, and more.
-        </p>
+        <p class="row-body empty">Coming soon</p>
       </>
     )}
   </section>

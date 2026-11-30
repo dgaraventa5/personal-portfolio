@@ -2,9 +2,9 @@
 // facts all read from here, so the facts stay identical everywhere.
 export const siteConfig = {
   name: "Dom Garaventa",
-  title: "Dom Garaventa – Head of Marketing at Uniswap Labs",
+  title: "Dom Garaventa | Growth and Marketing Leader",
   description:
-    "Dom Garaventa leads marketing at Uniswap Labs across every product line. Previously performance marketing at Electronic Arts, and agency-side for Warner Bros. and Microsoft. Based in Encinitas, California.",
+    "Dom Garaventa leads marketing at the intersection of product, creative, and data, building teams and AI-powered growth engines for startups, enterprises, and small businesses.",
   statement:
     "Over a decade of experience driving growth for startups, enterprises, and small businesses alike. Currently Head of Marketing at Uniswap Labs.",
   url: "https://domgaraventa.com",
