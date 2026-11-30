@@ -323,7 +323,8 @@ img {
 
 .logo-strip {
   grid-column: 1 / -1;
-  padding-block: 22px 18px;
+  border-top: 1px solid var(--rule);
+  padding-block: 22px 20px;
   min-height: 72px;
   display: flex;
   align-items: center;
@@ -388,12 +389,18 @@ img {
 }
 
 .logo-strip-set img[data-scale='md'] {
-  height: 26px;
+  height: 28px;
 }
 
 .logo-strip-set img[data-scale='lg'] {
-  height: 36px;
-  max-width: 200px;
+  height: 38px;
+  max-width: 220px;
+}
+
+/* Bright gradient marks (Sims) wash out under grayscale+opacity — darken them. */
+.logo-strip-set img[data-ink='heavy'] {
+  filter: grayscale(1) contrast(1.45) brightness(0.72);
+  opacity: 0.82;
 }
 
 @keyframes logo-marquee {
@@ -1323,11 +1330,11 @@ a:focus-visible .thumb::after {
     max-width: 60px;
   }
   .logo-strip-set img[data-scale='md'] {
-    height: 20px;
+    height: 22px;
   }
   .logo-strip-set img[data-scale='lg'] {
-    height: 28px;
-    max-width: 150px;
+    height: 30px;
+    max-width: 168px;
   }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));

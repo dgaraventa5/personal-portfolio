@@ -11,24 +11,24 @@ import minecraft from '../assets/logos/minecraft.svg?url';
 import wbStudioTour from '../assets/logos/wb-studio-tour.png?url';
 
 /**
- * Optical scale: wide wordmarks need more height; dense stacked marks less.
- * lg ≈ Uniswap / GoH (were optically small); sm ≈ ALL DAY (stacked weight).
+ * Optical scale: wide/compact marks get per-logo height tweaks.
+ * ink=heavy: bright source art (Sims gradients) needs extra contrast under mute.
  */
 const logos = [
   { src: uniswap, name: 'Uniswap', scale: 'lg' },
   { src: nbaTopShot, name: 'NBA Top Shot', scale: 'md' },
-  { src: nflAllDay, name: 'NFL ALL DAY', scale: 'sm' },
+  { src: nflAllDay, name: 'NFL ALL DAY', scale: 'lg' },
   { src: madden, name: 'Madden NFL Mobile', scale: 'md' },
   { src: fifaMobile, name: 'FIFA Mobile', scale: 'md' },
   { src: galaxyOfHeroes, name: 'Star Wars: Galaxy of Heroes', scale: 'lg' },
-  { src: sims4, name: 'The Sims 4', scale: 'md' },
-  { src: apex, name: 'Apex Legends', scale: 'md' },
+  { src: sims4, name: 'The Sims 4', scale: 'lg', ink: 'heavy' },
+  { src: apex, name: 'Apex Legends', scale: 'lg' },
   { src: minecraft, name: 'Minecraft', scale: 'md' },
-  { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood', scale: 'md' },
+  { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood', scale: 'lg' },
 ];
 ---
 
-{/* No label: the strip sits between role intro and About as quiet social proof; a caption would feel like a résumé eyebrow. */}
+{/* Quiet social proof directly under About; no caption. */}
 <section class="logo-strip" aria-label="Selected products">
   <div class="logo-strip-fade">
     <div class="logo-strip-viewport">
@@ -40,6 +40,7 @@ const logos = [
                 src={logo.src}
                 alt={logo.name}
                 data-scale={logo.scale}
+                data-ink={logo.ink}
                 height="24"
                 loading="lazy"
                 decoding="async"
@@ -54,6 +55,7 @@ const logos = [
                 src={logo.src}
                 alt=""
                 data-scale={logo.scale}
+                data-ink={logo.ink}
                 height="24"
                 loading="lazy"
                 decoding="async"
