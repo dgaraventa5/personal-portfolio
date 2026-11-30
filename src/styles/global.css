@@ -319,6 +319,96 @@ img {
   text-decoration-color: currentColor;
 }
 
+/* Quiet product credibility strip under the hero */
+
+.logo-strip {
+  grid-column: 1 / -1;
+  padding-block: 22px 18px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-strip-fade {
+  width: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.logo-strip-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.logo-strip-track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: logo-marquee 55s linear infinite;
+}
+
+.logo-strip-viewport:hover .logo-strip-track,
+.logo-strip-viewport:focus-within .logo-strip-track {
+  animation-play-state: paused;
+}
+
+.logo-strip-set {
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 4.5vw, 64px);
+  padding-inline: clamp(18px, 2.2vw, 32px);
+  list-style: none;
+  margin: 0;
+}
+
+.logo-strip-set li {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.logo-strip-set img {
+  display: block;
+  height: 24px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  object-position: center;
+  /* One muted ink, regardless of source color. */
+  filter: brightness(0);
+  opacity: 0.42;
+}
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-strip-fade {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .logo-strip-track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+  .logo-strip-set {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 16px;
+    padding-inline: 0;
+  }
+  .logo-strip-set[aria-hidden='true'] {
+    display: none;
+  }
+}
+
 .facts {
   grid-column: 1 / -1;
   display: grid;
@@ -1199,6 +1289,17 @@ a:focus-visible .thumb::after {
     margin-top: 12px;
     font-size: 22px;
     line-height: 1.42;
+  }
+  .logo-strip {
+    min-height: 64px;
+    padding-block: 16px 14px;
+  }
+  .logo-strip-set {
+    gap: 28px;
+  }
+  .logo-strip-set img {
+    height: 18px;
+    max-width: 110px;
   }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));

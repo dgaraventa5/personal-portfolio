@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/config';
 import Thumb from '../components/Thumb.astro';
+import LogoStrip from '../components/LogoStrip.astro';
 import { getProjects, getPosts, roles, readingMinutes, formatDate } from '../lib/content';
 
 const projects = (await getProjects()).slice(0, 4);
@@ -40,6 +41,8 @@ const { person } = siteConfig;
       </p>
     </div>
   </section>
+
+  <LogoStrip />
 
   <section class="row" aria-labelledby="about">
     <h2 class="row-label" id="about">About</h2>

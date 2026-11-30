@@ -1,0 +1,49 @@
+---
+import uniswap from '../assets/logos/uniswap.svg?url';
+import nbaTopShot from '../assets/logos/nba-top-shot.svg?url';
+import nflAllDay from '../assets/logos/nfl-all-day.svg?url';
+import madden from '../assets/logos/madden-nfl-mobile.svg?url';
+import fifaMobile from '../assets/logos/fifa-mobile.svg?url';
+import starWars from '../assets/logos/star-wars.svg?url';
+import sims4 from '../assets/logos/the-sims-4.svg?url';
+import apex from '../assets/logos/apex-legends.svg?url';
+import minecraft from '../assets/logos/minecraft.svg?url';
+import wbStudioTour from '../assets/logos/wb-studio-tour.svg?url';
+
+const logos = [
+  { src: uniswap, name: 'Uniswap' },
+  { src: nbaTopShot, name: 'NBA Top Shot' },
+  { src: nflAllDay, name: 'NFL ALL DAY' },
+  { src: madden, name: 'Madden NFL Mobile' },
+  { src: fifaMobile, name: 'FIFA Mobile' },
+  { src: starWars, name: 'Star Wars: Galaxy of Heroes' },
+  { src: sims4, name: 'The Sims 4' },
+  { src: apex, name: 'Apex Legends' },
+  { src: minecraft, name: 'Minecraft' },
+  { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood' },
+];
+---
+
+{/* No label: the strip sits between role intro and About as quiet social proof; a caption would feel like a résumé eyebrow. */}
+<section class="logo-strip" aria-label="Selected products">
+  <div class="logo-strip-fade">
+    <div class="logo-strip-viewport">
+      <div class="logo-strip-track">
+        <ul class="logo-strip-set">
+          {logos.map((logo) => (
+            <li>
+              <img src={logo.src} alt={logo.name} height="24" loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+        <ul class="logo-strip-set" aria-hidden="true">
+          {logos.map((logo) => (
+            <li>
+              <img src={logo.src} alt="" height="24" loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
