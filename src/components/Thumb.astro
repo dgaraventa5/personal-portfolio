@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+}
+
+const { src } = Astro.props;
+---
+
+<span class="ix-thumb thumb">
+  {/* The row link already names the entry, so the thumbnail is decorative here. */}
+  <Image src={src} alt="" width={288} widths={[96, 144, 192, 288]} sizes="(max-width: 760px) 96px, 144px" loading="lazy" decoding="async" />
+</span>

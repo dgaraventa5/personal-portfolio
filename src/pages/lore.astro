@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+// Timeline lives in LoreTimeline.astro (and src/data/timeline.ts). Restore by
+// importing LoreTimeline, swapping this placeholder for the old page-head +
+// <LoreTimeline />, and dropping noindex / sitemap + llms exclusions.
+---
+
+<BaseLayout
+  title="Lore – Dom Garaventa"
+  description="Dom Garaventa’s career timeline. Coming soon."
+  image="/og/lore.png"
+  pageType="AboutPage"
+  crumbs={[{ name: 'Lore', path: '/lore/' }]}
+  noindex
+>
+  <section class="row" aria-labelledby="lore-heading">
+    <h1 class="row-label muted" id="lore-heading">Lore</h1>
+    <p class="row-body">Coming soon.</p>
+  </section>
+</BaseLayout>

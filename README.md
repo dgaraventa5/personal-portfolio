@@ -1,73 +1,130 @@
-# Welcome to your Lovable project
+# Dom Garaventa - Personal Portfolio
 
-## Project info
+Personal website and portfolio built with Astro, showcasing marketing and growth work from Uniswap Labs, Dapper Labs, Electronic Arts, and more.
 
-**URL**: https://lovable.dev/projects/e2300758-d57d-4909-87bf-568953c3b0a3
+## Tech Stack
 
-## How can I edit this code?
+- **Framework**: [Astro](https://astro.build) 4.x (static site generation)
+- **Styling**: Hand-written CSS in `src/styles/global.css` (no framework)
+- **Content**: Astro Content Collections (Markdown/MDX)
+- **Fonts**: Source Serif 4 and Hanken Grotesk (variable, self-hosted via Fontsource, OFL)
+- **Deployment**: Vercel (static)
 
-There are several ways of editing your application.
+## Design
 
-**Use Lovable**
+Editorial and typographic: quiet serif titles, hairline rules and a 12-column grid.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/e2300758-d57d-4909-87bf-568953c3b0a3) and start prompting.
+- Light theme only: paper `#F6F5F1`, ink `#1A1A18`, accent ink blue `#1F3D8A`
+- One accent only, used for in-text links, note and list markers, the current role and small details
+- Source Serif 4 (optical sizes, real small caps) for display and long-form prose; Hanken Grotesk for UI and body
+- Social links are small monochrome inline SVG icons in the nav; cover thumbnails use an ink-blue duotone (the homepage headshot is full color)
+- Motion is limited to short fades, and is off under `prefers-reduced-motion`
 
-Changes made via Lovable will be committed automatically to this repo.
+## Development
 
-**Use your preferred IDE**
+```bash
+# Install dependencies
+npm install
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start dev server
 npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Regenerate the homepage portrait after replacing src/assets/dom-headshot.jpg
+npm run headshot
 ```
 
-**Edit a file directly in GitHub**
+The portrait is pre-sized into `public/images/dom-headshot-*.webp` and committed, so it's a plain static file in dev and production. Cover images go through `astro:assets`; if sharp can't load in `astro dev`, a fallback serves them unoptimized and logs a warning (`npm rebuild sharp` fixes it).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Content Management
 
-**Use GitHub Codespaces**
+See [CONTENT.md](./CONTENT.md) for instructions on adding blog posts and case studies.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Quick Start
 
-## What technologies are used for this project?
+**Add a blog post:** Create `src/content/posts/your-post.mdx`
 
-This project is built with:
+```mdx
+---
+title: "Your Post Title"
+date: 2024-11-28
+summary: "Brief summary"
+tags: ["Marketing", "Growth"]
+draft: false
+---
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Your content here...
+```
 
-## How can I deploy this project?
+**Add a case study:** Create `src/content/projects/your-project.mdx`
 
-Simply open [Lovable](https://lovable.dev/projects/e2300758-d57d-4909-87bf-568953c3b0a3) and click on Share -> Publish.
+```mdx
+---
+title: "Project Title"
+date: "2024"
+summary: "Brief description"
+tags: ["Growth", "Product Marketing"]
+featured: true
+draft: false
+---
 
-## Can I connect a custom domain to my Lovable project?
+Your case study content...
+```
 
-Yes, you can!
+## Structure
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```
+├── src/
+│   ├── content/
+│   │   ├── config.ts          # Content collection schemas
+│   │   ├── posts/             # Blog posts (MDX)
+│   │   └── projects/          # Case studies (MDX)
+│   ├── data/
+│   │   ├── config.ts          # Site configuration
+│   │   └── timeline.ts        # Career timeline data
+│   ├── assets/
+│   │   └── dom-headshot.jpg   # Portrait source for `npm run headshot`
+│   ├── lib/
+│   │   └── content.ts         # Collection queries, dates, career list
+│   ├── layouts/
+│   │   └── BaseLayout.astro   # Base HTML layout
+│   ├── components/
+│   │   ├── Navigation.astro
+│   │   └── Footer.astro
+│   ├── pages/
+│   │   ├── index.astro        # Home
+│   │   ├── lore.astro         # Career timeline
+│   │   ├── work/              # Portfolio pages
+│   │   ├── blog/              # Blog pages
+│   │   └── 404.astro
+│   └── styles/
+│       └── global.css         # Global styles
+├── scripts/
+│   └── headshot.mjs           # Generates public/images/dom-headshot-*.webp
+├── public/
+│   ├── images/                # Pre-sized portrait (generated)
+│   ├── og-image.png
+│   ├── robots.txt
+│   └── llms.txt
+└── astro.config.mjs
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Deployment
+
+Configured for Vercel with static output. Pushes to `main` auto-deploy.
+
+```bash
+# Build locally
+npm run build
+
+# Output in .vercel/output/static/
+```
+
+## License
+
+© 2024 Dom Garaventa. All rights reserved.

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Thumb from '../../components/Thumb.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+const hasThumbs = projects.some((p) => p.data.cover);
+---
+
+<BaseLayout
+  title="Case studies – Dom Garaventa"
+  description="Marketing and growth case studies by Dom Garaventa from Uniswap Labs, Dapper Labs, Electronic Arts and more."
+  image="/og/work.png"
+  pageType="CollectionPage"
+  crumbs={[{ name: 'Case studies', path: '/work/' }]}
+>
+  <header class="page-head">
+    <h1 class="rise">Case studies</h1>
+    <p class="rise rise-2">
+      Case studies and projects from my work in growth marketing, product marketing, and crypto at Uniswap Labs, Dapper
+      Labs, Electronic Arts and more.
+    </p>
+  </header>
+
+  <section class="row" aria-label="All case studies">
+    {projects.length > 0 ? (
+      <>
+        <p class="row-label tnum muted">{projects.length} {projects.length === 1 ? 'entry' : 'entries'}</p>
+        <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
+          {projects.map((p) => (
+            <li>
+              <a class="ix" href={`/work/${p.slug}/`}>
+                <span class="ix-year">{p.data.date}</span>
+                <span class="ix-title">
+                  {p.data.title}
+                  <span class="ix-summary">{p.data.summary}</span>
+                </span>
+                <span class="ix-meta">
+                  {p.data.featured && <span class="flag">Featured</span>}
+                  {p.data.tags.slice(0, 2).join(', ')}
+                </span>
+                {p.data.cover && <Thumb src={p.data.cover} />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : (
+      <>
+        <p class="row-label muted">Coming soon</p>
+        <p class="row-body empty">
+          I&rsquo;m currently writing up detailed breakdowns of projects from Uniswap, Dapper Labs, and more.
+        </p>
+      </>
+    )}
+  </section>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, neighbors, readingMinutes, formatDate } from '../../lib/content';
+import { absolute, wordCount, workNode } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, ...neighbors(posts, post.slug) },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content } = await post.render();
+const { title, summary, date, tags, cover, coverAlt } = post.data;
+const heroWidths = cover ? [640, 960, 1280, 1600, 1920].filter((w) => w < cover.width).concat(cover.width) : [];
+const path = `/blog/${post.slug}/`;
+const ogImage = `/og/blog/${post.slug}.png`;
+const published = formatDate(date, 'iso');
+const schema = workNode({
+  type: 'BlogPosting',
+  url: absolute(path),
+  title,
+  description: summary,
+  date: published,
+  images: [absolute(ogImage), ...(cover ? [absolute(cover.src)] : [])],
+  tags,
+  wordCount: wordCount(post.body),
+});
+---
+
+<BaseLayout
+  title={`${title} – Dom Garaventa`}
+  description={summary}
+  image={ogImage}
+  ogType="article"
+  publishedTime={published}
+  crumbs={[{ name: 'Writing', path: '/blog/' }, { name: title, path }]}
+  schema={[schema]}
+>
+  <header class="detail-head">
+    <p class="detail-kicker rise tnum">
+      <a href="/blog/">Writing</a>, <time datetime={formatDate(date, 'iso')}>{formatDate(date, 'long')}</time>
+      &middot; {readingMinutes(post.body)} min read
+    </p>
+    <h1 class="rise">{title}</h1>
+    <p class="detail-summary rise rise-2">{summary}</p>
+    {tags.length > 0 && <p class="detail-tags rise rise-2">{tags.join(' \u00b7 ')}</p>}
+  </header>
+
+  {cover && (
+    <figure class="hero rise rise-2">
+      <Image
+        src={cover}
+        alt={coverAlt ?? ''}
+        width={heroWidths[heroWidths.length - 1]}
+        widths={heroWidths}
+        sizes="(max-width: 760px) calc(100vw - 40px), 66vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  )}
+
+  <article class="split">
+    <Content />
+  </article>
+
+  <nav class="pager" aria-label="More writing">
+    {prev ? (
+      <a class="pager-prev" href={`/blog/${prev.slug}/`}><small>Newer</small><span>{prev.data.title}</span></a>
+    ) : (
+      <span class="pager-prev"></span>
+    )}
+    {next && <a class="pager-next" href={`/blog/${next.slug}/`}><small>Older</small><span>{next.data.title}</span></a>}
+  </nav>
+</BaseLayout>
