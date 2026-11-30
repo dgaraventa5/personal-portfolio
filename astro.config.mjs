@@ -27,7 +27,9 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     mdx(),
-    sitemap({ filter: (page) => !page.endsWith('/404/') }),
+    sitemap({
+      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/lore/'),
+    }),
     devImageFallback,
   ],
   output: 'static',

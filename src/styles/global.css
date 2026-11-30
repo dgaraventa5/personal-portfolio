@@ -397,6 +397,10 @@ img {
   gap: 16px;
 }
 
+.experience-carousel-bar:not(:has(.experience-tiles-more)) {
+  justify-content: flex-end;
+}
+
 .experience-tiles-more {
   margin-top: 0;
 }

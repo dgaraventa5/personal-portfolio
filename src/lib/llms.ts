@@ -39,7 +39,7 @@ export async function llmsTxt() {
     '',
     ...block('Pages', [
       `- [Home](${absolute('/')}): Bio, current role, recent experience and links`,
-      `- [Lore](${absolute('/lore/')}): Full career timeline since 2010, with every role`,
+      // Lore is a Coming soon placeholder for launch; restore the link when the timeline ships.
       `- [Case studies](${absolute('/work/')}): Marketing and growth case studies`,
       `- [Writing](${absolute('/blog/')}): Essays on marketing, growth, crypto and building products`,
     ]),
@@ -78,7 +78,7 @@ export async function llmsFullTxt() {
     ...block('Profiles', profiles()),
     ...block('Pages', [
       `- [Home](${absolute('/')})`,
-      `- [Lore](${absolute('/lore/')})`,
+      // Lore is a Coming soon placeholder for launch; restore the link when the timeline ships.
       `- [Case studies](${absolute('/work/')})`,
       `- [Writing](${absolute('/blog/')})`,
       `- [RSS feed](${absolute('/rss.xml')})`,

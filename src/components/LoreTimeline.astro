@@ -1,0 +1,39 @@
+---
+// Full Lore timeline. Not rendered while /lore/ is a Coming soon placeholder.
+// Restore: import this in src/pages/lore.astro and replace the placeholder markup.
+import { getEventsByYear } from '../data/timeline';
+import { monthName, paragraphs } from '../lib/content';
+
+const eventsByYear = getEventsByYear();
+const typeLabel = { career: 'Career', education: 'Education', milestone: 'Milestone', personal: 'Personal' } as const;
+---
+
+<div class="lore">
+  {eventsByYear.map(({ year, events }) => (
+    <section class="lore-year" aria-labelledby={`y${year}`}>
+      <h2 class="lore-year-h tnum" id={`y${year}`} data-reveal="fade">{year}</h2>
+      <ol class="tl">
+        {events.map((event, index) => (
+          <li class="tl-event" id={event.id} data-type={event.type} data-reveal="slide" style={`--i: ${index}`}>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="tl-card">
+              <p class="tl-meta">
+                <span class="tl-type">{typeLabel[event.type]}</span>
+                <span class="tl-date tnum">{[monthName(event.month), event.year].filter(Boolean).join(' ')}</span>
+              </p>
+              <h3 class="tl-title">{event.title}</h3>
+              <div class="tl-body">
+                {paragraphs(event.description).map((p) => <p>{p}</p>)}
+              </div>
+              {event.tags.length > 0 && (
+                <ul class="tl-tags" aria-label="Tags">
+                  {event.tags.map((tag) => <li>{tag}</li>)}
+                </ul>
+              )}
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
