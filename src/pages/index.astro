@@ -9,7 +9,7 @@ const posts = (await getPosts()).slice(0, 3);
 const projectThumbs = projects.some((p) => p.data.cover);
 const postThumbs = posts.some((p) => p.data.cover);
 // Pre-sized by `npm run headshot`; see scripts/headshot.mjs.
-const headshotWidths = [128, 260, 280, 520];
+const headshotWidths = [140, 300, 320, 600];
 const { person } = siteConfig;
 ---
 
@@ -23,11 +23,11 @@ const { person } = siteConfig;
   <section class="intro" aria-labelledby="intro">
     <figure class="portrait rise">
       <img
-        src="/images/dom-headshot-520.webp"
+        src="/images/dom-headshot-600.webp"
         srcset={headshotWidths.map((w) => `/images/dom-headshot-${w}.webp ${w}w`).join(', ')}
-        sizes="(max-width: 760px) 128px, 260px"
-        width="520"
-        height="520"
+        sizes="(max-width: 760px) 140px, 300px"
+        width="600"
+        height="600"
         alt="Portrait of Dom Garaventa"
         decoding="async"
       />
