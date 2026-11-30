@@ -319,111 +319,130 @@ img {
   text-decoration-color: currentColor;
 }
 
-/* Quiet product credibility strip under the hero */
+/* Experience: clickable product-logo tiles (Talia Cotton–inspired), not a marquee */
 
-.logo-strip {
-  grid-column: 1 / -1;
-  border-top: 1px solid var(--rule);
-  padding-block: 22px 20px;
-  min-height: 72px;
+.experience-tiles-body {
+  min-width: 0;
+}
+
+.experience-carousel {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.logo-strip-fade {
-  width: 100%;
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+.experience-carousel-scroller {
+  container-type: inline-size;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  color: var(--ink);
 }
 
-.logo-strip-viewport {
-  overflow: hidden;
-  width: 100%;
+.experience-carousel-scroller::-webkit-scrollbar {
+  display: none;
 }
 
-.logo-strip-track {
+.experience-carousel-track {
   display: flex;
+  align-items: stretch;
+  gap: 14px;
   width: max-content;
-  gap: 0;
-  animation: logo-marquee 55s linear infinite;
-}
-
-.logo-strip-viewport:hover .logo-strip-track,
-.logo-strip-viewport:focus-within .logo-strip-track {
-  animation-play-state: paused;
-}
-
-.logo-strip-set {
-  display: flex;
-  align-items: center;
-  gap: clamp(36px, 4.5vw, 64px);
-  padding-inline: clamp(18px, 2.2vw, 32px);
-  list-style: none;
   margin: 0;
+  padding: 2px 2px 4px;
+  list-style: none;
 }
 
-.logo-strip-set li {
+.experience-tile {
+  /* ~3.25 tiles visible on desktop so the next peeks */
+  flex: 0 0 calc((100cqi - 28px) / 3.25);
+  min-width: 148px;
+  scroll-snap-align: start;
+}
+
+.experience-tile-frame {
+  aspect-ratio: 1;
+  width: 100%;
   display: flex;
   align-items: center;
-  flex: 0 0 auto;
+  justify-content: center;
+  padding: 14%;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: transparent;
 }
 
-.logo-strip-set img {
+.experience-tile-frame img {
   display: block;
-  height: 22px;
   width: auto;
-  max-width: 168px;
+  height: auto;
+  max-width: 58%;
+  max-height: 48%;
   object-fit: contain;
   object-position: center;
-  /*
-   * Luminance mute — not brightness(0). Filled/textured marks (Minecraft)
-   * keep internal contrast; colored marks go quiet gray.
-   */
-  filter: grayscale(1) contrast(1.08);
-  opacity: 0.66;
+  /* Solid dark ink on paper - not the faded strip mute. */
+  color: var(--ink);
 }
 
-.logo-strip-set img[data-scale='sm'] {
-  height: 22px;
-  max-width: 78px;
+.experience-tile-frame img[data-size='md'] {
+  max-width: 54%;
+  max-height: 44%;
 }
 
-.logo-strip-set img[data-scale='md'] {
-  height: 28px;
+.experience-tile-frame img[data-size='lg'] {
+  max-width: 62%;
+  max-height: 52%;
 }
 
-.logo-strip-set img[data-scale='lg'] {
-  height: 38px;
-  max-width: 220px;
+.experience-carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-@keyframes logo-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.experience-tiles-more {
+  margin-top: 0;
+}
+
+.experience-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.experience-carousel-btn {
+  appearance: none;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-small);
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.experience-carousel-btn:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent-rule);
+}
+
+.experience-carousel-btn:disabled {
+  opacity: 0.34;
+  cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-strip-fade {
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .logo-strip-track {
-    animation: none;
-    width: 100%;
-    justify-content: center;
-  }
-  .logo-strip-set {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 16px;
-    padding-inline: 0;
-  }
-  .logo-strip-set[aria-hidden='true'] {
-    display: none;
+  .experience-carousel-scroller {
+    scroll-behavior: auto;
   }
 }
 
@@ -1308,27 +1327,17 @@ a:focus-visible .thumb::after {
     font-size: 22px;
     line-height: 1.42;
   }
-  .logo-strip {
-    min-height: 64px;
-    padding-block: 16px 14px;
+  .experience-tile {
+    flex: 0 0 76cqi;
+    min-width: 0;
+    max-width: none;
   }
-  .logo-strip-set {
-    gap: 28px;
+  .experience-tile-frame {
+    border-radius: 12px;
+    padding: 16%;
   }
-  .logo-strip-set img {
-    height: 16px;
-    max-width: 128px;
-  }
-  .logo-strip-set img[data-scale='sm'] {
-    height: 16px;
-    max-width: 60px;
-  }
-  .logo-strip-set img[data-scale='md'] {
-    height: 22px;
-  }
-  .logo-strip-set img[data-scale='lg'] {
-    height: 30px;
-    max-width: 168px;
+  .experience-carousel-track {
+    gap: 12px;
   }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));

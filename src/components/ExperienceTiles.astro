@@ -1,0 +1,120 @@
+---
+import uniswap from '../assets/logos/uniswap.svg?url';
+import nbaTopShot from '../assets/logos/nba-top-shot.png?url';
+import nflAllDay from '../assets/logos/nfl-all-day.png?url';
+import madden from '../assets/logos/madden-nfl-mobile.png?url';
+import fifaMobile from '../assets/logos/fifa-mobile.png?url';
+import galaxyOfHeroes from '../assets/logos/galaxy-of-heroes.png?url';
+import sims4 from '../assets/logos/the-sims-4.png?url';
+import apex from '../assets/logos/apex-legends.svg?url';
+import minecraft from '../assets/logos/minecraft.svg?url';
+import wbStudioTour from '../assets/logos/wb-studio-tour.png?url';
+
+/** Optical width inside the tile (fraction of tile). Wide wordmarks sit a bit larger. */
+const logos = [
+  { src: uniswap, name: 'Uniswap', size: 'md' },
+  { src: nbaTopShot, name: 'NBA Top Shot', size: 'lg' },
+  { src: nflAllDay, name: 'NFL ALL DAY', size: 'md' },
+  { src: madden, name: 'Madden NFL Mobile', size: 'lg' },
+  { src: fifaMobile, name: 'FIFA Mobile', size: 'lg' },
+  { src: galaxyOfHeroes, name: 'Star Wars: Galaxy of Heroes', size: 'lg' },
+  { src: sims4, name: 'The Sims 4', size: 'md' },
+  { src: apex, name: 'Apex Legends', size: 'md' },
+  { src: minecraft, name: 'Minecraft', size: 'lg' },
+  { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood', size: 'lg' },
+];
+---
+
+<section class="row experience-tiles" aria-labelledby="experience" data-experience-carousel>
+  <h2 class="row-label" id="experience">Experience</h2>
+  <div class="row-body experience-tiles-body">
+    <div class="experience-carousel">
+      <div
+        class="experience-carousel-scroller"
+        data-carousel-scroller
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Products Dom has worked on"
+      >
+        <ul class="experience-carousel-track">
+          {logos.map((logo) => (
+            <li class="experience-tile">
+              <div class="experience-tile-frame">
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  data-size={logo.size}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="experience-carousel-bar">
+        <p class="row-more experience-tiles-more">
+          <a href="/lore/">Full experience</a>
+        </p>
+        <div class="experience-carousel-controls">
+          <button
+            type="button"
+            class="experience-carousel-btn"
+            data-carousel-prev
+            aria-label="Previous products"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            type="button"
+            class="experience-carousel-btn"
+            data-carousel-next
+            aria-label="Next products"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initExperienceCarousel(root) {
+    const scroller = root.querySelector('[data-carousel-scroller]');
+    const prev = root.querySelector('[data-carousel-prev]');
+    const next = root.querySelector('[data-carousel-next]');
+    const track = scroller?.querySelector('.experience-carousel-track');
+    if (!scroller || !prev || !next || !track) return;
+
+    const tileStep = () => {
+      const tile = track.querySelector('.experience-tile');
+      if (!tile) return scroller.clientWidth * 0.8;
+      const styles = getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+      return tile.getBoundingClientRect().width + gap;
+    };
+
+    const update = () => {
+      const max = scroller.scrollWidth - scroller.clientWidth;
+      const atStart = scroller.scrollLeft <= 2;
+      const atEnd = scroller.scrollLeft >= max - 2;
+      prev.disabled = atStart;
+      next.disabled = atEnd || max <= 2;
+    };
+
+    prev.addEventListener('click', () => {
+      scroller.scrollBy({ left: -tileStep(), behavior: 'smooth' });
+    });
+    next.addEventListener('click', () => {
+      scroller.scrollBy({ left: tileStep(), behavior: 'smooth' });
+    });
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  document.querySelectorAll('[data-experience-carousel]').forEach(initExperienceCarousel);
+</script>

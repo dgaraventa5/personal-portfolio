@@ -44,7 +44,7 @@ Light mode only (`color-scheme: light`). No dark theme.
 
 - 12-column grid, hairline rules, no cards / shadows / decorative gradients.
 - Social icons top-right in the nav (monochrome SVG only).
-- Homepage Experience section sits at the bottom; full history lives on the separate Lore timeline page.
+- Homepage Experience section sits at the bottom as a clickable product-logo tile carousel (not a marquee); full role history lives on the Lore timeline page.
 - Case study / writing list thumbnails may use the ink-blue duotone; the homepage headshot stays full color.
 - Build output: `.vercel/output/static/`.
 
