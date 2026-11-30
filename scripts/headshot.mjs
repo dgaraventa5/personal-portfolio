@@ -7,8 +7,8 @@ import sharp from 'sharp';
 
 const source = fileURLToPath(new URL('../src/assets/dom-headshot.jpg', import.meta.url));
 const outDir = fileURLToPath(new URL('../public/images/', import.meta.url));
-// Critique experiment: 140 mobile / 300 desktop (+ 2x).
-const widths = [140, 300, 320, 600];
+// Critique experiment: 140 mobile; desktop fills the 3-col label (~320–360).
+const widths = [140, 320, 360, 720];
 
 await mkdir(outDir, { recursive: true });
 for (const file of await readdir(outDir)) {
