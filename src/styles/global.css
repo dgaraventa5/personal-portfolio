@@ -246,21 +246,20 @@ img {
 }
 
 
-/* Intro (critique experiment): compact unit, serif lead as the one memorable beat */
+/* Intro (critique experiment): same 12-col rhythm as About - photo left, lead right */
 
 .intro {
   grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: clamp(22px, 2vw, 28px);
-  /* Cap the unit so it does not leave a dead half-page of empty flex space. */
-  max-width: 54rem;
-  padding-block: clamp(40px, 5vw, 56px) clamp(32px, 3.5vw, 44px);
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding-block: clamp(36px, 4.5vw, 52px) clamp(28px, 3.2vw, 40px);
 }
 
 .portrait {
-  flex: 0 0 auto;
-  width: 300px;
+  grid-column: 1 / span 3;
+  width: 100%;
+  max-width: 100%;
   aspect-ratio: 1;
   margin: 0;
 }
@@ -273,9 +272,9 @@ img {
 }
 
 .intro-copy {
-  flex: 1 1 auto;
+  grid-column: 5 / span 7;
   min-width: 0;
-  max-width: 28em;
+  max-width: none;
 }
 
 .intro-name {
@@ -289,13 +288,14 @@ img {
 }
 
 .intro-lead {
-  margin-top: 12px;
+  margin-top: 14px;
   font-family: var(--serif);
   font-optical-sizing: auto;
-  font-size: clamp(22px, 1.9vw, 28px);
+  /* ~40px at 1440; clamps down on narrower desktops. */
+  font-size: clamp(24px, 2.8vw, 40px);
   font-weight: 400;
-  line-height: 1.42;
-  letter-spacing: -0.012em;
+  line-height: 1.4;
+  letter-spacing: -0.014em;
   color: var(--ink);
   text-wrap: pretty;
 }
@@ -1174,7 +1174,6 @@ a:focus-visible .thumb::after {
   }
   .intro {
     display: block;
-    max-width: none;
     padding-block: 36px 36px;
   }
   .portrait {
@@ -1182,6 +1181,7 @@ a:focus-visible .thumb::after {
     margin: 0 0 18px;
   }
   .intro-copy {
+    grid-column: auto;
     max-width: none;
   }
   .intro-name {
