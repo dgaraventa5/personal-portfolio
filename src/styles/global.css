@@ -370,7 +370,8 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14%;
+  /* Tight inset so optical % ≈ visible tile area (not eaten by padding). */
+  padding: 5%;
   border: 1px solid var(--rule);
   border-radius: 14px;
   background: transparent;
@@ -378,24 +379,15 @@ img {
 
 .experience-tile-frame img {
   display: block;
-  width: auto;
-  height: auto;
-  max-width: 58%;
-  max-height: 48%;
+  /* Per-logo optical size: area-normalized + visual tweaks. */
+  width: var(--logo-w, 60%);
+  height: var(--logo-h, 20%);
+  max-width: 78%;
+  max-height: 45%;
   object-fit: contain;
   object-position: center;
   /* Solid dark ink on paper - not the faded strip mute. */
   color: var(--ink);
-}
-
-.experience-tile-frame img[data-size='md'] {
-  max-width: 54%;
-  max-height: 44%;
-}
-
-.experience-tile-frame img[data-size='lg'] {
-  max-width: 62%;
-  max-height: 52%;
 }
 
 .experience-carousel-bar {
@@ -1334,7 +1326,7 @@ a:focus-visible .thumb::after {
   }
   .experience-tile-frame {
     border-radius: 12px;
-    padding: 16%;
+    padding: 5%;
   }
   .experience-carousel-track {
     gap: 12px;

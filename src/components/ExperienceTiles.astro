@@ -10,18 +10,22 @@ import apex from '../assets/logos/apex-legends.svg?url';
 import minecraft from '../assets/logos/minecraft.svg?url';
 import wbStudioTour from '../assets/logos/wb-studio-tour.png?url';
 
-/** Optical width inside the tile (fraction of tile). Wide wordmarks sit a bit larger. */
+/**
+ * Optical size from trimmed aspect: w=sqrt(T*aspect), clamped ~70%×~45%,
+ * then per-logo visual tweaks (wide marks up, dense stacked marks down).
+ * Percentages are of the tile content box (5% inset ≈ visible tile).
+ */
 const logos = [
-  { src: uniswap, name: 'Uniswap', size: 'md' },
-  { src: nbaTopShot, name: 'NBA Top Shot', size: 'lg' },
-  { src: nflAllDay, name: 'NFL ALL DAY', size: 'md' },
-  { src: madden, name: 'Madden NFL Mobile', size: 'lg' },
-  { src: fifaMobile, name: 'FIFA Mobile', size: 'lg' },
-  { src: galaxyOfHeroes, name: 'Star Wars: Galaxy of Heroes', size: 'lg' },
-  { src: sims4, name: 'The Sims 4', size: 'md' },
-  { src: apex, name: 'Apex Legends', size: 'md' },
-  { src: minecraft, name: 'Minecraft', size: 'lg' },
-  { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood', size: 'lg' },
+  { src: uniswap, name: 'Uniswap', w: 78, h: 17.3 },
+  { src: nbaTopShot, name: 'NBA Top Shot', w: 76, h: 13.6 },
+  { src: nflAllDay, name: 'NFL ALL DAY', w: 46, h: 26.6 },
+  { src: madden, name: 'Madden NFL Mobile', w: 64, h: 18.0 },
+  { src: fifaMobile, name: 'FIFA Mobile', w: 62, h: 19.9 },
+  { src: galaxyOfHeroes, name: 'Star Wars: Galaxy of Heroes', w: 76, h: 16.8 },
+  { src: sims4, name: 'The Sims 4', w: 56, h: 21.3 },
+  { src: apex, name: 'Apex Legends', w: 44, h: 29.4 },
+  { src: minecraft, name: 'Minecraft', w: 78, h: 13.4 },
+  { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood', w: 66, h: 21.9 },
 ];
 ---
 
@@ -44,7 +48,7 @@ const logos = [
                 <img
                   src={logo.src}
                   alt={logo.name}
-                  data-size={logo.size}
+                  style={`--logo-w: ${logo.w}%; --logo-h: ${logo.h}%;`}
                   loading="lazy"
                   decoding="async"
                 />
