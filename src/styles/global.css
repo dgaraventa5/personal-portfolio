@@ -297,8 +297,8 @@ img {
   margin-top: 14px;
   font-family: var(--serif);
   font-optical-sizing: auto;
-  /* ~40px at 1440; clamps down on narrower desktops. */
-  font-size: clamp(24px, 2.8vw, 40px);
+  /* Target exactly 3 lines from ~1280–1680; headshot follows text height. */
+  font-size: clamp(30px, 2.4vw, 36px);
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: -0.014em;
