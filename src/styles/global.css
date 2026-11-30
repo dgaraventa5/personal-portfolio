@@ -405,14 +405,6 @@ img {
   margin-top: 0;
 }
 
-.experience-companies {
-  margin: 14px 0 0;
-  max-width: 40em;
-  font-size: var(--t-body);
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-
 .experience-carousel-controls {
   display: flex;
   align-items: center;
