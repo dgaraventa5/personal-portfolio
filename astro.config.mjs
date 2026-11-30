@@ -25,10 +25,23 @@ export default defineConfig({
   site: 'https://domgaraventa.com',
   // Canonical URLs end in a slash; Vercel 308-redirects the slashless form.
   trailingSlash: 'always',
+  // Conventional /sitemap.xml → Astro's sitemap-index.xml.
+  redirects: {
+    '/sitemap.xml': {
+      status: 308,
+      destination: '/sitemap-index.xml',
+    },
+  },
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/lore/'),
+      // Coming-soon placeholders stay reachable but out of the sitemap (with noindex).
+      filter: (page) =>
+        !page.endsWith('/404/') &&
+        !page.endsWith('/lore/') &&
+        !page.endsWith('/work/') &&
+        !page.endsWith('/blog/'),
+      lastmod: new Date(),
     }),
     devImageFallback,
   ],

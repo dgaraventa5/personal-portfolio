@@ -38,17 +38,17 @@ export async function llmsTxt() {
     ...keyFacts(),
     '',
     ...block('Pages', [
-      `- [Home](${absolute('/')}): Bio, experience, case studies, writing and links`,
-      // Lore is a Coming soon placeholder for launch; restore the link when the timeline ships.
-      `- [Case studies](${absolute('/work/')}): Marketing and growth case studies`,
-      `- [Writing](${absolute('/blog/')}): Essays on marketing, growth, crypto and building products`,
+      `- [Home](${absolute('/')}): Bio, experience and links`,
+      // Lore, Case studies, and Writing are Coming soon placeholders for launch.
+      `- Case studies: Coming soon`,
+      `- Writing: Coming soon`,
     ]),
-    ...block('Case studies', projects),
-    ...block('Writing', posts),
+    ...block('Case studies', projects.length ? projects : ['Coming soon.']),
+    ...block('Writing', posts.length ? posts : ['Coming soon.']),
     ...block('Profiles', profiles()),
     ...block('Optional', [
       `- [Full profile](${absolute('/llms-full.txt')}): Bio, every role with dates and descriptions, education and links`,
-      `- [RSS feed](${absolute('/rss.xml')}): New writing`,
+      `- [RSS feed](${absolute('/rss.xml')}): New writing when published`,
     ]),
   ].join('\n');
 }
@@ -73,14 +73,14 @@ export async function llmsFullTxt() {
       'Earlier roles, education and milestones',
       other.flatMap((e) => [`### ${e.title} (${[monthName(e.month), e.year].filter(Boolean).join(' ')})`, '', e.description, '']).slice(0, -1),
     ),
-    ...block('Case studies', projects.length ? projects : ['None published yet.']),
-    ...block('Writing', posts.length ? posts : ['None published yet.']),
+    ...block('Case studies', projects.length ? projects : ['Coming soon.']),
+    ...block('Writing', posts.length ? posts : ['Coming soon.']),
     ...block('Profiles', profiles()),
     ...block('Pages', [
       `- [Home](${absolute('/')})`,
-      // Lore is a Coming soon placeholder for launch; restore the link when the timeline ships.
-      `- [Case studies](${absolute('/work/')})`,
-      `- [Writing](${absolute('/blog/')})`,
+      // Lore, Case studies, and Writing are Coming soon placeholders for launch.
+      `- Case studies: Coming soon`,
+      `- Writing: Coming soon`,
       `- [RSS feed](${absolute('/rss.xml')})`,
     ]),
   ].join('\n');

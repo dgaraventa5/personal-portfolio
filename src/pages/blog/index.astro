@@ -5,18 +5,24 @@ import { getPosts, readingMinutes, formatDate } from '../../lib/content';
 
 const posts = await getPosts();
 const hasThumbs = posts.some((p) => p.data.cover);
+const comingSoon = posts.length === 0;
 ---
 
 <BaseLayout
   title="Writing – Dom Garaventa"
-  description="Writing by Dom Garaventa on marketing, growth, crypto and building products."
+  description={comingSoon ? 'Writing by Dom Garaventa. Coming soon.' : 'Writing by Dom Garaventa on marketing, growth, crypto and building products.'}
   image="/og/blog.png"
   pageType="CollectionPage"
   crumbs={[{ name: 'Writing', path: '/blog/' }]}
+  noindex={comingSoon}
 >
   <header class="page-head">
     <h1 class="rise">Writing</h1>
-    <p class="rise rise-2">Thoughts on marketing, growth, crypto, and building products.</p>
+    {comingSoon ? (
+      <p class="rise rise-2">Coming soon.</p>
+    ) : (
+      <p class="rise rise-2">Thoughts on marketing, growth, crypto, and building products.</p>
+    )}
   </header>
 
   <section class="row" aria-label="All posts">
@@ -45,9 +51,7 @@ const hasThumbs = posts.some((p) => p.data.cover);
     ) : (
       <>
         <p class="row-label muted">Coming soon</p>
-        <p class="row-body empty">
-          I&rsquo;m working on sharing lessons learned from scaling products at Uniswap, Dapper Labs, and EA.
-        </p>
+        <p class="row-body empty">Coming soon</p>
       </>
     )}
   </section>

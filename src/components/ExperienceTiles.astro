@@ -9,6 +9,7 @@ import sims4 from '../assets/logos/the-sims-4.png?url';
 import apex from '../assets/logos/apex-legends.svg?url';
 import minecraft from '../assets/logos/minecraft.svg?url';
 import wbStudioTour from '../assets/logos/wb-studio-tour.png?url';
+import { siteConfig } from '../data/config';
 
 /**
  * Optical size from trimmed aspect: w=sqrt(T*aspect), clamped ~70%×~45%,
@@ -27,6 +28,19 @@ const logos = [
   { src: minecraft, name: 'Minecraft', w: 78, h: 13.4 },
   { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood', w: 66, h: 21.9 },
 ];
+
+// Companies from siteConfig; Dapper products from the carousel logos above.
+const dapperProducts = logos
+  .filter((l) => l.name === 'NBA Top Shot' || l.name === 'NFL ALL DAY')
+  .map((l) => l.name);
+const companyLine = [
+  siteConfig.person.employer.name,
+  ...siteConfig.person.pastEmployers.map((o) =>
+    o.name === 'Dapper Labs' && dapperProducts.length
+      ? `${o.name} (${dapperProducts.join(', ')})`
+      : o.name,
+  ),
+].join(', ') + '.';
 ---
 
 <section class="row experience-tiles" aria-labelledby="experience" data-experience-carousel>
@@ -80,6 +94,7 @@ const logos = [
         </div>
       </div>
     </div>
+    <p class="experience-companies">{companyLine}</p>
   </div>
 </section>
 
