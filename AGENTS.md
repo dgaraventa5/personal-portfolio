@@ -2,6 +2,13 @@
 
 This is Dom Garaventa's personal portfolio site, rebuilt on Astro from a Vite+React SPA.
 
+## Skills (read these first for visual or copy work)
+
+- `.claude/skills/frontend-design/SKILL.md` (mirrored at `.cursor/skills/frontend-design/`) - distinctive frontend design process and anti-defaults.
+- `.claude/skills/portfolio-design/SKILL.md` (mirrored at `.cursor/skills/portfolio-design/`) - this site's brief, tokens, Dom's hard rules, and voice.
+
+For any layout, type, color, or homepage/copy change, read both skills, then screenshot and self-critique before committing.
+
 ## Site Structure
 
 - **Framework**: Astro 4.x with static output
