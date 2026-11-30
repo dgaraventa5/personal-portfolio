@@ -1,26 +1,30 @@
 ---
 import uniswap from '../assets/logos/uniswap.svg?url';
-import nbaTopShot from '../assets/logos/nba-top-shot.svg?url';
-import nflAllDay from '../assets/logos/nfl-all-day.svg?url';
-import madden from '../assets/logos/madden-nfl-mobile.svg?url';
-import fifaMobile from '../assets/logos/fifa-mobile.svg?url';
-import starWars from '../assets/logos/star-wars.svg?url';
+import nbaTopShot from '../assets/logos/nba-top-shot.png?url';
+import nflAllDay from '../assets/logos/nfl-all-day.png?url';
+import madden from '../assets/logos/madden-nfl-mobile.png?url';
+import fifaMobile from '../assets/logos/fifa-mobile.png?url';
+import galaxyOfHeroes from '../assets/logos/galaxy-of-heroes.png?url';
 import sims4 from '../assets/logos/the-sims-4.svg?url';
 import apex from '../assets/logos/apex-legends.svg?url';
 import minecraft from '../assets/logos/minecraft.svg?url';
-import wbStudioTour from '../assets/logos/wb-studio-tour.svg?url';
+import wbStudioTour from '../assets/logos/wb-studio-tour.png?url';
 
+/**
+ * Optical scale: wide wordmarks need more height; dense stacked marks less.
+ * lg ≈ Uniswap / GoH (were optically small); sm ≈ ALL DAY (stacked weight).
+ */
 const logos = [
-  { src: uniswap, name: 'Uniswap' },
-  { src: nbaTopShot, name: 'NBA Top Shot' },
-  { src: nflAllDay, name: 'NFL ALL DAY' },
-  { src: madden, name: 'Madden NFL Mobile' },
-  { src: fifaMobile, name: 'FIFA Mobile' },
-  { src: starWars, name: 'Star Wars: Galaxy of Heroes' },
-  { src: sims4, name: 'The Sims 4' },
-  { src: apex, name: 'Apex Legends' },
-  { src: minecraft, name: 'Minecraft' },
-  { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood' },
+  { src: uniswap, name: 'Uniswap', scale: 'lg' },
+  { src: nbaTopShot, name: 'NBA Top Shot', scale: 'md' },
+  { src: nflAllDay, name: 'NFL ALL DAY', scale: 'sm' },
+  { src: madden, name: 'Madden NFL Mobile', scale: 'md' },
+  { src: fifaMobile, name: 'FIFA Mobile', scale: 'md' },
+  { src: galaxyOfHeroes, name: 'Star Wars: Galaxy of Heroes', scale: 'lg' },
+  { src: sims4, name: 'The Sims 4', scale: 'md' },
+  { src: apex, name: 'Apex Legends', scale: 'md' },
+  { src: minecraft, name: 'Minecraft', scale: 'md' },
+  { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood', scale: 'md' },
 ];
 ---
 
@@ -32,14 +36,28 @@ const logos = [
         <ul class="logo-strip-set">
           {logos.map((logo) => (
             <li>
-              <img src={logo.src} alt={logo.name} height="24" loading="lazy" decoding="async" />
+              <img
+                src={logo.src}
+                alt={logo.name}
+                data-scale={logo.scale}
+                height="24"
+                loading="lazy"
+                decoding="async"
+              />
             </li>
           ))}
         </ul>
         <ul class="logo-strip-set" aria-hidden="true">
           {logos.map((logo) => (
             <li>
-              <img src={logo.src} alt="" height="24" loading="lazy" decoding="async" />
+              <img
+                src={logo.src}
+                alt=""
+                data-scale={logo.scale}
+                height="24"
+                loading="lazy"
+                decoding="async"
+              />
             </li>
           ))}
         </ul>

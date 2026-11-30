@@ -1,30 +1,24 @@
 # Product logos
 
-Quiet credibility marks for the homepage logo strip. Rendered muted via CSS (`brightness(0)` + opacity), not in brand colors.
+Quiet credibility marks for the homepage logo strip. Muted via CSS (`grayscale(1)` + opacity ≈ 0.58) — not `brightness(0)`, so textured marks (Minecraft) stay legible. White-on-transparent source logos were converted to dark ink PNGs so they read on a light page.
 
-## Sources and licenses
+## Sources
 
-| File | Product | Source | License / notes |
+| File | Product | Source | Notes |
 | --- | --- | --- | --- |
-| `uniswap.svg` | Uniswap | [Wikimedia Commons: Uniswap Logo and Wordmark.svg](https://commons.wikimedia.org/wiki/File:Uniswap_Logo_and_Wordmark.svg) (from Uniswap org) | GPL-3.0 (as published on Commons); trademark of Uniswap Labs |
-| `apex-legends.svg` | Apex Legends | [Wikimedia Commons: Apex Legends logo.svg](https://commons.wikimedia.org/wiki/File:Apex_Legends_logo.svg) | PD-textlogo on Commons; trademark of EA / Respawn |
-| `the-sims-4.svg` | The Sims 4 | [Wikimedia Commons: Logo of The Sims 4.svg](https://commons.wikimedia.org/wiki/File:Logo_of_The_Sims_4.svg) | PD-textlogo on Commons; trademark of EA |
-| `minecraft.svg` | Minecraft | [Wikimedia Commons: Minecraft Logo-en.svg](https://commons.wikimedia.org/wiki/File:Minecraft_Logo-en.svg) | PD-textlogo on Commons; trademark of Mojang / Microsoft |
-| `fifa-mobile.svg` | FIFA Mobile | [Wikimedia Commons: FIFA 23 logo.svg](https://commons.wikimedia.org/wiki/File:FIFA_23_logo.svg) | PD-textlogo on Commons; used as the closest redistributable FIFA-era wordmark (no clean FIFA Mobile SVG found). Trademark of EA / FIFA |
-| `star-wars.svg` | Star Wars: Galaxy of Heroes | [Wikimedia Commons: Star Wars Logo.svg](https://commons.wikimedia.org/wiki/File:Star_Wars_Logo.svg) | Used as the recognizable franchise mark for Galaxy of Heroes (no clean Galaxy of Heroes SVG found); trademark of Lucasfilm / Disney |
-
-## Typographic stand-ins (no clean official SVG found)
-
-These are plain muted wordmarks drawn as SVG `<text>`, not official brand artwork. Used in the strip where noted:
-
-| File | Product | In strip? |
-| --- | --- | --- |
-| `nba-top-shot.svg` | NBA Top Shot | Yes |
-| `nfl-all-day.svg` | NFL ALL DAY | Yes |
-| `madden-nfl-mobile.svg` | Madden NFL Mobile | Yes |
-| `wb-studio-tour.svg` | Warner Bros. Studio Tour Hollywood | Yes |
-| `galaxy-of-heroes.svg` | Star Wars: Galaxy of Heroes | No (strip uses `star-wars.svg`) |
-
-Also kept for reference, unused in the strip: `warner-bros.svg` (WB shield from Commons), `ea-sports-fc.svg` (current EA Sports FC mark if Dom prefers it over the FIFA 23 stand-in).
+| `uniswap.svg` | Uniswap | [Wikimedia Commons: Uniswap Logo and Wordmark.svg](https://commons.wikimedia.org/wiki/File:Uniswap_Logo_and_Wordmark.svg) | GPL-3.0 on Commons; trademark of Uniswap Labs |
+| `nba-top-shot.png` | NBA Top Shot | Official CDN: `storage.googleapis.com/assets-nbatopshot/logos/topshot_logo_horizontal_white.png` | White lockup → dark ink; NBA silhouette holes preserved |
+| `nfl-all-day.png` | NFL ALL DAY | Official site asset: `assets.nflallday.com/static/images/logos/all-day.svg` (embedded PNG extracted) | Stacked ALL DAY wordmark; inverted to dark ink |
+| `madden-nfl-mobile.png` | Madden NFL Mobile | EA CDN: `media.contentapi.ea.com/.../madden-mobile-logo.png` (also on EA Madden Mobile nav) | EA + MADDEN MOBILE + NFL shield lockup → dark ink |
+| `fifa-mobile.png` | FIFA Mobile | EA CDN via Wayback: `media.contentapi.ea.com/.../fifa-mobile-logo.png` (archived) | FIFA Mobile wordmark lockup (not FIFA 23); → dark ink |
+| `galaxy-of-heroes.png` | Star Wars: Galaxy of Heroes | EA press/site: `drop-assets.ea.com/.../star-wars-goh-logo.png` | Full GoH logo (not generic Star Wars); luminance remapped for mute |
+| `the-sims-4.svg` | The Sims 4 | [Wikimedia Commons: Logo of The Sims 4.svg](https://commons.wikimedia.org/wiki/File:Logo_of_The_Sims_4.svg) | PD-textlogo on Commons |
+| `apex-legends.svg` | Apex Legends | [Wikimedia Commons: Apex Legends logo.svg](https://commons.wikimedia.org/wiki/File:Apex_Legends_logo.svg) | PD-textlogo on Commons |
+| `minecraft.svg` | Minecraft | [minecraft.wiki franchise logo SVG](https://minecraft.wiki/images/Minecraft_franchise_logo.svg) (two-tone flat wordmark) | Keeps face/outline contrast under grayscale |
+| `wb-studio-tour.png` | Warner Bros. Studio Tour Hollywood | Official site: `wbstudiotour.com/wp-content/themes/warnerbros/images/static-logo.png` | WB shield + Studio Tour Hollywood wordmark |
 
 Trademarks remain with their owners; inclusion here is nominative / portfolio identification only.
+
+## Removed / unused
+
+Typographic SVG stand-ins from v1 were deleted once real assets landed. Unused reference files (`warner-bros.svg`, `ea-sports-fc.svg`, `star-wars.svg`) are not in the strip.

@@ -369,14 +369,31 @@ img {
 
 .logo-strip-set img {
   display: block;
-  height: 24px;
+  height: 22px;
   width: auto;
-  max-width: 140px;
+  max-width: 168px;
   object-fit: contain;
   object-position: center;
-  /* One muted ink, regardless of source color. */
-  filter: brightness(0);
-  opacity: 0.42;
+  /*
+   * Luminance mute — not brightness(0). Filled/textured marks (Minecraft)
+   * keep internal contrast; colored marks go quiet gray.
+   */
+  filter: grayscale(1) contrast(1.08);
+  opacity: 0.66;
+}
+
+.logo-strip-set img[data-scale='sm'] {
+  height: 22px;
+  max-width: 78px;
+}
+
+.logo-strip-set img[data-scale='md'] {
+  height: 26px;
+}
+
+.logo-strip-set img[data-scale='lg'] {
+  height: 36px;
+  max-width: 200px;
 }
 
 @keyframes logo-marquee {
@@ -1298,8 +1315,19 @@ a:focus-visible .thumb::after {
     gap: 28px;
   }
   .logo-strip-set img {
-    height: 18px;
-    max-width: 110px;
+    height: 16px;
+    max-width: 128px;
+  }
+  .logo-strip-set img[data-scale='sm'] {
+    height: 16px;
+    max-width: 60px;
+  }
+  .logo-strip-set img[data-scale='md'] {
+    height: 20px;
+  }
+  .logo-strip-set img[data-scale='lg'] {
+    height: 28px;
+    max-width: 150px;
   }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
