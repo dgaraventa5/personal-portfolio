@@ -63,6 +63,8 @@ const { person } = siteConfig;
     </div>
   </section>
 
+  <ExperienceTiles />
+
   <section class="row" aria-labelledby="work">
     <h2 class="row-label" id="work"><a href="/work/">Case studies</a></h2>
     {projects.length > 0 ? (
@@ -79,9 +81,7 @@ const { person } = siteConfig;
         ))}
       </ul>
     ) : (
-      <p class="row-body empty">
-        I&rsquo;m writing up detailed breakdowns of projects from Uniswap, Dapper Labs, and more.
-      </p>
+      <p class="row-body empty">Coming soon</p>
     )}
   </section>
 
@@ -101,11 +101,7 @@ const { person } = siteConfig;
         ))}
       </ul>
     ) : (
-      <p class="row-body empty">
-        I&rsquo;m working on sharing lessons learned from scaling products at Uniswap, Dapper Labs, and EA.
-      </p>
+      <p class="row-body empty">Coming soon</p>
     )}
   </section>
-
-  <ExperienceTiles />
 </BaseLayout>

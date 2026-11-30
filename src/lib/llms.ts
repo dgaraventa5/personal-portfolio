@@ -38,7 +38,7 @@ export async function llmsTxt() {
     ...keyFacts(),
     '',
     ...block('Pages', [
-      `- [Home](${absolute('/')}): Bio, current role, recent experience and links`,
+      `- [Home](${absolute('/')}): Bio, experience, case studies, writing and links`,
       // Lore is a Coming soon placeholder for launch; restore the link when the timeline ships.
       `- [Case studies](${absolute('/work/')}): Marketing and growth case studies`,
       `- [Writing](${absolute('/blog/')}): Essays on marketing, growth, crypto and building products`,
