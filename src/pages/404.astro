@@ -3,13 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Page not found – Dom Garaventa"
-  description="This page doesn’t exist. Try Dom Garaventa’s homepage, case studies or Lore."
+  title="Page not found - Dom Garaventa"
+  description="This page doesn't exist. Try Dom Garaventa's homepage, case studies or Lore."
   noindex
 >
-  <section class="lost">
+  <section class="panel lost-panel" aria-labelledby="lost-heading">
+    <div class="panel-head">
+      <p class="panel-label">Error</p>
+      <p class="panel-note">404</p>
+    </div>
     <p class="lost-code tnum">404</p>
-    <h1>This page doesn&rsquo;t exist, or it moved when the site did.</h1>
+    <h1 id="lost-heading">This page doesn&rsquo;t exist, or it moved when the site did.</h1>
     <p class="lost-links">
       <a href="/">Home</a>
       <a href="/work/">Case studies</a>

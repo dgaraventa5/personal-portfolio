@@ -10,11 +10,11 @@ export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
 const color = {
-  bg: '#f6f5f1',
-  ink: '#1a1a18',
-  muted: '#6b6860',
-  rule: 'rgba(26, 26, 24, 0.14)',
-  accent: '#1f3d8a',
+  bg: '#f7f8fa',
+  ink: '#0f1011',
+  muted: '#6b7280',
+  rule: '#e5e7eb',
+  accent: '#2563ff',
 };
 
 const fromRoot = (path: string) => resolve(process.cwd(), path);
@@ -22,13 +22,13 @@ const fromRoot = (path: string) => resolve(process.cwd(), path);
 let fonts: Promise<Parameters<typeof satori>[1]['fonts']> | undefined;
 const loadFonts = () =>
   (fonts ??= Promise.all([
-    ['Source Serif', 400, '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff'],
-    ['Source Serif', 600, '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff'],
-    ['Hanken Grotesk', 400, '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff'],
-    ['Hanken Grotesk', 500, '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-500-normal.woff'],
+    ['Inter Tight', 700, '@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff'],
+    ['Inter Tight', 800, '@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff'],
+    ['Inter', 500, '@fontsource/inter/files/inter-latin-500-normal.woff'],
+    ['Inter', 700, '@fontsource/inter/files/inter-latin-700-normal.woff'],
   ].map(async ([name, weight, file]) => ({
     name: name as string,
-    weight: weight as 400 | 500 | 600,
+    weight: weight as 500 | 700 | 800,
     style: 'normal' as const,
     data: await readFile(fromRoot(`node_modules/${file}`)),
   }))));
@@ -81,35 +81,45 @@ export async function renderOg(opts: {
         alignItems: 'baseline',
         paddingBottom: 22,
         borderBottom: `1px solid ${color.rule}`,
-        fontFamily: 'Hanken Grotesk',
+        fontFamily: 'Inter',
         fontSize: 26,
       },
-      h('div', { color: color.ink, fontWeight: 500 }, siteConfig.name),
-      h('div', { color: color.muted }, new URL(siteConfig.url).host),
+      h('div', { color: color.ink, fontWeight: 700, fontFamily: 'Inter Tight' }, siteConfig.name),
+      h('div', { color: color.muted, fontWeight: 500 }, new URL(siteConfig.url).host),
     ),
     h(
       'div',
       { flexDirection: 'column' },
       h(
         'div',
-        { alignItems: 'center', fontFamily: 'Hanken Grotesk', fontSize: 26, fontWeight: 500, color: color.accent, marginBottom: 22 },
-        h('div', { width: 12, height: 12, borderRadius: 6, background: color.accent, marginRight: 14 }),
+        {
+          alignItems: 'center',
+          fontFamily: 'Inter',
+          fontSize: 22,
+          fontWeight: 500,
+          color: color.accent,
+          marginBottom: 22,
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+        },
+        h('div', { width: 12, height: 12, borderRadius: 4, background: color.accent, marginRight: 14 }),
         opts.kicker,
       ),
       h(
         'div',
         {
-          fontFamily: 'Source Serif',
+          fontFamily: 'Inter Tight',
+          fontWeight: 700,
           fontSize: titleSize(opts.title, !panelWidth),
-          lineHeight: 1.1,
-          letterSpacing: '-0.01em',
+          lineHeight: 1.05,
+          letterSpacing: '-0.04em',
           color: color.ink,
           maxWidth: panelWidth ? 620 : opts.portrait ? 640 : 960,
         },
         opts.title,
       ),
     ),
-    h('div', { fontFamily: 'Hanken Grotesk', fontSize: 24, color: color.muted }, opts.footer ?? `${currentRole} · ${location}`),
+    h('div', { fontFamily: 'Inter', fontSize: 24, fontWeight: 500, color: color.muted }, opts.footer ?? `${currentRole} · ${location}`),
   );
 
   const tree = h(
@@ -124,7 +134,7 @@ export async function renderOg(opts: {
           src: img,
           width: 300,
           height: 300,
-          style: { position: 'absolute', right: 72, top: 165, borderRadius: 4 },
+          style: { position: 'absolute', right: 72, top: 165, borderRadius: 14 },
         },
       },
   );

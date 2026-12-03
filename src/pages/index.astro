@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig } from '../data/config';
-import Thumb from '../components/Thumb.astro';
+import { siteConfig, location } from '../data/config';
 import ExperienceTiles from '../components/ExperienceTiles.astro';
 import { getProjects, getPosts, readingMinutes, formatDate } from '../lib/content';
 
@@ -9,9 +8,9 @@ const projects = (await getProjects()).slice(0, 4);
 const posts = (await getPosts()).slice(0, 3);
 const projectThumbs = projects.some((p) => p.data.cover);
 const postThumbs = posts.some((p) => p.data.cover);
-// Pre-sized by `npm run headshot`; see scripts/headshot.mjs.
 const headshotWidths = [140, 320, 360, 720];
 const { person } = siteConfig;
+const logoCount = 10;
 ---
 
 <BaseLayout
@@ -21,30 +20,37 @@ const { person } = siteConfig;
   ogType="profile"
   imageAlt={`Portrait of ${siteConfig.name}, ${person.jobTitle} at ${person.employer.name}`}
 >
-  <section class="intro" aria-labelledby="intro">
-    <figure class="portrait rise">
-      <img
-        src="/images/dom-headshot-720.webp"
-        srcset={headshotWidths.map((w) => `/images/dom-headshot-${w}.webp ${w}w`).join(', ')}
-        sizes="(max-width: 760px) 140px, 28vw"
-        width="720"
-        height="720"
-        alt="Portrait of Dom Garaventa"
-        decoding="async"
-      />
-    </figure>
-    <div class="intro-copy rise">
-      <h1 class="intro-name" id="intro">{siteConfig.name}</h1>
-      <p class="intro-lead">
-        Over a decade of experience driving growth for startups, enterprises, and small businesses alike. Currently Head
-        of Marketing at <a href={person.employer.url} rel="noopener noreferrer">{person.employer.name}</a>.
-      </p>
+  <section class="panel" aria-labelledby="intro">
+    <div class="panel-head">
+      <p class="panel-label">Portfolio</p>
+      <p class="panel-note">domgaraventa.com</p>
     </div>
+    <div class="hero-panel-main">
+      <h1 class="hero-wordmark" id="intro">{siteConfig.name}</h1>
+      <figure class="hero-portrait">
+        <img
+          src="/images/dom-headshot-720.webp"
+          srcset={headshotWidths.map((w) => `/images/dom-headshot-${w}.webp ${w}w`).join(', ')}
+          sizes="88px"
+          width="720"
+          height="720"
+          alt="Portrait of Dom Garaventa"
+          decoding="async"
+        />
+      </figure>
+    </div>
+    <p class="hero-lead">
+      Over a decade of experience driving growth for startups, enterprises, and small businesses alike. Currently Head of
+      Marketing at <a href={person.employer.url} rel="noopener noreferrer">{person.employer.name}</a>.
+    </p>
   </section>
 
-  <section class="row" aria-labelledby="about">
-    <h2 class="row-label" id="about">About</h2>
-    <div class="row-body--text">
+  <section class="panel" aria-labelledby="about">
+    <div class="panel-head">
+      <h2 class="panel-label" id="about">About</h2>
+      <p class="panel-note">{location}</p>
+    </div>
+    <div class="panel-prose">
       <p>
         I started my marketing career on the agency side, working as a performance media buyer for clients like Warner
         Bros. and Microsoft before moving in-house at Electronic Arts, where I led performance marketing for games like
@@ -53,55 +59,64 @@ const { person } = siteConfig;
       </p>
       <p>
         I enjoy working at the intersection of product, creative, and data. I love putting people in positions to succeed
-        and grow their careers. But I equally enjoy keeping my skills sharp as an IC, leading large-scale projects, testing
-        into new channels, and using AI to 10x my output.
+        and grow their careers. But I equally enjoy keeping my skills sharp as an IC, leading large-scale projects and
+        testing into new channels.
       </p>
       <p>
-        I lived in California for most of my life, growing up in the East Bay, attending San Jose State, and growing my
-        career in both SF and LA. I now live in Encinitas (San Diego) with my wife and two kids.
+        Lately I&rsquo;ve been obsessed with what a small team can do with the right tools. At Uniswap, AI is wired into almost
+        everything we do, and I build a lot of it myself: dashboards, agents, automations, and landing pages that used to
+        wait on an engineering ticket. I think this is where marketing is headed, and I&rsquo;m going all in.
+      </p>
+      <p>
+        I&rsquo;ve lived in California for most of my life, growing up in the East Bay, attending San Jose State, and
+        building my career in both SF and LA. I now live in Encinitas (San Diego) with my wife and two kids.
       </p>
     </div>
   </section>
 
-  <ExperienceTiles />
+  <ExperienceTiles count={logoCount} />
 
-  <section class="row" aria-labelledby="work">
-    <h2 class="row-label" id="work"><a href="/work/">Case studies</a></h2>
+  <section class="panel" aria-labelledby="work">
+    <div class="panel-head">
+      <h2 class="panel-label" id="work"><a href="/work/">Case studies</a></h2>
+      <p class="panel-note">{projects.length > 0 ? `${projects.length} entries` : 'Soon'}</p>
+    </div>
     {projects.length > 0 ? (
-      <ul class:list={['row-body', { 'has-thumbs': projectThumbs }]}>
+      <ul class:list={[{ 'has-thumbs': projectThumbs }]}>
         {projects.map((p) => (
           <li>
             <a class="ix" href={`/work/${p.slug}/`}>
               <span class="ix-year">{p.data.date}</span>
               <span class="ix-title">{p.data.title}</span>
               <span class="ix-meta">{p.data.tags[0]}</span>
-              {p.data.cover && <Thumb src={p.data.cover} />}
             </a>
           </li>
         ))}
       </ul>
     ) : (
-      <p class="row-body empty">Coming soon</p>
+      <span class="pill">Coming soon</span>
     )}
   </section>
 
-  <section class="row" aria-labelledby="writing">
-    <h2 class="row-label" id="writing"><a href="/blog/">Writing</a></h2>
+  <section class="panel" aria-labelledby="writing">
+    <div class="panel-head">
+      <h2 class="panel-label" id="writing"><a href="/blog/">Writing</a></h2>
+      <p class="panel-note">{posts.length > 0 ? `${posts.length} entries` : 'Soon'}</p>
+    </div>
     {posts.length > 0 ? (
-      <ul class:list={['row-body', { 'has-thumbs': postThumbs }]}>
+      <ul class:list={[{ 'has-thumbs': postThumbs }]}>
         {posts.map((p) => (
           <li>
             <a class="ix" href={`/blog/${p.slug}/`}>
               <time class="ix-year" datetime={formatDate(p.data.date, 'iso')}>{p.data.date.getUTCFullYear()}</time>
               <span class="ix-title">{p.data.title}</span>
               <span class="ix-meta tnum">{readingMinutes(p.body)} min</span>
-              {p.data.cover && <Thumb src={p.data.cover} />}
             </a>
           </li>
         ))}
       </ul>
     ) : (
-      <p class="row-body empty">Coming soon</p>
+      <span class="pill">Coming soon</span>
     )}
   </section>
 </BaseLayout>
