@@ -1,0 +1,332 @@
+---
+/**
+ * Internal brand sheet. Standalone (no site nav/footer).
+ * noindex,nofollow; excluded from sitemap and llms.
+ */
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
+import sansLatin from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import '../styles/tokens.css';
+import '../styles/design-system-sheet.css';
+import uniswap from '../assets/logos/uniswap.svg?url';
+import { siteConfig } from '../data/config';
+import { absolute } from '../lib/seo';
+
+const title = 'Brand system - Dom Garaventa';
+const description = 'Internal brand design sheet for domgaraventa.com. Not for indexing.';
+const canonical = absolute('/design-system/');
+
+const swatches = [
+  { name: 'Paper', hex: '#F6F5F1', role: 'BG-0', chip: 'var(--ds-bg)' },
+  { name: 'Surface', hex: '#FAF9F6', role: 'BG-1', chip: 'var(--ds-surface)' },
+  { name: 'Ink', hex: '#1A1A18', role: 'Text', chip: 'var(--ds-ink)' },
+  { name: 'Ink blue', hex: '#1F3D8A', role: 'Accent', chip: 'var(--ds-accent)' },
+];
+
+const spaces = [
+  { n: 4, h: 8 },
+  { n: 8, h: 16 },
+  { n: 16, h: 28 },
+  { n: 24, h: 40, key: true },
+  { n: 32, h: 52 },
+  { n: 48, h: 68 },
+];
+
+const chart = [
+  { label: 'Q1', h: 36 },
+  { label: 'Q2', h: 52 },
+  { label: 'Q3', h: 44 },
+  { label: 'Q4', h: 78, peak: true },
+  { label: 'Q1', h: 64 },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:global>
+      html,
+      body {
+        margin: 0;
+        background: #f6f5f1;
+      }
+    </style>
+  </head>
+  <body class="ds-sheet">
+    <div class="ds-inner">
+      <div class="ds-kicker">
+        <span>Brand system</span>
+        <span>domgaraventa.com</span>
+      </div>
+
+      <section class="ds-panel" aria-label="Wordmark">
+        <div class="ds-header">
+          <h1 class="ds-wordmark">{siteConfig.name}</h1>
+          <div class="ds-mark" aria-hidden="true">D</div>
+        </div>
+      </section>
+
+      <section class="ds-panel" aria-labelledby="surfaces">
+        <div class="ds-panel-head">
+          <h2 class="ds-panel-label" id="surfaces">Brandmark surfaces</h2>
+          <span class="ds-panel-note">Page / Inverse / Paper</span>
+        </div>
+        <div class="ds-surfaces">
+          <div class="ds-surface-tile is-page">
+            <div class="ds-mark-sm" aria-hidden="true">D</div>
+            <span>Page</span>
+          </div>
+          <div class="ds-surface-tile is-inverse">
+            <div class="ds-mark-sm" aria-hidden="true">D</div>
+            <span>Inverse</span>
+          </div>
+          <div class="ds-surface-tile is-paper">
+            <div class="ds-mark-sm" aria-hidden="true">D</div>
+            <span>Paper</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-panel" aria-labelledby="color">
+        <div class="ds-panel-head">
+          <h2 class="ds-panel-label" id="color">Color system</h2>
+          <span class="ds-panel-note">52 / 22 / 18 / 8</span>
+        </div>
+        <div class="ds-ratio" aria-hidden="true">
+          <i class="r-bg"></i>
+          <i class="r-ink"></i>
+          <i class="r-muted"></i>
+          <i class="r-accent"></i>
+        </div>
+        <div class="ds-swatches">
+          {
+            swatches.map((s) => (
+              <div class="ds-swatch">
+                <div class="ds-swatch-chip" style={`background: ${s.chip};`} />
+                <div class="ds-swatch-meta">
+                  <span class="ds-swatch-name">{s.name}</span>
+                  <span class="ds-swatch-hex">{s.hex}</span>
+                  <span class="ds-swatch-role">{s.role}</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <div class="ds-tints" aria-label="Ink blue tints">
+          <div class="ds-tint" style="background: var(--ds-accent-soft);">
+            <span style="color: var(--ds-accent);">Accent soft</span>
+          </div>
+          <div class="ds-tint" style="background: var(--ds-accent-mid);">
+            <span style="color: var(--ds-bg);">Accent mid</span>
+          </div>
+          <div class="ds-tint" style="background: var(--ds-accent);">
+            <span style="color: var(--ds-accent-ink);">Accent</span>
+          </div>
+        </div>
+        <p class="ds-panel-note" style="margin-top: 14px;">
+          Also: border #1A1A18 @ 14%, border strong @ 38%, muted #6B6860, secondary ink #3B3A36
+        </p>
+      </section>
+
+      <section class="ds-panel" aria-labelledby="type">
+        <div class="ds-panel-head">
+          <h2 class="ds-panel-label" id="type">Type scale</h2>
+          <span class="ds-panel-note">Source Serif 4 + Hanken Grotesk</span>
+        </div>
+
+        <div class="ds-type-row">
+          <span class="ds-type-meta">Display H1 · Serif · 64 / 600 / -0.03em / 1.05</span>
+          <p class="ds-type-display">Growth, built.</p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">Section heading · Serif · 40 / 500 / -0.02em / 1.15</span>
+          <p class="ds-type-manifesto">Over a decade of experience.</p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">Title · Sans · 25 / 450 / 1.25</span>
+          <p class="ds-type-title">Head of Marketing at Uniswap Labs</p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">Lead · Sans · 20 / 450 / 1.35</span>
+          <p class="ds-type-lead">Product, creative, and data in one seat.</p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">Body · Sans · 17 / 400 / 1.50</span>
+          <p class="ds-type-body">
+            Dom Garaventa leads marketing at the intersection of product, creative, and data, building teams and
+            AI-powered growth engines for startups, enterprises, and small businesses.
+          </p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">Meta · Mono · 12 / 450 / +0.06em</span>
+          <p class="ds-type-meta-sample">Brand system · Encinitas CA</p>
+        </div>
+      </section>
+
+      <section class="ds-panel" aria-labelledby="primitives">
+        <div class="ds-panel-head">
+          <h2 class="ds-panel-label" id="primitives">UI primitives</h2>
+          <span class="ds-panel-note">Buttons · Radius · Tags</span>
+        </div>
+        <div class="ds-primitives">
+          <div>
+            <div class="ds-btn-row">
+              <button type="button" class="ds-btn ds-btn-primary">Primary</button>
+              <button type="button" class="ds-btn ds-btn-secondary">Secondary</button>
+              <button type="button" class="ds-btn ds-btn-ghost">Ghost</button>
+            </div>
+            <div class="ds-tags">
+              <span class="ds-tag">Growth</span>
+              <span class="ds-tag ds-tag-accent">Ink blue</span>
+              <span class="ds-tag ds-tag-ink">Paper</span>
+            </div>
+          </div>
+          <div>
+            <div class="ds-radius-row">
+              <div class="ds-radius-item">
+                <div class="ds-radius-box" style="border-radius: 2px;"></div>
+                <span>2px focus</span>
+              </div>
+              <div class="ds-radius-item">
+                <div class="ds-radius-box" style="border-radius: 8px;"></div>
+                <span>8px button</span>
+              </div>
+              <div class="ds-radius-item">
+                <div class="ds-radius-box" style="border-radius: 14px;"></div>
+                <span>14px tile</span>
+              </div>
+              <div class="ds-radius-item">
+                <div class="ds-radius-box" style="border-radius: 999px;"></div>
+                <span>Pill</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-panel" aria-labelledby="space">
+        <div class="ds-panel-head">
+          <h2 class="ds-panel-label" id="space">Spacing scale</h2>
+          <span class="ds-panel-note">Base 4px · key 24</span>
+        </div>
+        <div class="ds-space-row">
+          {
+            spaces.map((s) => (
+              <div class:list={['ds-space-bar', { 'is-key': s.key }]} style={`height: ${s.h}px;`}>
+                <span>{s.n}</span>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="ds-panel" aria-labelledby="components">
+        <div class="ds-panel-head">
+          <h2 class="ds-panel-label" id="components">Components</h2>
+          <span class="ds-panel-note">Tile · Card · Nav · Links · List · Chart</span>
+        </div>
+
+        <div class="ds-components">
+          <div class="ds-logo-tile" aria-label="Experience logo tile sample">
+            <img src={uniswap} alt="Uniswap" width="120" height="32" />
+          </div>
+          <article class="ds-case-card">
+            <p class="ds-case-year">2024</p>
+            <h3 class="ds-case-title">Sample case study</h3>
+            <p class="ds-case-summary">
+              A short summary of a growth launch: positioning, channels, and what shipped.
+            </p>
+            <p class="ds-case-meta">Crypto · Product marketing</p>
+          </article>
+        </div>
+
+        <nav class="ds-nav-sample" aria-label="Nav sample">
+          <a href="/" class="is-current">Dom Garaventa</a>
+          <a href="/work/">Work</a>
+          <a href="/blog/">Writing</a>
+          <a href="/lore/" class="is-hover">Lore</a>
+        </nav>
+
+        <div class="ds-link-row">
+          <a class="ds-link-ink" href="/">Default link</a>
+          <a class="ds-link-accent" href="/">Accent link</a>
+        </div>
+
+        <div class="ds-list" aria-label="List rows">
+          <div class="ds-list-row">
+            <span class="ds-list-year">2026</span>
+            <span class="ds-list-title">Head of Marketing</span>
+            <span class="ds-list-meta">Uniswap Labs</span>
+          </div>
+          <div class="ds-list-row">
+            <span class="ds-list-year">2022</span>
+            <span class="ds-list-title">Marketing Team Lead</span>
+            <span class="ds-list-meta">Dapper Labs</span>
+          </div>
+          <div class="ds-list-row">
+            <span class="ds-list-year">2019</span>
+            <span class="ds-list-title">Performance Media Lead</span>
+            <span class="ds-list-meta">Electronic Arts</span>
+          </div>
+        </div>
+
+        <div class="ds-chart" aria-hidden="true">
+          {
+            chart.map((c) => (
+              <div class="ds-chart-col">
+                <div class:list={['ds-chart-bar', { 'is-peak': c.peak }]} style={`height: ${c.h}%;`} />
+                <span>{c.label}</span>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="ds-panel" aria-labelledby="dna">
+        <div class="ds-panel-head">
+          <h2 class="ds-panel-label" id="dna">Brand DNA</h2>
+          <span class="ds-panel-note">Visual profile</span>
+        </div>
+        <div class="ds-dna">
+          <div class="ds-dna-row">
+            <span>Quiet</span>
+            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 28%;"></i></div>
+            <span>Loud</span>
+          </div>
+          <div class="ds-dna-row">
+            <span>Minimal</span>
+            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 32%;"></i></div>
+            <span>Dense</span>
+          </div>
+          <div class="ds-dna-row">
+            <span>Dark</span>
+            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 82%;"></i></div>
+            <span>Light</span>
+          </div>
+          <div class="ds-dna-row">
+            <span>Soft</span>
+            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 58%;"></i></div>
+            <span>Sharp</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="ds-footer">
+        <span>Tokens in src/styles/tokens.css</span>
+        <span>Dom Garaventa</span>
+      </footer>
+    </div>
+  </body>
+</html>

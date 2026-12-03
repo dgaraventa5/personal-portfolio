@@ -1,0 +1,84 @@
+/**
+ * Dom Garaventa brand tokens.
+ * Single source for palette, type, space, and radius.
+ * Adopt into global.css later; this file does not restyle live pages by itself.
+ *
+ * Direction: Notion restraint (warm paper, near-black ink, generous air) with
+ * Linear precision (tight type metrics, hairline rules, crisp alignment).
+ * Light mode only. One accent: ink blue #1F3D8A.
+ */
+
+:root {
+  /* Color */
+  --ds-bg: #f6f5f1;
+  --ds-bg-pure: #ffffff;
+  --ds-surface: #faf9f6;
+  --ds-border: rgb(26 26 24 / 0.14);
+  --ds-border-strong: rgb(26 26 24 / 0.38);
+  --ds-ink: #1a1a18;
+  --ds-ink-2: #3b3a36;
+  --ds-muted: #6b6860;
+  --ds-accent: #1f3d8a;
+  --ds-accent-soft: rgb(31 61 138 / 0.12);
+  --ds-accent-mid: rgb(31 61 138 / 0.38);
+  --ds-accent-ink: #ffffff;
+
+  /* Type families (site existing, free / open license via fontsource) */
+  --ds-font-serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, serif;
+  --ds-font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Type scale */
+  --ds-display-size: 64px;
+  --ds-display-weight: 600;
+  --ds-display-tracking: -0.03em;
+  --ds-display-leading: 1.05;
+
+  --ds-manifesto-size: 40px;
+  --ds-manifesto-weight: 500;
+  --ds-manifesto-tracking: -0.02em;
+  --ds-manifesto-leading: 1.15;
+
+  --ds-title-size: 25px;
+  --ds-title-weight: 450;
+  --ds-title-leading: 1.25;
+
+  --ds-lead-size: 20px;
+  --ds-lead-weight: 450;
+  --ds-lead-leading: 1.35;
+
+  --ds-body-size: 17px;
+  --ds-body-weight: 400;
+  --ds-body-leading: 1.5;
+
+  --ds-small-size: 15px;
+  --ds-small-weight: 400;
+  --ds-small-leading: 1.45;
+
+  --ds-meta-size: 12px;
+  --ds-meta-weight: 450;
+  --ds-meta-tracking: 0.06em;
+  --ds-meta-leading: 1.35;
+
+  /* Space (4px base) */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 16px;
+  --ds-space-4: 24px;
+  --ds-space-5: 32px;
+  --ds-space-6: 48px;
+  --ds-space-7: 64px;
+  --ds-space-gutter: 24px;
+  --ds-space-margin: 28px;
+
+  /* Radius */
+  --ds-radius-xs: 2px;
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 16px;
+  --ds-radius-pill: 999px;
+
+  /* Motion */
+  --ds-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ds-duration: 0.18s;
+}
