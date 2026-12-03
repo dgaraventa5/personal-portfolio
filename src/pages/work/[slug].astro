@@ -38,50 +38,73 @@ const schema = workNode({
   crumbs={[{ name: 'Case studies', path: '/work/' }, { name: title, path }]}
   schema={[schema]}
 >
-  <header class="detail-head">
-    <p class="detail-kicker rise"><a href="/work/">Case study</a>, <span class="tnum">{date}</span></p>
-    <h1 class="rise">{title}</h1>
-    <p class="detail-summary rise rise-2">{summary}</p>
-  </header>
+  <section class="panel" aria-labelledby="case-title">
+    <div class="panel-head">
+      <p class="panel-label"><a href="/work/">Case study</a></p>
+      <p class="panel-note tnum">{date}</p>
+    </div>
+    <header class="detail-head">
+      <h1 class="panel-title" id="case-title">{title}</h1>
+      <p class="panel-sub">{summary}</p>
+    </header>
+  </section>
 
   {cover && (
-    <figure class="hero rise rise-2">
-      <Image
-        src={cover}
-        alt={coverAlt ?? ''}
-        width={heroWidths[heroWidths.length - 1]}
-        widths={heroWidths}
-        sizes="(max-width: 760px) calc(100vw - 40px), 66vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-    </figure>
+    <section class="panel" aria-label="Cover">
+      <figure class="hero">
+        <Image
+          src={cover}
+          alt={coverAlt ?? ''}
+          width={heroWidths[heroWidths.length - 1]}
+          widths={heroWidths}
+          sizes="(max-width: 760px) calc(100vw - 24px), 720px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </section>
   )}
 
-  <dl class="facts rise rise-3">
-    <div>
-      <dt>Year</dt>
-      <dd class="tnum">{date}</dd>
+  <section class="panel" aria-label="Facts">
+    <div class="panel-head">
+      <p class="panel-label">Facts</p>
+      <p class="panel-note">{readingMinutes(project.body)} min</p>
     </div>
-    <div>
-      <dt>Disciplines</dt>
-      <dd>{tags.join(', ') || 'None listed'}</dd>
-    </div>
-    <div>
-      <dt>Reading</dt>
-      <dd class="tnum">{readingMinutes(project.body)} min</dd>
-    </div>
-    <div>
-      <dt>Link</dt>
-      <dd>{link ? <a href={link} rel="noopener noreferrer">{new URL(link).hostname}</a> : 'None'}</dd>
-    </div>
-  </dl>
+    <dl class="facts">
+      <div>
+        <dt>Year</dt>
+        <dd class="tnum">{date}</dd>
+      </div>
+      <div>
+        <dt>Disciplines</dt>
+        <dd>{tags.join(', ') || 'None listed'}</dd>
+      </div>
+      <div>
+        <dt>Reading</dt>
+        <dd class="tnum">{readingMinutes(project.body)} min</dd>
+      </div>
+      <div>
+        <dt>Link</dt>
+        <dd>{link ? <a href={link} rel="noopener noreferrer">{new URL(link).hostname}</a> : 'None'}</dd>
+      </div>
+    </dl>
+  </section>
 
-  <article class="split">
-    <Content />
-  </article>
+  <section class="panel" aria-label="Case study body">
+    <div class="panel-head">
+      <p class="panel-label">Body</p>
+      <p class="panel-note">Case study</p>
+    </div>
+    <article class="split">
+      <Content />
+    </article>
+  </section>
 
-  <nav class="pager" aria-label="More case studies">
+  <nav class="panel pager" aria-label="More case studies">
+    <div class="panel-head">
+      <p class="panel-label">More</p>
+      <p class="panel-note">Case studies</p>
+    </div>
     {prev ? (
       <a class="pager-prev" href={`/work/${prev.slug}/`}><small>Newer</small><span>{prev.data.title}</span></a>
     ) : (

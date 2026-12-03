@@ -40,35 +40,52 @@ const schema = workNode({
   crumbs={[{ name: 'Writing', path: '/blog/' }, { name: title, path }]}
   schema={[schema]}
 >
-  <header class="detail-head">
-    <p class="detail-kicker rise tnum">
-      <a href="/blog/">Writing</a>, <time datetime={formatDate(date, 'iso')}>{formatDate(date, 'long')}</time>
-      &middot; {readingMinutes(post.body)} min read
-    </p>
-    <h1 class="rise">{title}</h1>
-    <p class="detail-summary rise rise-2">{summary}</p>
-    {tags.length > 0 && <p class="detail-tags rise rise-2">{tags.join(' \u00b7 ')}</p>}
-  </header>
+  <section class="panel" aria-labelledby="post-title">
+    <div class="panel-head">
+      <p class="panel-label"><a href="/blog/">Writing</a></p>
+      <p class="panel-note tnum">
+        <time datetime={formatDate(date, 'iso')}>{formatDate(date, 'long')}</time>
+        &middot; {readingMinutes(post.body)} min
+      </p>
+    </div>
+    <header class="detail-head">
+      <h1 class="panel-title" id="post-title">{title}</h1>
+      <p class="panel-sub">{summary}</p>
+      {tags.length > 0 && <p class="detail-tags">{tags.join(' \u00b7 ')}</p>}
+    </header>
+  </section>
 
   {cover && (
-    <figure class="hero rise rise-2">
-      <Image
-        src={cover}
-        alt={coverAlt ?? ''}
-        width={heroWidths[heroWidths.length - 1]}
-        widths={heroWidths}
-        sizes="(max-width: 760px) calc(100vw - 40px), 66vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-    </figure>
+    <section class="panel" aria-label="Cover">
+      <figure class="hero">
+        <Image
+          src={cover}
+          alt={coverAlt ?? ''}
+          width={heroWidths[heroWidths.length - 1]}
+          widths={heroWidths}
+          sizes="(max-width: 760px) calc(100vw - 24px), 720px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </section>
   )}
 
-  <article class="split">
-    <Content />
-  </article>
+  <section class="panel" aria-label="Post body">
+    <div class="panel-head">
+      <p class="panel-label">Body</p>
+      <p class="panel-note">Writing</p>
+    </div>
+    <article class="split">
+      <Content />
+    </article>
+  </section>
 
-  <nav class="pager" aria-label="More writing">
+  <nav class="panel pager" aria-label="More writing">
+    <div class="panel-head">
+      <p class="panel-label">More</p>
+      <p class="panel-note">Writing</p>
+    </div>
     {prev ? (
       <a class="pager-prev" href={`/blog/${prev.slug}/`}><small>Newer</small><span>{prev.data.title}</span></a>
     ) : (
