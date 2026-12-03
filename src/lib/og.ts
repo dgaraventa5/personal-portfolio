@@ -10,10 +10,10 @@ export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
 const color = {
-  bg: '#f7f8fa',
-  ink: '#0f1011',
+  bg: '#08090a',
+  ink: '#f7f8f8',
   muted: '#8a8f98',
-  rule: 'rgba(15, 16, 17, 0.08)',
+  rule: 'rgba(255, 255, 255, 0.08)',
   accent: '#2563ff',
 };
 
