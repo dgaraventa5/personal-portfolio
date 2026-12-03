@@ -253,10 +253,7 @@
   font-weight: var(--ds-display-weight);
   letter-spacing: var(--ds-display-tracking);
   line-height: var(--ds-display-leading);
-  background: linear-gradient(180deg, #ffffff 20%, #c8ced8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--ds-ink);
 }
 
 .ds-type-section {

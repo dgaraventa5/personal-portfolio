@@ -1,34 +1,29 @@
 /**
  * Dom Garaventa brand tokens.
- * Linear dark system (Obsidian / Elevated / Mercury) with cobalt #2563FF
- * instead of Linear indigo #5E6AD2. Free fonts: Inter Tight + Inter.
+ * Linear dark card language with cobalt #2563FF instead of indigo.
+ * No gradients or glows. Void page, elevated panels, Mercury ink.
  */
 
 :root {
-  /* Color - Linear dark ratio ~52 / 24 / 14 / 10 */
   --ds-void: #08090a;
   --ds-panel: #15171c;
   --ds-panel-2: #1c1f26;
+  --ds-keycap: #08090a;
   --ds-ink: #f7f8f8;
   --ds-ink-2: #d0d6e0;
   --ds-muted: #8a8f98;
   --ds-accent: #2563ff;
   --ds-accent-soft: rgb(37 99 255 / 0.16);
   --ds-accent-mid: rgb(37 99 255 / 0.4);
-  --ds-accent-glow: rgb(37 99 255 / 0.45);
   --ds-accent-ink: #ffffff;
   --ds-border: rgb(255 255 255 / 0.08);
   --ds-border-strong: rgb(255 255 255 / 0.16);
   --ds-select: rgb(37 99 255 / 0.28);
-  --ds-shadow: 0 0 0 1px rgb(255 255 255 / 0.04), 0 8px 24px rgb(0 0 0 / 0.35);
-  --ds-glass: rgb(21 23 28 / 0.72);
 
-  /* Type */
   --ds-font-display: 'Inter Tight Variable', 'Inter Tight', Inter, ui-sans-serif, system-ui, sans-serif;
   --ds-font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
   --ds-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* Type scale (Linear card metrics) */
   --ds-display-size: 56px;
   --ds-display-weight: 590;
   --ds-display-tracking: -0.04em;
@@ -57,7 +52,6 @@
   --ds-meta-tracking: 0.06em;
   --ds-meta-leading: 1.35;
 
-  /* Space (4px base; key 24) */
   --ds-space-1: 4px;
   --ds-space-2: 8px;
   --ds-space-3: 16px;
@@ -67,18 +61,17 @@
   --ds-space-7: 64px;
   --ds-space-gutter: 24px;
   --ds-space-margin: 28px;
+  --ds-stack-max: 720px;
+  --ds-stack-gap: 14px;
 
-  /* Radius (Linear) */
   --ds-radius-keycap: 4px;
   --ds-radius-button: 7px;
   --ds-radius-panel: 12px;
   --ds-radius-pill: 999px;
 
-  /* Motion */
   --ds-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ds-duration: 0.16s;
 
-  /* Live-site aliases */
   --display: var(--ds-font-display);
   --sans: var(--ds-font-sans);
   --mono: var(--ds-font-mono);
@@ -89,7 +82,7 @@
   --t-body: var(--ds-body-size);
   --t-lead: 17px;
   --t-title: var(--ds-title-size);
-  --t-display: clamp(36px, 4.8vw, 56px);
+  --t-display: clamp(36px, 7vw, 52px);
   --t-manifesto: clamp(26px, 2.8vw, 36px);
   --ease: var(--ds-ease);
   --thumb-w: 144px;
@@ -113,7 +106,4 @@
   --radius-button: var(--ds-radius-button);
   --radius-card: var(--ds-radius-panel);
   --radius-pill: var(--ds-radius-pill);
-  --shadow: var(--ds-shadow);
-  --glow: radial-gradient(ellipse 80% 60% at 72% -10%, var(--ds-accent-glow), transparent 62%),
-    radial-gradient(ellipse 50% 40% at 18% 0%, rgb(37 99 255 / 0.18), transparent 55%);
 }

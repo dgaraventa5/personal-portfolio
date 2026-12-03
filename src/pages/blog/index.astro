@@ -16,43 +16,45 @@ const comingSoon = posts.length === 0;
   crumbs={[{ name: 'Writing', path: '/blog/' }]}
   noindex={comingSoon}
 >
-  <header class="page-head">
-    <h1 class="rise">Writing</h1>
+  <section class="panel" aria-labelledby="writing-heading">
+    <div class="panel-head">
+      <p class="panel-label">Writing</p>
+      <p class="panel-note">{comingSoon ? 'Soon' : `${posts.length} entries`}</p>
+    </div>
+    <h1 class="panel-title" id="writing-heading">Writing</h1>
     {comingSoon ? (
-      <p class="rise rise-2">Coming soon.</p>
+      <p class="panel-sub">Coming soon.</p>
     ) : (
-      <p class="rise rise-2">Thoughts on marketing, growth, crypto, and building products.</p>
+      <p class="panel-sub">Thoughts on marketing, growth, crypto, and building products.</p>
     )}
-  </header>
+  </section>
 
-  <section class="row" aria-label="All posts">
+  <section class="panel" aria-label="All posts">
+    <div class="panel-head">
+      <h2 class="panel-label">Index</h2>
+      <p class="panel-note">{comingSoon ? 'Empty' : 'All'}</p>
+    </div>
     {posts.length > 0 ? (
-      <>
-        <p class="row-label tnum muted">{posts.length} {posts.length === 1 ? 'entry' : 'entries'}</p>
-        <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
-          {posts.map((p) => (
-            <li>
-              <a class="ix" href={`/blog/${p.slug}/`}>
-                <span class="ix-year">{p.data.date.getUTCFullYear()}</span>
-                <span class="ix-title">
-                  {p.data.title}
-                  <span class="ix-summary">{p.data.summary}</span>
-                </span>
-                <span class="ix-meta tnum">
-                  <time datetime={formatDate(p.data.date, 'iso')}>{formatDate(p.data.date)}</time> &middot;
-                  {readingMinutes(p.body)} min
-                </span>
-                {p.data.cover && <Thumb src={p.data.cover} />}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </>
+      <ul class:list={[{ 'has-thumbs': hasThumbs }]}>
+        {posts.map((p) => (
+          <li>
+            <a class="ix" href={`/blog/${p.slug}/`}>
+              <span class="ix-year">{p.data.date.getUTCFullYear()}</span>
+              <span class="ix-title">
+                {p.data.title}
+                <span class="ix-summary">{p.data.summary}</span>
+              </span>
+              <span class="ix-meta tnum">
+                <time datetime={formatDate(p.data.date, 'iso')}>{formatDate(p.data.date)}</time> &middot;
+                {readingMinutes(p.body)} min
+              </span>
+              {p.data.cover && <Thumb src={p.data.cover} />}
+            </a>
+          </li>
+        ))}
+      </ul>
     ) : (
-      <>
-        <p class="row-label muted">Coming soon</p>
-        <p class="row-body empty">Coming soon</p>
-      </>
+      <span class="pill">Coming soon</span>
     )}
   </section>
 </BaseLayout>

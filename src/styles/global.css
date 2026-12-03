@@ -224,27 +224,11 @@ img {
 /* Intro: same 12-col rhythm as About - square photo sized to the text block */
 
 .intro {
-  position: relative;
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
   align-items: stretch;
   padding-block: clamp(36px, 4.5vw, 52px) clamp(28px, 3.2vw, 40px);
-}
-
-.intro::before {
-  content: '';
-  position: absolute;
-  inset: -8% -12% auto;
-  height: min(72vh, 640px);
-  background: var(--glow);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.intro > * {
-  position: relative;
-  z-index: 1;
 }
 
 /* height:0 / min-height:100% so the photo does not inflate the row;
@@ -286,38 +270,24 @@ img {
 .intro-lead {
   margin-top: 12px;
   font-family: var(--display);
-  /* Target exactly 3 lines from ~1280-1680; headshot follows text height. */
   font-size: clamp(26px, 2.2vw, 34px);
   font-weight: 590;
   line-height: 1.22;
   letter-spacing: -0.04em;
   color: var(--ink);
-  background: linear-gradient(180deg, #ffffff 20%, #c8ced8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   text-wrap: pretty;
 }
 
-@supports not (background-clip: text) {
-  .intro-lead {
-    color: var(--ink);
-    background: none;
-    -webkit-text-fill-color: unset;
-  }
-}
-
 .intro-lead a {
-  color: inherit;
-  -webkit-text-fill-color: transparent;
+  color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-decoration-color: var(--accent-rule);
 }
 
 .intro-lead a:hover,
 .intro-lead a:focus-visible {
-  text-decoration-color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 /* Experience: clickable product-logo tiles (Talia Cotton–inspired), not a marquee */
@@ -734,10 +704,7 @@ a:focus-visible .thumb::after {
   font-weight: 590;
   line-height: 1.05;
   letter-spacing: -0.04em;
-  background: linear-gradient(180deg, #ffffff 15%, #c5cbd6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--ink);
 }
 
 .page-head p {
