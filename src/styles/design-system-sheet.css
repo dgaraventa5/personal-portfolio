@@ -1,4 +1,4 @@
-/* /design-system only. Linear dark brand card + cobalt accent. */
+/* /design-system only. Linear light brand card + cobalt accent. */
 
 .ds-sheet {
   --sheet-max: 720px;
@@ -134,7 +134,11 @@
 }
 
 .ds-surface-tile.is-obsidian {
-  background: var(--ds-void);
+  background: var(--ds-ink);
+  border-color: transparent;
+}
+.ds-surface-tile.is-obsidian span {
+  color: rgb(255 255 255 / 0.7);
 }
 
 .ds-surface-tile.is-accent {
@@ -146,10 +150,10 @@
 }
 
 .ds-surface-tile.is-light {
-  background: var(--ds-ink);
+  background: var(--ds-panel);
 }
 .ds-surface-tile.is-light span {
-  color: rgb(8 9 10 / 0.55);
+  color: var(--ds-muted);
 }
 
 /* Color */
@@ -315,10 +319,9 @@
 }
 
 .ds-btn-glass {
-  background: rgb(255 255 255 / 0.04);
+  background: var(--ds-panel-2);
   color: var(--ds-ink);
   border-color: var(--ds-border-strong);
-  backdrop-filter: blur(10px);
 }
 
 .ds-btn-ghost {
@@ -368,14 +371,14 @@
   font-size: 11px;
   font-weight: 510;
   border: 1px solid var(--ds-border);
-  background: rgb(255 255 255 / 0.03);
+  background: var(--ds-panel-2);
   color: var(--ds-ink-2);
 }
 
 .ds-tag-accent {
   background: var(--ds-accent-soft);
   border-color: transparent;
-  color: #8eb0ff;
+  color: var(--ds-accent);
 }
 
 .ds-tag-ink {
@@ -448,8 +451,8 @@
   width: 78%;
   max-height: 45%;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.92;
+  filter: brightness(0);
+  opacity: 0.88;
 }
 
 .ds-case-card {
@@ -540,7 +543,7 @@
 }
 
 .ds-link-accent {
-  color: #8eb0ff;
+  color: var(--ds-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;

@@ -345,8 +345,7 @@ img {
   padding: 5%;
   border: 1px solid var(--rule);
   border-radius: var(--radius-card);
-  background: var(--ds-glass);
-  backdrop-filter: blur(12px);
+  background: var(--ds-keycap);
   box-shadow: var(--shadow);
 }
 
@@ -361,7 +360,7 @@ img {
   object-position: center;
   /* Monochrome bright marks on dark panels. */
   color: var(--ink);
-  filter: brightness(0) invert(1);
+  filter: brightness(0);
   opacity: 0.92;
 }
 
