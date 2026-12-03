@@ -1,10 +1,10 @@
 ---
-import '@fontsource-variable/inter-tight/wght.css';
-import '@fontsource-variable/inter/wght.css';
-import displayLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
-import sansLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
+import sansLatin from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import '../styles/global.css';
-import '../styles/site-card.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../data/config';
@@ -67,14 +67,14 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="author" content={siteConfig.name} />
 
-    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#f6f5f1" />
     <meta name="color-scheme" content="light" />
     <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name}: Writing`} href="/rss.xml" />
 
@@ -111,7 +111,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
     <Navigation />
-    <main id="main" class="site-stack">
+    <main id="main" class="grid">
       <slot />
     </main>
     <Footer />

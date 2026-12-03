@@ -1,5 +1,37 @@
-/* domgaraventa.com: Linear dark language, Inter Tight + Inter, cobalt #2563FF */
-@import './tokens.css';
+/* domgaraventa.com: Source Serif 4 + Hanken Grotesk on warm paper, one ink-blue accent */
+
+:root {
+  --serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, serif;
+  --sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --margin: 28px;
+  --gutter: 24px;
+  --t-meta: 13.5px;
+  --t-small: 15px;
+  --t-body: 17px;
+  --t-lead: 20px;
+  --t-title: 25px;
+  --t-display: clamp(40px, 5.2vw, 76px);
+  --t-manifesto: clamp(28px, 3.1vw, 48px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --thumb-w: 144px;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --ink: #1a1a18;
+  --ink-2: #3b3a36;
+  --muted: #6b6860;
+  --rule: rgb(26 26 24 / 0.14);
+  --rule-strong: rgb(26 26 24 / 0.38);
+  --accent: #1f3d8a;
+  --accent-rule: rgb(31 61 138 / 0.38);
+  --select: rgb(31 61 138 / 0.16);
+  /* Screen maps black to the accent and keeps white as paper-light. */
+  --duo: #1f3d8a;
+  --duo-blend: screen;
+  --duo-filter: grayscale(1) contrast(1.08) brightness(1.04);
+}
 
 *,
 *::before,
@@ -19,8 +51,8 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--t-body);
-  line-height: var(--ds-body-leading);
-  font-weight: var(--ds-body-weight);
+  line-height: 1.5;
+  font-weight: 400;
   font-feature-settings: 'kern', 'liga';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -110,18 +142,18 @@ img {
   top: -100px;
   z-index: 10;
   padding: 8px 12px;
-  background: var(--accent);
-  color: var(--ds-accent-ink);
+  background: var(--ink);
+  color: var(--bg);
   text-decoration: none;
-  border-radius: var(--radius-button);
 }
 
 .skip:focus {
   top: 12px;
 }
 
-.display {
-  font-family: var(--display);
+.serif {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
 }
 
 .muted {
@@ -132,13 +164,10 @@ img {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-.meta {
-  font-family: var(--sans);
-  font-size: var(--ds-meta-size);
-  font-weight: var(--ds-meta-weight);
-  letter-spacing: var(--ds-meta-tracking);
-  text-transform: uppercase;
-  color: var(--accent);
+.smcp {
+  font-family: var(--serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
 }
 
 /* Grid */
@@ -157,8 +186,6 @@ img {
 /* Nav: one dense typographic line, spread across the measure */
 
 .masthead {
-  position: relative;
-  z-index: 1;
   padding: 22px var(--margin) 0;
   font-size: var(--t-small);
   line-height: 1.3;
@@ -189,9 +216,7 @@ img {
 
 .nav-name {
   margin-right: auto;
-  font-family: var(--display);
-  font-weight: 510;
-  letter-spacing: -0.03em;
+  font-weight: 560;
 }
 
 .nav-social {
@@ -206,7 +231,7 @@ img {
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-badge);
+  border-radius: 2px;
 }
 
 .nav-social a:hover,
@@ -259,34 +284,38 @@ img {
 }
 
 .intro-name {
-  font-family: var(--display);
-  font-size: var(--t-small);
-  font-weight: 510;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: var(--t-body);
+  font-weight: 400;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
   color: var(--muted);
 }
 
 .intro-lead {
-  margin-top: 12px;
-  font-family: var(--display);
-  font-size: clamp(26px, 2.2vw, 34px);
-  font-weight: 590;
-  line-height: 1.22;
-  letter-spacing: -0.04em;
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  /* Target exactly 3 lines from ~1280–1680; headshot follows text height. */
+  font-size: clamp(30px, 2.4vw, 36px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.014em;
   color: var(--ink);
   text-wrap: pretty;
 }
 
 .intro-lead a {
-  color: var(--accent);
+  color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: var(--accent-rule);
+  text-decoration-color: var(--rule-strong);
 }
 
 .intro-lead a:hover,
 .intro-lead a:focus-visible {
+  color: var(--accent);
   text-decoration-color: currentColor;
 }
 
@@ -344,9 +373,8 @@ img {
   /* Tight inset so optical % ≈ visible tile area (not eaten by padding). */
   padding: 5%;
   border: 1px solid var(--rule);
-  border-radius: var(--radius-card);
-  background: var(--ds-keycap);
-  box-shadow: var(--shadow);
+  border-radius: 14px;
+  background: transparent;
 }
 
 .experience-tile-frame img {
@@ -358,10 +386,8 @@ img {
   max-height: 45%;
   object-fit: contain;
   object-position: center;
-  /* Monochrome bright marks on dark panels. */
+  /* Solid dark ink on paper - not the faded strip mute. */
   color: var(--ink);
-  filter: brightness(0);
-  opacity: 0.92;
 }
 
 .experience-carousel-bar {
@@ -388,19 +414,16 @@ img {
 .experience-carousel-btn {
   appearance: none;
   margin: 0;
-  padding: 7px 11px;
+  padding: 6px 10px;
   border: 1px solid var(--rule);
-  border-radius: var(--radius-button);
-  background: var(--ds-glass);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--shadow);
+  border-radius: 8px;
+  background: transparent;
   color: var(--ink);
   font: inherit;
   font-size: var(--t-small);
-  font-weight: 510;
   line-height: 1;
   cursor: pointer;
-  transition: color 0.16s var(--ease), border-color 0.16s var(--ease), background 0.16s var(--ease);
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease);
 }
 
 .experience-carousel-btn:hover:not(:disabled) {
@@ -431,10 +454,9 @@ img {
 }
 
 .facts dt {
-  font-family: var(--display);
-  font-size: 15px;
-  font-weight: 510;
-  letter-spacing: -0.02em;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: 16px;
   color: var(--ink);
 }
 
@@ -457,11 +479,9 @@ img {
 
 .row-label {
   grid-column: 1 / span 3;
-  font-family: var(--display);
   font-size: var(--t-lead);
-  font-weight: 510;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
+  font-weight: 450;
+  line-height: 1.3;
 }
 
 .row-label a {
@@ -512,13 +532,13 @@ li:first-child > .ix {
 }
 
 .ix-title {
-  font-family: var(--display);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
   font-size: var(--t-title);
-  font-weight: 510;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.18;
+  letter-spacing: -0.006em;
   color: var(--ink);
-  transition: color 0.16s var(--ease);
+  transition: color 0.18s var(--ease);
   text-wrap: balance;
 }
 
@@ -570,11 +590,9 @@ a.ix:hover {
 .portrait {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-card);
+  border-radius: 2px;
   outline: 1px solid var(--rule);
   outline-offset: -1px;
-  box-shadow: var(--shadow);
-  background: var(--surface);
 }
 
 .thumb {
@@ -623,7 +641,7 @@ a:focus-visible .thumb::after {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: var(--radius-card);
+  border-radius: 2px;
 }
 
 .cv li {
@@ -673,12 +691,6 @@ a:focus-visible .thumb::after {
   font-size: var(--t-lead);
   line-height: 1.42;
   color: var(--ink-2);
-  padding: 20px 22px;
-  background: var(--ds-glass);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
 }
 
 .flag {
@@ -698,12 +710,12 @@ a:focus-visible .thumb::after {
 
 .page-head h1 {
   grid-column: 1 / span 7;
-  font-family: var(--display);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
   font-size: var(--t-display);
-  font-weight: 590;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: var(--ink);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .page-head p {
@@ -735,11 +747,12 @@ a:focus-visible .thumb::after {
 .detail-head h1 {
   margin: 18px auto 0;
   max-width: 17em;
-  font-family: var(--display);
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 590;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: clamp(34px, 4.3vw, 64px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 
@@ -786,11 +799,11 @@ a:focus-visible .thumb::after {
   grid-column: 1 / span 3;
   position: relative;
   margin-top: 72px;
-  font-family: var(--display);
+  font-family: var(--sans);
   font-size: var(--t-lead);
-  font-weight: 510;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .split > h2::before {
@@ -821,11 +834,12 @@ a:focus-visible .thumb::after {
 .split > p,
 .split > ul,
 .split > ol {
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.5;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: 20px;
+  line-height: 1.55;
   text-wrap: pretty;
+  hanging-punctuation: first;
 }
 
 .split > p + p,
@@ -891,12 +905,12 @@ a:focus-visible .thumb::after {
   margin-block: 40px;
   padding-left: 22px;
   border-left: 2px solid var(--accent);
-  font-family: var(--display);
-  font-style: normal;
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 590;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-size: clamp(24px, 2.2vw, 31px);
+  line-height: 1.28;
+  letter-spacing: -0.008em;
   text-wrap: balance;
 }
 
@@ -1009,13 +1023,12 @@ a:focus-visible .thumb::after {
 .pager span {
   display: block;
   margin-top: 6px;
-  font-family: var(--display);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
   font-size: var(--t-title);
-  font-weight: 510;
   line-height: 1.2;
-  letter-spacing: -0.02em;
   text-wrap: balance;
-  transition: color 0.16s var(--ease);
+  transition: color 0.18s var(--ease);
 }
 
 .pager a:hover span {
@@ -1037,11 +1050,12 @@ a:focus-visible .thumb::after {
 
 .lore-year-h {
   margin-bottom: 30px;
-  font-family: var(--display);
-  font-size: clamp(36px, 3.8vw, 52px);
-  font-weight: 590;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: clamp(40px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--muted);
 }
 
@@ -1097,21 +1111,22 @@ a:focus-visible .thumb::after {
 }
 
 .tl-type {
-  font-family: var(--sans);
-  font-size: var(--ds-meta-size);
-  font-weight: var(--ds-meta-weight);
-  letter-spacing: var(--ds-meta-tracking);
-  text-transform: uppercase;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-variant-caps: all-small-caps;
+  font-size: 18px;
+  letter-spacing: 0.05em;
   color: var(--accent);
 }
 
 .tl-title {
   margin-top: 6px;
-  font-family: var(--display);
-  font-size: clamp(20px, 1.8vw, 24px);
-  font-weight: 510;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: clamp(23px, 2vw, 28px);
+  font-weight: 400;
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.008em;
   text-wrap: balance;
 }
 
@@ -1169,21 +1184,20 @@ a:focus-visible .thumb::after {
 }
 
 .lost h1 {
-  font-family: var(--display);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
   font-size: var(--t-manifesto);
-  font-weight: 590;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  line-height: 1.14;
   text-wrap: balance;
   max-width: 20em;
 }
 
 .lost-code {
-  font-family: var(--sans);
-  font-size: var(--ds-meta-size);
-  font-weight: var(--ds-meta-weight);
-  letter-spacing: var(--ds-meta-tracking);
-  text-transform: uppercase;
+  font-family: var(--serif);
+  font-variant-caps: all-small-caps;
+  font-size: 18px;
+  letter-spacing: 0.08em;
   color: var(--accent);
 }
 
@@ -1307,7 +1321,7 @@ a:focus-visible .thumb::after {
   .intro-lead {
     margin-top: 12px;
     font-size: 22px;
-    line-height: 1.35;
+    line-height: 1.42;
   }
   .experience-tile {
     flex: 0 0 76cqi;
@@ -1315,7 +1329,7 @@ a:focus-visible .thumb::after {
     max-width: none;
   }
   .experience-tile-frame {
-    border-radius: var(--radius-card);
+    border-radius: 12px;
     padding: 5%;
   }
   .experience-carousel-track {
@@ -1380,7 +1394,7 @@ a:focus-visible .thumb::after {
   .split > p,
   .split > ul,
   .split > ol {
-    font-size: 16px;
+    font-size: 18.5px;
   }
   .split > h2::before {
     top: -20px;

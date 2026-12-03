@@ -40,8 +40,7 @@ export default defineConfig({
         !page.endsWith('/404/') &&
         !page.endsWith('/lore/') &&
         !page.endsWith('/work/') &&
-        !page.endsWith('/blog/') &&
-        !page.endsWith('/design-system/'),
+        !page.endsWith('/blog/'),
       lastmod: new Date(),
     }),
     devImageFallback,

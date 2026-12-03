@@ -9,55 +9,53 @@ const comingSoon = projects.length === 0;
 ---
 
 <BaseLayout
-  title="Case studies - Dom Garaventa"
+  title="Case studies – Dom Garaventa"
   description={comingSoon ? 'Case studies by Dom Garaventa. Coming soon.' : 'Marketing and growth case studies by Dom Garaventa from Uniswap Labs, Dapper Labs, Electronic Arts and more.'}
   image="/og/work.png"
   pageType="CollectionPage"
   crumbs={[{ name: 'Case studies', path: '/work/' }]}
   noindex={comingSoon}
 >
-  <section class="panel" aria-labelledby="work-heading">
-    <div class="panel-head">
-      <p class="panel-label">Case studies</p>
-      <p class="panel-note">{comingSoon ? 'Soon' : `${projects.length} entries`}</p>
-    </div>
-    <h1 class="panel-title" id="work-heading">Case studies</h1>
+  <header class="page-head">
+    <h1 class="rise">Case studies</h1>
     {comingSoon ? (
-      <p class="panel-sub">Coming soon.</p>
+      <p class="rise rise-2">Coming soon.</p>
     ) : (
-      <p class="panel-sub">
+      <p class="rise rise-2">
         Case studies and projects from my work in growth marketing, product marketing, and crypto at Uniswap Labs, Dapper
         Labs, Electronic Arts and more.
       </p>
     )}
-  </section>
+  </header>
 
-  <section class="panel" aria-label="All case studies">
-    <div class="panel-head">
-      <h2 class="panel-label">Index</h2>
-      <p class="panel-note">{comingSoon ? 'Empty' : 'All'}</p>
-    </div>
+  <section class="row" aria-label="All case studies">
     {projects.length > 0 ? (
-      <ul class:list={[{ 'has-thumbs': hasThumbs }]}>
-        {projects.map((p) => (
-          <li>
-            <a class="ix" href={`/work/${p.slug}/`}>
-              <span class="ix-year">{p.data.date}</span>
-              <span class="ix-title">
-                {p.data.title}
-                <span class="ix-summary">{p.data.summary}</span>
-              </span>
-              <span class="ix-meta">
-                {p.data.featured && <span class="flag">Featured</span>}
-                {p.data.tags.slice(0, 2).join(', ')}
-              </span>
-              {p.data.cover && <Thumb src={p.data.cover} />}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <>
+        <p class="row-label tnum muted">{projects.length} {projects.length === 1 ? 'entry' : 'entries'}</p>
+        <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
+          {projects.map((p) => (
+            <li>
+              <a class="ix" href={`/work/${p.slug}/`}>
+                <span class="ix-year">{p.data.date}</span>
+                <span class="ix-title">
+                  {p.data.title}
+                  <span class="ix-summary">{p.data.summary}</span>
+                </span>
+                <span class="ix-meta">
+                  {p.data.featured && <span class="flag">Featured</span>}
+                  {p.data.tags.slice(0, 2).join(', ')}
+                </span>
+                {p.data.cover && <Thumb src={p.data.cover} />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
     ) : (
-      <span class="pill">Coming soon</span>
+      <>
+        <p class="row-label muted">Coming soon</p>
+        <p class="row-body empty">Coming soon</p>
+      </>
     )}
   </section>
 </BaseLayout>

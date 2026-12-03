@@ -10,12 +10,11 @@ import apex from '../assets/logos/apex-legends.svg?url';
 import minecraft from '../assets/logos/minecraft.svg?url';
 import wbStudioTour from '../assets/logos/wb-studio-tour.png?url';
 
-interface Props {
-  count?: number;
-}
-
-const { count } = Astro.props;
-
+/**
+ * Optical size from trimmed aspect: w=sqrt(T*aspect), clamped ~70%×~45%,
+ * then per-logo visual tweaks (wide marks up, dense stacked marks down).
+ * Percentages are of the tile content box (5% inset ≈ visible tile).
+ */
 const logos = [
   { src: uniswap, name: 'Uniswap', w: 78, h: 17.3 },
   { src: nbaTopShot, name: 'NBA Top Shot', w: 76, h: 13.6 },
@@ -28,49 +27,57 @@ const logos = [
   { src: minecraft, name: 'Minecraft', w: 78, h: 13.4 },
   { src: wbStudioTour, name: 'Warner Bros. Studio Tour Hollywood', w: 66, h: 21.9 },
 ];
-
-const detail = count ?? logos.length;
 ---
 
-<section class="panel experience-tiles" aria-labelledby="experience" data-experience-carousel>
-  <div class="panel-head">
-    <h2 class="panel-label" id="experience">Experience</h2>
-    <p class="panel-note">{detail} logos</p>
-  </div>
-  <div class="experience-carousel">
-    <div
-      class="experience-carousel-scroller"
-      data-carousel-scroller
-      tabindex="0"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Products Dom has worked on"
-    >
-      <ul class="experience-carousel-track">
-        {logos.map((logo) => (
-          <li class="experience-tile">
-            <div class="experience-tile-frame">
-              <img
-                src={logo.src}
-                alt={logo.name}
-                style={`--logo-w: ${logo.w}%; --logo-h: ${logo.h}%;`}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+<section class="row experience-tiles" aria-labelledby="experience" data-experience-carousel>
+  <h2 class="row-label" id="experience">Experience</h2>
+  <div class="row-body experience-tiles-body">
+    <div class="experience-carousel">
+      <div
+        class="experience-carousel-scroller"
+        data-carousel-scroller
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Products Dom has worked on"
+      >
+        <ul class="experience-carousel-track">
+          {logos.map((logo) => (
+            <li class="experience-tile">
+              <div class="experience-tile-frame">
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  style={`--logo-w: ${logo.w}%; --logo-h: ${logo.h}%;`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-    <div class="experience-carousel-bar">
-      <div class="experience-carousel-controls">
-        <button type="button" class="experience-carousel-btn" data-carousel-prev aria-label="Previous products">
-          <span aria-hidden="true">←</span>
-        </button>
-        <button type="button" class="experience-carousel-btn" data-carousel-next aria-label="Next products">
-          <span aria-hidden="true">→</span>
-        </button>
+      <div class="experience-carousel-bar">
+        {/* Restore when Lore ships: <p class="row-more experience-tiles-more"><a href="/lore/">Full timeline</a></p> */}
+        <div class="experience-carousel-controls">
+          <button
+            type="button"
+            class="experience-carousel-btn"
+            data-carousel-prev
+            aria-label="Previous products"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            type="button"
+            class="experience-carousel-btn"
+            data-carousel-next
+            aria-label="Next products"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
