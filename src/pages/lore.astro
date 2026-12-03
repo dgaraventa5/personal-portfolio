@@ -6,18 +6,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Lore - Dom Garaventa"
-  description="Dom Garaventa's career timeline. Coming soon."
+  title="Lore – Dom Garaventa"
+  description="Dom Garaventa’s career timeline. Coming soon."
   image="/og/lore.png"
   pageType="AboutPage"
   crumbs={[{ name: 'Lore', path: '/lore/' }]}
   noindex
 >
-  <section class="panel" aria-labelledby="lore-heading">
-    <div class="panel-head">
-      <h1 class="panel-label" id="lore-heading">Lore</h1>
-      <p class="panel-note">Timeline</p>
-    </div>
-    <span class="pill">Coming soon</span>
+  <section class="row" aria-labelledby="lore-heading">
+    <h1 class="row-label muted" id="lore-heading">Lore</h1>
+    <p class="row-body">Coming soon.</p>
   </section>
 </BaseLayout>
