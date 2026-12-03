@@ -11,9 +11,9 @@ export const OG_HEIGHT = 630;
 
 const color = {
   bg: '#f7f8fa',
-  ink: '#141414',
-  muted: '#6b6e76',
-  rule: 'rgba(20, 20, 20, 0.12)',
+  ink: '#0f1011',
+  muted: '#8a8f98',
+  rule: 'rgba(15, 16, 17, 0.08)',
   accent: '#2563ff',
 };
 
@@ -109,10 +109,10 @@ export async function renderOg(opts: {
         'div',
         {
           fontFamily: 'Inter Tight',
-          fontWeight: 800,
+          fontWeight: 700,
           fontSize: titleSize(opts.title, !panelWidth),
           lineHeight: 1.05,
-          letterSpacing: '-0.05em',
+          letterSpacing: '-0.04em',
           color: color.ink,
           maxWidth: panelWidth ? 620 : opts.portrait ? 640 : 960,
         },

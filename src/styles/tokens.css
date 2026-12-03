@@ -1,60 +1,64 @@
 /**
  * Dom Garaventa brand tokens.
- * Whop system structure with cool saturated blue (#2563FF) instead of vermilion.
- * Cool neutrals only: no beige, cream, or warm paper.
- * Light mode. Single source for palette, type, space, and radius.
+ * Linear design language (light mode) with cobalt accent #2563FF
+ * instead of Linear indigo. Cool neutrals only: no beige, cream, or paper.
+ * Single source for palette, type, space, and radius.
  */
 
 :root {
-  /* Color (ratio ~45 / 30 / 15 / 10) */
-  --ds-primary: #2563ff;
-  --ds-ink: #141414;
-  --ds-surface: #edeef1;
-  --ds-tint: #eef3ff;
+  /* Color - Linear light surfaces, cobalt accent */
   --ds-page: #f7f8fa;
   --ds-pure: #ffffff;
-  --ds-ink-2: #3a3b40;
-  --ds-muted: #6b6e76;
-  --ds-border: rgb(20 20 20 / 0.12);
-  --ds-border-strong: rgb(20 20 20 / 0.32);
-  --ds-primary-ink: #ffffff;
-  --ds-select: rgb(37 99 255 / 0.16);
+  --ds-surface: #eef0f3;
+  --ds-panel: #ffffff;
+  --ds-ink: #0f1011;
+  --ds-ink-2: #3c3f44;
+  --ds-muted: #8a8f98;
+  --ds-accent: #2563ff;
+  --ds-accent-soft: rgb(37 99 255 / 0.1);
+  --ds-accent-mid: rgb(37 99 255 / 0.28);
+  --ds-accent-ink: #ffffff;
+  --ds-border: rgb(15 16 17 / 0.08);
+  --ds-border-strong: rgb(15 16 17 / 0.16);
+  --ds-select: rgb(37 99 255 / 0.14);
+  --ds-shadow: 0 0 0 1px rgb(15 16 17 / 0.04), 0 1px 2px rgb(15 16 17 / 0.04),
+    0 2px 8px rgb(15 16 17 / 0.04);
 
-  /* Type: Inter Tight (display) + Inter (body). Free / open license via Fontsource. */
-  --ds-font-display: 'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  /* Type: Inter Tight (display stand-in for Inter Display) + Inter (body). Free via Fontsource. */
+  --ds-font-display: 'Inter Tight Variable', 'Inter Tight', Inter, ui-sans-serif, system-ui, sans-serif;
   --ds-font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
   --ds-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* Type scale (Whop metrics) */
+  /* Type scale (Linear metrics) */
   --ds-display-size: 56px;
-  --ds-display-weight: 800;
-  --ds-display-tracking: -0.05em;
-  --ds-display-leading: 1;
+  --ds-display-weight: 590;
+  --ds-display-tracking: -0.04em;
+  --ds-display-leading: 1.05;
 
-  --ds-section-size: 28px;
-  --ds-section-weight: 700;
+  --ds-section-size: 24px;
+  --ds-section-weight: 510;
   --ds-section-tracking: -0.03em;
-  --ds-section-leading: 1.15;
+  --ds-section-leading: 1.2;
 
-  --ds-title-size: 22px;
-  --ds-title-weight: 700;
+  --ds-title-size: 18px;
+  --ds-title-weight: 510;
   --ds-title-tracking: -0.02em;
-  --ds-title-leading: 1.2;
+  --ds-title-leading: 1.25;
 
-  --ds-body-size: 16px;
-  --ds-body-weight: 500;
-  --ds-body-leading: 1.45;
+  --ds-body-size: 15px;
+  --ds-body-weight: 400;
+  --ds-body-leading: 1.5;
 
-  --ds-small-size: 15px;
-  --ds-small-weight: 500;
-  --ds-small-leading: 1.45;
+  --ds-small-size: 14px;
+  --ds-small-weight: 400;
+  --ds-small-leading: 1.5;
 
   --ds-meta-size: 11px;
-  --ds-meta-weight: 500;
-  --ds-meta-tracking: 0.08em;
-  --ds-meta-leading: 1.3;
+  --ds-meta-weight: 400;
+  --ds-meta-tracking: 0.06em;
+  --ds-meta-leading: 1.35;
 
-  /* Space (4px base) */
+  /* Space (4px base; key 24) */
   --ds-space-1: 4px;
   --ds-space-2: 8px;
   --ds-space-3: 16px;
@@ -65,29 +69,29 @@
   --ds-space-gutter: 24px;
   --ds-space-margin: 28px;
 
-  /* Radius */
-  --ds-radius-badge: 4px;
-  --ds-radius-button: 9px;
-  --ds-radius-card: 14px;
+  /* Radius (Linear) */
+  --ds-radius-keycap: 4px;
+  --ds-radius-button: 7px;
+  --ds-radius-panel: 12px;
   --ds-radius-pill: 999px;
 
   /* Motion */
   --ds-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ds-duration: 0.18s;
+  --ds-duration: 0.16s;
 
-  /* Live-site aliases (global.css consumes these) */
+  /* Live-site aliases */
   --display: var(--ds-font-display);
   --sans: var(--ds-font-sans);
   --mono: var(--ds-font-mono);
   --margin: var(--ds-space-margin);
   --gutter: var(--ds-space-gutter);
-  --t-meta: 13px;
+  --t-meta: 12.5px;
   --t-small: var(--ds-small-size);
   --t-body: var(--ds-body-size);
-  --t-lead: 18px;
+  --t-lead: 17px;
   --t-title: var(--ds-title-size);
-  --t-display: clamp(40px, 5.2vw, 64px);
-  --t-manifesto: clamp(28px, 3.1vw, 40px);
+  --t-display: clamp(36px, 4.8vw, 56px);
+  --t-manifesto: clamp(26px, 2.8vw, 36px);
   --ease: var(--ds-ease);
   --thumb-w: 144px;
 
@@ -99,15 +103,16 @@
   --muted: var(--ds-muted);
   --rule: var(--ds-border);
   --rule-strong: var(--ds-border-strong);
-  --accent: var(--ds-primary);
-  --accent-rule: rgb(37 99 255 / 0.4);
-  --accent-soft: var(--ds-tint);
+  --accent: var(--ds-accent);
+  --accent-rule: var(--ds-accent-mid);
+  --accent-soft: var(--ds-accent-soft);
   --select: var(--ds-select);
-  --duo: var(--ds-primary);
+  --duo: var(--ds-accent);
   --duo-blend: screen;
-  --duo-filter: grayscale(1) contrast(1.08) brightness(1.04);
-  --radius-badge: var(--ds-radius-badge);
+  --duo-filter: grayscale(1) contrast(1.06) brightness(1.02);
+  --radius-badge: var(--ds-radius-keycap);
   --radius-button: var(--ds-radius-button);
-  --radius-card: var(--ds-radius-card);
+  --radius-card: var(--ds-radius-panel);
   --radius-pill: var(--ds-radius-pill);
+  --shadow: var(--ds-shadow);
 }

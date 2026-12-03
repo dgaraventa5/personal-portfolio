@@ -1,7 +1,7 @@
 ---
 /**
  * Internal brand sheet. Standalone (no site nav/footer).
- * Whop layout with cool blue primary. noindex,nofollow; excluded from sitemap and llms.
+ * Linear light language with cobalt #2563FF. noindex,nofollow; excluded from sitemap and llms.
  */
 import '@fontsource-variable/inter-tight/wght.css';
 import '@fontsource-variable/inter/wght.css';
@@ -17,13 +17,20 @@ const title = 'Brand system - Dom Garaventa';
 const description = 'Internal brand design sheet for domgaraventa.com. Not for indexing.';
 const canonical = absolute('/design-system/');
 
+const swatches = [
+  { name: 'Page', hex: '#F7F8FA', role: 'BG-0', chip: 'var(--ds-page)' },
+  { name: 'Surface', hex: '#EEF0F3', role: 'BG-1', chip: 'var(--ds-surface)' },
+  { name: 'Ink', hex: '#0F1011', role: 'Text', chip: 'var(--ds-ink)' },
+  { name: 'Cobalt', hex: '#2563FF', role: 'Accent', chip: 'var(--ds-accent)' },
+];
+
 const spaces = [
   { n: 4, h: 10 },
   { n: 8, h: 18 },
   { n: 16, h: 30 },
-  { n: 24, h: 42 },
-  { n: 32, h: 56, key: true },
-  { n: 48, h: 72 },
+  { n: 24, h: 42, key: true },
+  { n: 32, h: 54 },
+  { n: 48, h: 70 },
 ];
 
 const chart = [
@@ -33,7 +40,6 @@ const chart = [
   { label: 'Q4', h: 78, peak: true },
   { label: 'Q1', h: 64 },
 ];
-
 ---
 
 <!DOCTYPE html>
@@ -60,54 +66,35 @@ const chart = [
   </head>
   <body class="ds-sheet">
     <div class="ds-inner">
-      <section class="ds-hero" aria-label="Brand header">
-        <div class="ds-hero-top">
-          <span>Brand system</span>
-          <span>domgaraventa.com</span>
-        </div>
-        <div class="ds-hero-main">
+      <div class="ds-kicker">
+        <span>Brand system</span>
+        <span>domgaraventa.com</span>
+      </div>
+
+      <section class="ds-panel" aria-label="Wordmark">
+        <div class="ds-header">
           <h1 class="ds-wordmark">{siteConfig.name}</h1>
-          <div class="ds-brand-slash" aria-hidden="true">
-            <svg viewBox="0 0 48 48" focusable="false">
-              <path d="M14 8h8l12 32h-8L14 8Z" fill="#FFFFFF"></path>
-              <path d="M24 8h8l12 32h-8L24 8Z" fill="#FFFFFF" opacity="0.55"></path>
-            </svg>
-          </div>
+          <div class="ds-mark" aria-hidden="true"></div>
         </div>
       </section>
 
       <section class="ds-panel" aria-labelledby="surfaces">
         <div class="ds-panel-head">
           <h2 class="ds-panel-label" id="surfaces">Brandmark surfaces</h2>
-          <span class="ds-panel-note">Primary / Dark / Mono</span>
+          <span class="ds-panel-note">Accent / Ink / Light</span>
         </div>
         <div class="ds-surfaces">
-          <div class="ds-surface-tile is-primary">
-            <div class="ds-mark">
-              <svg viewBox="0 0 48 48" focusable="false">
-                <path d="M14 8h8l12 32h-8L14 8Z" fill="#FFFFFF"></path>
-                <path d="M24 8h8l12 32h-8L24 8Z" fill="#FFFFFF" opacity="0.55"></path>
-              </svg>
-            </div>
-            <span>Primary</span>
+          <div class="ds-surface-tile is-accent">
+            <div class="ds-mark-sm"></div>
+            <span>Accent</span>
           </div>
-          <div class="ds-surface-tile is-dark">
-            <div class="ds-mark">
-              <svg viewBox="0 0 48 48" focusable="false">
-                <path d="M14 8h8l12 32h-8L14 8Z" fill="#2563FF"></path>
-                <path d="M24 8h8l12 32h-8L24 8Z" fill="#2563FF" opacity="0.55"></path>
-              </svg>
-            </div>
-            <span>Dark</span>
+          <div class="ds-surface-tile is-ink">
+            <div class="ds-mark-sm"></div>
+            <span>Ink</span>
           </div>
-          <div class="ds-surface-tile is-mono">
-            <div class="ds-mark">
-              <svg viewBox="0 0 48 48" focusable="false">
-                <path d="M14 8h8l12 32h-8L14 8Z" fill="#141414"></path>
-                <path d="M24 8h8l12 32h-8L24 8Z" fill="#141414" opacity="0.55"></path>
-              </svg>
-            </div>
-            <span>Mono</span>
+          <div class="ds-surface-tile is-light">
+            <div class="ds-mark-sm"></div>
+            <span>Light</span>
           </div>
         </div>
       </section>
@@ -115,55 +102,27 @@ const chart = [
       <section class="ds-panel" aria-labelledby="color">
         <div class="ds-panel-head">
           <h2 class="ds-panel-label" id="color">Color system</h2>
-          <span class="ds-panel-note">45 / 30 / 15 / 10</span>
+          <span class="ds-panel-note">52 / 24 / 14 / 10</span>
         </div>
         <div class="ds-ratio" aria-hidden="true">
-          <i class="r-primary"></i>
-          <i class="r-ink"></i>
+          <i class="r-page"></i>
           <i class="r-surface"></i>
-          <i class="r-tint"></i>
+          <i class="r-ink"></i>
+          <i class="r-accent"></i>
         </div>
         <div class="ds-swatches">
-          <div class="ds-swatch is-primary">
-            <div>
-              <div class="ds-swatch-name">Primary</div>
-              <div class="ds-swatch-hex">#2563FF</div>
-            </div>
-            <div class="ds-swatch-foot">
-              <span>Cool blue</span>
-              <span class="ds-swatch-badge">4.6:1</span>
-            </div>
-          </div>
-          <div class="ds-swatch is-ink">
-            <div>
-              <div class="ds-swatch-name">Ink</div>
-              <div class="ds-swatch-hex">#141414</div>
-            </div>
-            <div class="ds-swatch-foot">
-              <span>Charcoal</span>
-              <span class="ds-swatch-badge">AAA</span>
-            </div>
-          </div>
-          <div class="ds-swatch is-surface">
-            <div>
-              <div class="ds-swatch-name">Surface</div>
-              <div class="ds-swatch-hex">#EDEEF1</div>
-            </div>
-            <div class="ds-swatch-foot">
-              <span>Cool gray</span>
-              <span class="ds-swatch-badge">BG-2</span>
-            </div>
-          </div>
-          <div class="ds-swatch is-tint">
-            <div>
-              <div class="ds-swatch-name">Tint</div>
-              <div class="ds-swatch-hex">#EEF3FF</div>
-            </div>
-            <div class="ds-swatch-foot">
-              <span>Soft</span>
-              <span class="ds-swatch-badge">Wash</span>
-            </div>
-          </div>
+          {
+            swatches.map((s) => (
+              <div class="ds-swatch">
+                <div class="ds-swatch-chip" style={`background: ${s.chip};`} />
+                <div class="ds-swatch-meta">
+                  <span class="ds-swatch-name">{s.name}</span>
+                  <span class="ds-swatch-hex">{s.hex}</span>
+                  <span class="ds-swatch-role">{s.role}</span>
+                </div>
+              </div>
+            ))
+          }
         </div>
       </section>
 
@@ -173,59 +132,59 @@ const chart = [
           <span class="ds-panel-note">Inter Tight + Inter</span>
         </div>
         <div class="ds-type-row">
-          <span class="ds-type-meta">Display H1 · Inter Tight · 56 / 800 / -0.05em</span>
+          <span class="ds-type-meta">Display H1 · 56 / 590 / -0.04em</span>
           <p class="ds-type-display">Growth, built.</p>
         </div>
         <div class="ds-type-row">
-          <span class="ds-type-meta">Section heading · Inter Tight · 28 / 700 / -0.03em</span>
+          <span class="ds-type-meta">Section heading · 24 / 510 / -0.03em</span>
           <p class="ds-type-section">Over a decade of experience.</p>
         </div>
         <div class="ds-type-row">
-          <span class="ds-type-meta">Interface body · Inter · 15 / 500 / 1.45</span>
+          <span class="ds-type-meta">Interface body · Inter · 14 / 400 / 1.50</span>
           <p class="ds-type-body">
             Dom Garaventa leads marketing at the intersection of product, creative, and data, building teams and
             AI-powered growth engines for startups, enterprises, and small businesses.
           </p>
         </div>
         <div class="ds-type-row">
-          <span class="ds-type-meta">Meta · 11 / 500 / +0.08em</span>
-          <p class="ds-type-meta-sample">0123456789 · Brand system</p>
+          <span class="ds-type-meta">Meta · Mono · 11 / 400 / +0.06em</span>
+          <p class="ds-type-meta-sample">Hairline 1px · Weight 510</p>
         </div>
       </section>
 
       <section class="ds-panel" aria-labelledby="primitives">
         <div class="ds-panel-head">
           <h2 class="ds-panel-label" id="primitives">UI primitives</h2>
-          <span class="ds-panel-note">Radius and controls</span>
+          <span class="ds-panel-note">Buttons · Radius · Tags</span>
         </div>
         <div class="ds-primitives">
           <div class="ds-btn-row">
             <button type="button" class="ds-btn ds-btn-primary">Primary</button>
-            <button type="button" class="ds-btn ds-btn-secondary">Secondary</button>
-            <button type="button" class="ds-btn ds-btn-outline">Outline</button>
+            <button type="button" class="ds-btn ds-btn-glass">Glass</button>
+            <button type="button" class="ds-btn ds-btn-ghost">Ghost</button>
           </div>
           <div class="ds-radius-row">
             <div class="ds-radius-item">
               <div class="ds-radius-box" style="border-radius: 4px;"></div>
-              <span>4px badge</span>
+              <span>4px keycap</span>
             </div>
             <div class="ds-radius-item">
-              <div class="ds-radius-box" style="border-radius: 9px;"></div>
-              <span>9px button</span>
+              <div class="ds-radius-box" style="border-radius: 7px;"></div>
+              <span>7px button</span>
             </div>
             <div class="ds-radius-item">
-              <div class="ds-radius-box" style="border-radius: 14px;"></div>
-              <span>14px card</span>
+              <div class="ds-radius-box" style="border-radius: 12px;"></div>
+              <span>12px panel</span>
             </div>
             <div class="ds-radius-item">
               <div class="ds-radius-box" style="border-radius: 999px;"></div>
-              <span>999px pill</span>
+              <span>Pill</span>
             </div>
           </div>
           <div class="ds-tags">
-            <span class="ds-tag ds-tag-accent">Cool blue accent</span>
+            <span class="ds-tag ds-tag-accent">Cobalt accent</span>
             <span class="ds-tag ds-tag-ink">High contrast</span>
-            <span class="ds-tag ds-tag-outline">Zero gradients</span>
+            <span class="ds-tag">Hairline 1px</span>
           </div>
         </div>
       </section>
@@ -233,7 +192,7 @@ const chart = [
       <section class="ds-panel" aria-labelledby="space">
         <div class="ds-panel-head">
           <h2 class="ds-panel-label" id="space">Spacing scale</h2>
-          <span class="ds-panel-note">Base 4px · key 32</span>
+          <span class="ds-panel-note">Base 4px · key 24</span>
         </div>
         <div class="ds-space-row">
           {
@@ -315,14 +274,14 @@ const chart = [
         </div>
         <div class="ds-dna">
           <div class="ds-dna-row">
-            <span>Quiet</span>
-            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 86%;"></i></div>
-            <span class="is-active">Loud</span>
+            <span class="is-active">Quiet</span>
+            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 28%;"></i></div>
+            <span>Loud</span>
           </div>
           <div class="ds-dna-row">
-            <span>Corporate</span>
-            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 78%;"></i></div>
-            <span class="is-active">Street</span>
+            <span>Playful</span>
+            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 82%;"></i></div>
+            <span class="is-active">Engineered</span>
           </div>
           <div class="ds-dna-row">
             <span>Dark</span>
@@ -331,7 +290,7 @@ const chart = [
           </div>
           <div class="ds-dna-row">
             <span>Soft</span>
-            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 82%;"></i></div>
+            <div class="ds-dna-track"><i class="ds-dna-thumb" style="left: 80%;"></i></div>
             <span class="is-active">Sharp</span>
           </div>
         </div>
