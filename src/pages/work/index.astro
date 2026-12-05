@@ -28,34 +28,27 @@ const comingSoon = projects.length === 0;
     )}
   </header>
 
-  <section class="row" aria-label="All case studies">
-    {projects.length > 0 ? (
-      <>
-        <p class="row-label tnum muted">{projects.length} {projects.length === 1 ? 'entry' : 'entries'}</p>
-        <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
-          {projects.map((p) => (
-            <li>
-              <a class="ix" href={`/work/${p.slug}/`}>
-                <span class="ix-year">{p.data.date}</span>
-                <span class="ix-title">
-                  {p.data.title}
-                  <span class="ix-summary">{p.data.summary}</span>
-                </span>
-                <span class="ix-meta">
-                  {p.data.featured && <span class="flag">Featured</span>}
-                  {p.data.tags.slice(0, 2).join(', ')}
-                </span>
-                {p.data.cover && <Thumb src={p.data.cover} />}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </>
-    ) : (
-      <>
-        <p class="row-label muted">Coming soon</p>
-        <p class="row-body empty">Coming soon</p>
-      </>
-    )}
-  </section>
+  {!comingSoon && (
+    <section class="row" aria-label="All case studies">
+      <p class="row-label tnum muted">{projects.length} {projects.length === 1 ? 'entry' : 'entries'}</p>
+      <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
+        {projects.map((p) => (
+          <li>
+            <a class="ix" href={`/work/${p.slug}/`}>
+              <span class="ix-year">{p.data.date}</span>
+              <span class="ix-title">
+                {p.data.title}
+                <span class="ix-summary">{p.data.summary}</span>
+              </span>
+              <span class="ix-meta">
+                {p.data.featured && <span class="flag">Featured</span>}
+                {p.data.tags.slice(0, 2).join(', ')}
+              </span>
+              {p.data.cover && <Thumb src={p.data.cover} />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </BaseLayout>
