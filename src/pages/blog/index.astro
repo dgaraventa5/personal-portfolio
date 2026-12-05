@@ -25,34 +25,27 @@ const comingSoon = posts.length === 0;
     )}
   </header>
 
-  <section class="row" aria-label="All posts">
-    {posts.length > 0 ? (
-      <>
-        <p class="row-label tnum muted">{posts.length} {posts.length === 1 ? 'entry' : 'entries'}</p>
-        <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
-          {posts.map((p) => (
-            <li>
-              <a class="ix" href={`/blog/${p.slug}/`}>
-                <span class="ix-year">{p.data.date.getUTCFullYear()}</span>
-                <span class="ix-title">
-                  {p.data.title}
-                  <span class="ix-summary">{p.data.summary}</span>
-                </span>
-                <span class="ix-meta tnum">
-                  <time datetime={formatDate(p.data.date, 'iso')}>{formatDate(p.data.date)}</time> &middot;
-                  {readingMinutes(p.body)} min
-                </span>
-                {p.data.cover && <Thumb src={p.data.cover} />}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </>
-    ) : (
-      <>
-        <p class="row-label">Coming soon</p>
-        <p class="row-body empty">Coming soon</p>
-      </>
-    )}
-  </section>
+  {!comingSoon && (
+    <section class="row" aria-label="All posts">
+      <p class="row-label tnum muted">{posts.length} {posts.length === 1 ? 'entry' : 'entries'}</p>
+      <ul class:list={['row-body', { 'has-thumbs': hasThumbs }]}>
+        {posts.map((p) => (
+          <li>
+            <a class="ix" href={`/blog/${p.slug}/`}>
+              <span class="ix-year">{p.data.date.getUTCFullYear()}</span>
+              <span class="ix-title">
+                {p.data.title}
+                <span class="ix-summary">{p.data.summary}</span>
+              </span>
+              <span class="ix-meta tnum">
+                <time datetime={formatDate(p.data.date, 'iso')}>{formatDate(p.data.date)}</time> &middot;
+                {readingMinutes(p.body)} min
+              </span>
+              {p.data.cover && <Thumb src={p.data.cover} />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </BaseLayout>
