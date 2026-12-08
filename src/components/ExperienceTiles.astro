@@ -13,7 +13,7 @@ import wbStudioTour from '../assets/logos/wb-studio-tour.png?url';
 /**
  * Optical size from trimmed aspect: w=sqrt(T*aspect), clamped ~70%×~45%,
  * then per-logo visual tweaks (wide marks up, dense stacked marks down).
- * Percentages are of the tile content box (5% inset ≈ visible tile).
+ * Percentages are of the tile; the grid CSS scales them up for its 3:2 tiles.
  */
 const logos = [
   { src: uniswap, name: 'Uniswap', w: 78, h: 17.3 },
@@ -29,94 +29,22 @@ const logos = [
 ];
 ---
 
-<section class="row experience-tiles" aria-labelledby="experience" data-experience-carousel>
+<section class="row experience-tiles" aria-labelledby="experience">
   <h2 class="row-label" id="experience">Experience</h2>
   <div class="row-body experience-tiles-body">
-    <div class="experience-carousel">
-      <div
-        class="experience-carousel-scroller"
-        data-carousel-scroller
-        tabindex="0"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Products Dom has worked on"
-      >
-        <ul class="experience-carousel-track">
-          {logos.map((logo) => (
-            <li class="experience-tile">
-              <div class="experience-tile-frame">
-                <img
-                  src={logo.src}
-                  alt={logo.name}
-                  style={`--logo-w: ${logo.w}%; --logo-h: ${logo.h}%;`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="experience-carousel-bar">
-        {/* Restore when Lore ships: <p class="row-more experience-tiles-more"><a href="/lore/">Full timeline</a></p> */}
-        <div class="experience-carousel-controls">
-          <button
-            type="button"
-            class="experience-carousel-btn"
-            data-carousel-prev
-            aria-label="Previous products"
-          >
-            <span aria-hidden="true">←</span>
-          </button>
-          <button
-            type="button"
-            class="experience-carousel-btn"
-            data-carousel-next
-            aria-label="Next products"
-          >
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
-    </div>
+    <ul class="experience-grid" aria-label="Products Dom has worked on">
+      {logos.map((logo) => (
+        <li class="experience-tile">
+          <img
+            src={logo.src}
+            alt={logo.name}
+            style={`--logo-w: ${logo.w}%; --logo-h: ${logo.h}%;`}
+            loading="lazy"
+            decoding="async"
+          />
+        </li>
+      ))}
+    </ul>
+    {/* Restore when Lore ships: <p class="row-more"><a href="/lore/">Full timeline</a></p> */}
   </div>
 </section>
-
-<script>
-  function initExperienceCarousel(root) {
-    const scroller = root.querySelector('[data-carousel-scroller]');
-    const prev = root.querySelector('[data-carousel-prev]');
-    const next = root.querySelector('[data-carousel-next]');
-    const track = scroller?.querySelector('.experience-carousel-track');
-    if (!scroller || !prev || !next || !track) return;
-
-    const tileStep = () => {
-      const tile = track.querySelector('.experience-tile');
-      if (!tile) return scroller.clientWidth * 0.8;
-      const styles = getComputedStyle(track);
-      const gap = parseFloat(styles.columnGap || styles.gap) || 0;
-      return tile.getBoundingClientRect().width + gap;
-    };
-
-    const update = () => {
-      const max = scroller.scrollWidth - scroller.clientWidth;
-      const atStart = scroller.scrollLeft <= 2;
-      const atEnd = scroller.scrollLeft >= max - 2;
-      prev.disabled = atStart;
-      next.disabled = atEnd || max <= 2;
-    };
-
-    prev.addEventListener('click', () => {
-      scroller.scrollBy({ left: -tileStep(), behavior: 'smooth' });
-    });
-    next.addEventListener('click', () => {
-      scroller.scrollBy({ left: tileStep(), behavior: 'smooth' });
-    });
-    scroller.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-
-  document.querySelectorAll('[data-experience-carousel]').forEach(initExperienceCarousel);
-</script>

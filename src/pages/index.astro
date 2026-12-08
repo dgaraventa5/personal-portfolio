@@ -33,13 +33,53 @@ const { person } = siteConfig;
         decoding="async"
       />
     </figure>
-    <div class="intro-copy rise">
+    <div class="intro-copy" data-line-reveal>
       <h1 class="intro-name" id="intro">{siteConfig.name}</h1>
       <p class="intro-lead">
         Over a decade of experience driving growth for startups, enterprises, and small businesses alike. Currently Head
         of Marketing at <a href={person.employer.url} rel="noopener noreferrer">{person.employer.name}</a>.
       </p>
     </div>
+    <script is:inline>
+      // Line reveal: wrap each word so lines can rise from below their baseline, once.
+      // Runs inline so the text never flashes before it hides; skipped for reduced motion.
+      (() => {
+        const root = document.querySelector('[data-line-reveal]');
+        if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const original = root.innerHTML;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const texts = [];
+        while (walker.nextNode()) if (walker.currentNode.textContent.trim()) texts.push(walker.currentNode);
+        for (const node of texts) {
+          const frag = document.createDocumentFragment();
+          for (const part of node.textContent.split(/(\s+)/)) {
+            if (!part) continue;
+            if (/^\s+$/.test(part)) { frag.append(' '); continue; }
+            const w = document.createElement('span');
+            w.className = 'w';
+            const inner = document.createElement('span');
+            inner.textContent = part;
+            w.append(inner);
+            frag.append(w);
+          }
+          node.replaceWith(frag);
+        }
+        root.classList.add('line-reveal');
+        const play = () => {
+          // Number lines by their top edge, after the real font has loaded.
+          let line = -1, top = null;
+          for (const w of root.querySelectorAll('.w')) {
+            const t = Math.round(w.getBoundingClientRect().top);
+            if (top === null || Math.abs(t - top) > 4) { line++; top = t; }
+            w.firstChild.style.setProperty('--i', line);
+          }
+          root.classList.add('is-playing');
+          // Put the original markup back once done, so wrapping and links behave normally.
+          setTimeout(() => { root.innerHTML = original; root.classList.remove('line-reveal', 'is-playing'); }, 900 + line * 90 + 100);
+        };
+        Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]).then(() => requestAnimationFrame(play));
+      })();
+    </script>
   </section>
 
   <section class="row" aria-labelledby="about">
