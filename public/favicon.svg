@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" fill="#ffffff"/>
-  <text x="16" y="23" text-anchor="middle" font-family="Switzer, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="-0.5" fill="#0d1117">D</text>
-  <style>
-    @media (prefers-color-scheme: dark) {
-      rect { fill: #0d1117; }
-      text { fill: #ffffff; }
-    }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Rising bars: steel-soft, steel, ink. Bar edges land on whole pixels at 32px. -->
+  <rect width="64" height="64" fill="#ffffff"/>
+  <rect x="10" y="40" width="12" height="14" fill="#94a3b8"/>
+  <rect x="26" y="28" width="12" height="26" fill="#475569"/>
+  <rect x="42" y="10" width="12" height="44" fill="#0d1117"/>
 </svg>
