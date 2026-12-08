@@ -10,11 +10,11 @@ export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
 const color = {
-  bg: '#f6f5f1',
-  ink: '#1a1a18',
-  muted: '#6b6860',
-  rule: 'rgba(26, 26, 24, 0.14)',
-  accent: '#1f3d8a',
+  bg: '#ffffff',
+  ink: '#0d1117',
+  muted: '#5b6678',
+  rule: '#dfe3e9',
+  accent: '#475569',
 };
 
 const fromRoot = (path: string) => resolve(process.cwd(), path);
@@ -22,25 +22,25 @@ const fromRoot = (path: string) => resolve(process.cwd(), path);
 let fonts: Promise<Parameters<typeof satori>[1]['fonts']> | undefined;
 const loadFonts = () =>
   (fonts ??= Promise.all([
-    ['Source Serif', 400, '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff'],
-    ['Source Serif', 600, '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff'],
-    ['Hanken Grotesk', 400, '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff'],
-    ['Hanken Grotesk', 500, '@fontsource/hanken-grotesk/files/hanken-grotesk-latin-500-normal.woff'],
+    ['Switzer', 400, 'src/assets/fonts/Switzer-Regular.woff'],
+    ['Switzer', 500, 'src/assets/fonts/Switzer-Medium.woff'],
   ].map(async ([name, weight, file]) => ({
     name: name as string,
-    weight: weight as 400 | 500 | 600,
+    weight: weight as 400 | 500,
     style: 'normal' as const,
-    data: await readFile(fromRoot(`node_modules/${file}`)),
+    data: await readFile(fromRoot(file as string)),
   }))));
 
-/** Grayscale under one accent layer blended with `screen`, matching the CSS duotone. */
-async function duotone(path: string, width: number, height: number) {
-  const png = await sharp(path)
-    .rotate()
-    .resize(width, height, { fit: 'cover', position: 'attention' })
-    .grayscale()
-    .linear(1.08, -4)
-    .composite([{ input: { create: { width, height, channels: 3, background: color.accent } }, blend: 'screen' }])
+/** Grayscale under one steel layer blended with `screen`, matching the CSS duotone. Portraits stay full color. */
+async function duotone(path: string, width: number, height: number, fullColor = false) {
+  const base = sharp(path).rotate().resize(width, height, { fit: 'cover', position: 'attention' });
+  const png = await (fullColor
+    ? base
+    : base
+        .grayscale()
+        .linear(1.08, -4)
+        .composite([{ input: { create: { width, height, channels: 3, background: color.accent } }, blend: 'screen' }])
+  )
     .png()
     .toBuffer();
   return `data:image/png;base64,${png.toString('base64')}`;
@@ -54,7 +54,7 @@ const h = (type: string, style: Record<string, unknown>, ...children: (Node | st
 
 const titleSize = (text: string, wide: boolean) => {
   const n = text.length * (wide ? 1 : 1.45);
-  return n <= 34 ? 84 : n <= 60 ? 68 : n <= 90 ? 56 : 46;
+  return n <= 34 ? 72 : n <= 60 ? 60 : n <= 90 ? 50 : 42;
 };
 
 export async function renderOg(opts: {
@@ -68,7 +68,7 @@ export async function renderOg(opts: {
 }) {
   const panelWidth = opts.image && !opts.portrait ? 440 : 0;
   const img = opts.image
-    ? await duotone(opts.image, opts.portrait ? 300 : panelWidth, opts.portrait ? 300 : OG_HEIGHT)
+    ? await duotone(opts.image, opts.portrait ? 300 : panelWidth, opts.portrait ? 300 : OG_HEIGHT, opts.portrait)
     : undefined;
 
   const text = h(
@@ -81,7 +81,7 @@ export async function renderOg(opts: {
         alignItems: 'baseline',
         paddingBottom: 22,
         borderBottom: `1px solid ${color.rule}`,
-        fontFamily: 'Hanken Grotesk',
+        fontFamily: 'Switzer',
         fontSize: 26,
       },
       h('div', { color: color.ink, fontWeight: 500 }, siteConfig.name),
@@ -92,24 +92,25 @@ export async function renderOg(opts: {
       { flexDirection: 'column' },
       h(
         'div',
-        { alignItems: 'center', fontFamily: 'Hanken Grotesk', fontSize: 26, fontWeight: 500, color: color.accent, marginBottom: 22 },
+        { alignItems: 'center', fontFamily: 'Switzer', fontSize: 26, fontWeight: 500, color: color.accent, marginBottom: 22 },
         h('div', { width: 12, height: 12, borderRadius: 6, background: color.accent, marginRight: 14 }),
         opts.kicker,
       ),
       h(
         'div',
         {
-          fontFamily: 'Source Serif',
+          fontFamily: 'Switzer',
+          fontWeight: 500,
           fontSize: titleSize(opts.title, !panelWidth),
           lineHeight: 1.1,
-          letterSpacing: '-0.01em',
+          letterSpacing: '-0.03em',
           color: color.ink,
           maxWidth: panelWidth ? 620 : opts.portrait ? 640 : 960,
         },
         opts.title,
       ),
     ),
-    h('div', { fontFamily: 'Hanken Grotesk', fontSize: 24, color: color.muted }, opts.footer ?? `${currentRole} · ${location}`),
+    h('div', { fontFamily: 'Switzer', fontSize: 24, color: color.muted }, opts.footer ?? `${currentRole} · ${location}`),
   );
 
   const tree = h(
@@ -124,7 +125,7 @@ export async function renderOg(opts: {
           src: img,
           width: 300,
           height: 300,
-          style: { position: 'absolute', right: 72, top: 165, borderRadius: 4 },
+          style: { position: 'absolute', right: 72, top: 165, borderRadius: 2 },
         },
       },
   );

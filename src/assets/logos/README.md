@@ -1,6 +1,6 @@
 # Product logos
 
-Homepage Experience carousel tiles. Rendered in solid dark ink on paper (not the old faded strip mute). White-on-transparent source logos were converted to dark-ink PNGs where needed.
+Homepage Experience grid tiles. Rendered in solid dark ink on white tiles (not the old faded strip mute). White-on-transparent source logos were converted to dark-ink PNGs where needed.
 
 ## Sources
 
