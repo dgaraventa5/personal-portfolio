@@ -302,6 +302,11 @@ img {
   height: 16px;
 }
 
+/* Homepage-only social row under the hero; hidden until phone layout. */
+.intro-social {
+  display: none;
+}
+
 
 /* Intro: same 12-col rhythm as About - square photo sized to the text block */
 
@@ -1325,7 +1330,7 @@ a:focus-visible .thumb::after {
     justify-self: start;
     order: 0;
   }
-  .nav-social {
+  .nav-social--header {
     grid-column: 4;
     order: 1;
     justify-self: end;
@@ -1439,6 +1444,66 @@ a:focus-visible .thumb::after {
   .foot {
     flex-direction: column;
     gap: 4px;
+  }
+}
+
+/* Phone-only: single-row header, inline headshot + name, socials under lead. */
+@media (max-width: 640px) {
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    column-gap: 18px;
+    row-gap: 0;
+  }
+  .nav > * {
+    order: 0;
+  }
+  .nav-name {
+    grid-column: auto;
+    margin-right: auto;
+    justify-self: auto;
+  }
+  .nav-social--header {
+    display: none;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 0;
+    align-items: center;
+    padding-block: 28px 32px;
+  }
+  .portrait {
+    grid-column: 1;
+    grid-row: 1;
+    width: 64px;
+    margin: 0;
+  }
+  .intro-copy {
+    display: contents;
+  }
+  .intro-name {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+  }
+  .intro-lead {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 14px;
+  }
+  .intro-social {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 10px;
+    margin-left: -4px;
+    margin-right: -6px;
   }
 }
 
