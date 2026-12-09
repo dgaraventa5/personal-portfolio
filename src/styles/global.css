@@ -1447,7 +1447,7 @@ a:focus-visible .thumb::after {
   }
 }
 
-/* Phone-only: single-row header, inline headshot + name, socials under lead. */
+/* Phone-only: single-row header, headshot beside lead, socials under lead. */
 @media (max-width: 640px) {
   .nav {
     display: flex;
@@ -1472,9 +1472,9 @@ a:focus-visible .thumb::after {
   .intro {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);
-    column-gap: 12px;
+    column-gap: 15px;
     row-gap: 0;
-    align-items: center;
+    align-items: start;
     padding-block: 28px 32px;
   }
   .portrait {
@@ -1487,20 +1487,17 @@ a:focus-visible .thumb::after {
     display: contents;
   }
   .intro-name {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-    margin: 0;
+    display: none;
   }
   .intro-lead {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    margin-top: 14px;
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
   }
   .intro-social {
     display: flex;
-    grid-column: 1 / -1;
-    grid-row: 3;
+    grid-column: 2;
+    grid-row: 2;
     margin-top: 10px;
     margin-left: -4px;
     margin-right: -6px;
