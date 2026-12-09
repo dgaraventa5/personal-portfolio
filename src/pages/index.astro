@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/config';
 import Thumb from '../components/Thumb.astro';
 import ExperienceTiles from '../components/ExperienceTiles.astro';
+import SocialIcons from '../components/SocialIcons.astro';
 import { getProjects, getPosts, readingMinutes, formatDate } from '../lib/content';
 
 const projects = (await getProjects()).slice(0, 4);
@@ -39,6 +40,7 @@ const { person } = siteConfig;
         Over a decade of experience driving growth for startups, enterprises, and small businesses alike. Currently Head
         of Marketing at <a href={person.employer.url} rel="noopener noreferrer">{person.employer.name}</a>.
       </p>
+      <SocialIcons class="intro-social" />
     </div>
     <script is:inline>
       // Line reveal: wrap each word so lines can rise from below their baseline, once.
