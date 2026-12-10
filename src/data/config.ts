@@ -6,7 +6,7 @@ export const siteConfig = {
   description:
     "Dom Garaventa leads marketing at the intersection of product, creative, and data, building teams and AI-powered growth engines for startups, enterprises, and small businesses.",
   statement:
-    "Over a decade of experience driving growth for startups, enterprises, and small businesses alike. Currently Head of Marketing at Uniswap Labs.",
+    "Over a decade of experience driving growth for startups, enterprises, and small businesses. Currently Head of Marketing at Uniswap Labs.",
   url: "https://domgaraventa.com",
   locale: "en_US",
   ogImage: "/og/default.png",
