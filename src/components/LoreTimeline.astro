@@ -374,7 +374,7 @@ const catVar = (tag?: TimelineTag) => {
       }
 
       // Year pills sit beside the rail; nudge if any dot is within clear range.
-      const PILL_CLEAR = 24;
+      const PILL_CLEAR = 36;
       for (const pill of yearPills) {
         const m = Number(pill.getAttribute('data-month'));
         let y = yForMonth(m, uniqueAnchors, PX, TOP_PAD);
