@@ -40,27 +40,39 @@ export const paragraphs = (text: string) =>
     .map((p) => p.trim())
     .filter(Boolean);
 
-const companyOf = (e: TimelineEvent) => e.title.match(/ at (.+)$/)?.[1];
+const formatMonthYear = (d: { year: number; month?: number }) =>
+  [monthName(d.month), d.year].filter(Boolean).join(' ');
 
-// Full-time roles since 2017, newest first. Each role ends when the next one starts; the newest is current.
-const careerEvents = allTimelineEvents
-  .filter((e) => e.type === 'career' && e.year >= 2017 && companyOf(e))
-  .sort((a, b) => b.year * 12 + (b.month ?? 1) - (a.year * 12 + (a.month ?? 1)));
+const endLabel = (e: TimelineEvent) => {
+  if (e.end === 'present') return 'present';
+  if (e.end) return formatMonthYear(e.end);
+  return undefined;
+};
 
-const monthYear = (e: TimelineEvent) => [monthName(e.month), e.year].filter(Boolean).join(' ');
+// Full-time work roles since 2017, newest first (array order in timeline.ts).
+const careerEvents = allTimelineEvents.filter(
+  (e) => e.tag === 'Work' && e.org && e.start.year >= 2017,
+);
 
 export const roles = careerEvents.map((e, i) => {
-  const next = i === 0 ? undefined : careerEvents[i - 1];
-  const end = next?.year;
+  const end = endLabel(e);
+  const startYear = e.start.year;
+  const endYear = e.end === 'present' ? undefined : e.end?.year;
+  const title = e.title.replace(new RegExp(` at ${e.org!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '');
   return {
     id: e.id,
-    title: e.title.replace(/ at .+$/, ''),
-    org: companyOf(e)!,
-    years: end === undefined ? `${e.year} – Now` : end === e.year ? `${e.year}` : `${e.year} – ${end}`,
-    /** e.g. "December 2024 – August 2026" */
-    span: `${monthYear(e)} – ${next ? monthYear(next) : 'present'}`,
-    description: e.description,
-    current: i === 0,
+    title,
+    org: e.org!,
+    years:
+      endYear === undefined
+        ? `${startYear} – Now`
+        : endYear === startYear
+          ? `${startYear}`
+          : `${startYear} – ${endYear}`,
+    /** e.g. "December 2024 – July 2026" */
+    span: `${formatMonthYear(e.start)} – ${end ?? 'present'}`,
+    description: e.body ?? '',
+    current: e.end === 'present' || i === 0,
   };
 });
 

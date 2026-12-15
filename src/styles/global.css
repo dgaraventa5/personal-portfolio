@@ -1059,22 +1059,32 @@ a:focus-visible .thumb::after {
   border-top: 1px solid var(--rule);
 }
 
-.lore-year + .lore-year {
-  margin-top: 64px;
+.tl-group + .tl-group,
+.tl-group + .tl--solo,
+.tl--solo + .tl-group,
+.tl--solo + .tl--solo {
+  margin-top: 8px;
 }
 
-.lore-year-h {
-  margin-bottom: 30px;
-  font-size: var(--t-figure);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
+.tl-group-h {
+  margin: 0 0 18px;
+  font-size: var(--t-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted);
+}
+
+.tl,
+.tl--solo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .tl-event {
   position: relative;
-  padding: 18px 0 48px 40px;
+  padding: 18px 0 40px 40px;
   border-top: 1px solid var(--rule);
   scroll-margin-top: 24px;
 }
@@ -1090,7 +1100,7 @@ a:focus-visible .thumb::after {
   top: 0;
   bottom: 0;
   width: 1px;
-  background: var(--rule-strong);
+  background: var(--rule);
 }
 
 .tl-dot {
@@ -1100,13 +1110,14 @@ a:focus-visible .thumb::after {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  border: 1.5px solid var(--accent);
+  border: 1.5px solid var(--rule-strong);
   background: var(--bg);
   transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
-.tl-event[data-type='career'] .tl-dot {
+.tl-event[data-tag='Work'] .tl-dot {
   background: var(--accent);
+  border-color: var(--accent);
 }
 
 .tl-event:hover .tl-dot,
@@ -1119,6 +1130,7 @@ a:focus-visible .thumb::after {
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 12px;
+  row-gap: 4px;
   font-size: var(--t-small);
   color: var(--muted);
 }
@@ -1126,8 +1138,9 @@ a:focus-visible .thumb::after {
 .tl-type {
   font-family: var(--mono);
   font-size: var(--t-label);
-  letter-spacing: 0.01em;
-  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .tl-title {
@@ -1150,18 +1163,8 @@ a:focus-visible .thumb::after {
   margin-top: 0.75em;
 }
 
-.tl-tags {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 18px;
-  font-size: var(--t-meta);
+.tl-body--placeholder {
   color: var(--muted);
-}
-
-.tl-tags li + li::before {
-  content: '\00b7';
-  padding-inline: 0.55em;
-  color: var(--accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1428,15 +1431,12 @@ a:focus-visible .thumb::after {
   .lore {
     grid-column: 1 / -1;
   }
-  .lore-year + .lore-year {
-    margin-top: 48px;
-  }
-  .lore-year-h {
-    margin-bottom: 22px;
+  .tl-group-h {
+    margin-bottom: 14px;
   }
   .tl-event {
     padding-left: 28px;
-    padding-bottom: 40px;
+    padding-bottom: 32px;
   }
   .lost {
     grid-column: 1 / -1;

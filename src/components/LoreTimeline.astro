@@ -1,39 +1,89 @@
 ---
-// Full timeline. Not rendered while /timeline/ is a Coming soon placeholder.
-// Restore: import this in src/pages/timeline.astro and replace the placeholder markup.
-import { getEventsByYear } from '../data/timeline';
+import { getTimelineSections, type TimelineEvent } from '../data/timeline';
 import { monthName, paragraphs } from '../lib/content';
 
-const eventsByYear = getEventsByYear();
-const typeLabel = { career: 'Career', education: 'Education', milestone: 'Milestone', personal: 'Personal' } as const;
+const sections = getTimelineSections();
+
+const shortMonth = (month?: number) => monthName(month, 'short');
+
+const formatDate = (d: { year: number; month?: number }) =>
+  [shortMonth(d.month), d.year].filter(Boolean).join(' ');
+
+const formatRange = (event: TimelineEvent) => {
+  const start = formatDate(event.start);
+  if (event.end === 'present') return `${start} to Today`;
+  if (!event.end) return start;
+  return `${start} to ${formatDate(event.end)}`;
+};
 ---
 
 <div class="lore">
-  {eventsByYear.map(({ year, events }) => (
-    <section class="lore-year" aria-labelledby={`y${year}`}>
-      <h2 class="lore-year-h tnum" id={`y${year}`} data-reveal="fade">{year}</h2>
-      <ol class="tl">
-        {events.map((event, index) => (
-          <li class="tl-event" id={event.id} data-type={event.type} data-reveal="slide" style={`--i: ${index}`}>
+  {
+    sections.map((section) =>
+      section.kind === 'group' ? (
+        <section class="tl-group" aria-labelledby={`group-${section.name.replace(/\s+/g, '-').toLowerCase()}`}>
+          <h2
+            class="tl-group-h"
+            id={`group-${section.name.replace(/\s+/g, '-').toLowerCase()}`}
+            data-reveal="fade"
+          >
+            {section.name}
+          </h2>
+          <ol class="tl">
+            {section.events.map((event, index) => (
+              <li
+                class="tl-event"
+                id={event.id}
+                data-tag={event.tag}
+                data-reveal="slide"
+                style={`--i: ${index}`}
+              >
+                <span class="tl-dot" aria-hidden="true"></span>
+                <article class="tl-card">
+                  <p class="tl-meta">
+                    <span class="tl-date tnum">{formatRange(event)}</span>
+                    <span class="tl-type">{event.tag}</span>
+                  </p>
+                  <h3 class="tl-title">{event.title}</h3>
+                  {event.body && (
+                    <div class:list={['tl-body', { 'tl-body--placeholder': event.placeholder }]}>
+                      {paragraphs(event.body).map((p) => (
+                        <p>{p}</p>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : (
+        <ol class="tl tl--solo">
+          <li
+            class="tl-event"
+            id={section.event.id}
+            data-tag={section.event.tag}
+            data-reveal="slide"
+            style="--i: 0"
+          >
             <span class="tl-dot" aria-hidden="true"></span>
             <article class="tl-card">
               <p class="tl-meta">
-                <span class="tl-type">{typeLabel[event.type]}</span>
-                <span class="tl-date tnum">{[monthName(event.month), event.year].filter(Boolean).join(' ')}</span>
+                <span class="tl-date tnum">{formatRange(section.event)}</span>
+                <span class="tl-type">{section.event.tag}</span>
               </p>
-              <h3 class="tl-title">{event.title}</h3>
-              <div class="tl-body">
-                {paragraphs(event.description).map((p) => <p>{p}</p>)}
-              </div>
-              {event.tags.length > 0 && (
-                <ul class="tl-tags" aria-label="Tags">
-                  {event.tags.map((tag) => <li>{tag}</li>)}
-                </ul>
+              <h3 class="tl-title">{section.event.title}</h3>
+              {section.event.body && (
+                <div class:list={['tl-body', { 'tl-body--placeholder': section.event.placeholder }]}>
+                  {paragraphs(section.event.body).map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </div>
               )}
             </article>
           </li>
-        ))}
-      </ol>
-    </section>
-  ))}
+        </ol>
+      )
+    )
+  }
 </div>
