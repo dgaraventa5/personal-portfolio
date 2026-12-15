@@ -373,8 +373,8 @@ const catVar = (tag?: TimelineTag) => {
         dotTops.push(y);
       }
 
-      // Year pills sit beside the rail; nudge vertically if a dot is within 16px.
-      const PILL_CLEAR = 16;
+      // Year pills sit beside the rail; nudge if any dot is within clear range.
+      const PILL_CLEAR = 24;
       for (const pill of yearPills) {
         const m = Number(pill.getAttribute('data-month'));
         let y = yForMonth(m, uniqueAnchors, PX, TOP_PAD);
@@ -388,10 +388,13 @@ const catVar = (tag?: TimelineTag) => {
           }
         }
         if (nearest !== null && nearestDist < PILL_CLEAR) {
-          // Prefer shifting the pill upward (away from the next month's dot).
-          const up = nearest - PILL_CLEAR;
-          const down = nearest + PILL_CLEAR;
-          y = up >= 0 ? up : down;
+          // Push pill away from the nearest dot (prefer further down the rail =
+          // older months, so it stays below Jan/Feb entry dots above).
+          if (nearest <= y) {
+            y = nearest + PILL_CLEAR;
+          } else {
+            y = nearest - PILL_CLEAR;
+          }
         }
         pill.style.top = `${y}px`;
         pill.style.transform = 'translateY(-50%)';
