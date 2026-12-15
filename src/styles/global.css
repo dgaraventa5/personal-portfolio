@@ -1771,8 +1771,8 @@ a:focus-visible .thumb::after {
 
   /* Empty scroll between entries so one shows at a time. */
   .tl-focus .tl-side {
-    margin-bottom: 50vh;
-    margin-bottom: 50svh;
+    margin-bottom: 32vh;
+    margin-bottom: 32svh;
   }
 
   .tl-focus .tl-side:last-of-type {
