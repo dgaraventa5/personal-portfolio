@@ -1275,19 +1275,22 @@ a:focus-visible .thumb::after {
     background: rgb(26 26 24 / 0.28);
   }
 
-  /* Sit beside the rail so Jan/Feb dots stay visible on the line */
+  /*
+   * Year pills sit just right of the rail (in the gutter). Dots stack above
+   * pills so Jan/Feb markers stay visible even when a pill is nearby.
+   */
   .tl-js.tl-timed .tl-year-pill {
     display: block;
     position: absolute;
-    left: calc(50% + 20px);
-    z-index: 3;
+    left: calc(50% + 10px);
+    z-index: 2;
     transform: translateY(-50%);
-    padding: 4px 8px;
+    padding: 3px 7px;
     border: 1px solid var(--rule);
     border-radius: 999px;
     background: var(--bg);
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.03em;
     line-height: 1;
@@ -1300,6 +1303,7 @@ a:focus-visible .thumb::after {
   .tl-js.tl-timed .tl-dot--rail {
     display: block;
     left: 50%;
+    z-index: 4;
     transform: translate(-50%, -50%);
   }
 
