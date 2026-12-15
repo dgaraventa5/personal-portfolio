@@ -1,12 +1,13 @@
 ---
 import {
-  getTimelineBoard,
+  getTimelineScale,
   type TimelineEvent,
   type TimelineTag,
 } from '../data/timeline';
 import { monthName, paragraphs } from '../lib/content';
 
-const board = getTimelineBoard();
+const scale = getTimelineScale();
+const firstYear = scale.years[0]?.year ?? new Date().getFullYear();
 
 const shortMonth = (month?: number) => monthName(month, 'short');
 
@@ -21,29 +22,6 @@ const formatRange = (event: TimelineEvent) => {
 };
 
 const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
-
-const rowYear = (left: TimelineEvent | null, right: TimelineEvent | null) =>
-  Math.max(left?.start.year ?? 0, right?.start.year ?? 0);
-
-const firstYear = (() => {
-  for (const row of board) {
-    if (row.kind === 'pair') {
-      const y = rowYear(row.left, row.right);
-      if (y) return y;
-    }
-  }
-  return new Date().getFullYear();
-})();
-
-/** Build rows with year-pill flags (latest start year on the row). */
-let prevYear = 0;
-const rows = board.map((row) => {
-  if (row.kind === 'group') return { ...row, year: 0, showYear: false };
-  const year = rowYear(row.left, row.right);
-  const showYear = year > 0 && year !== prevYear;
-  if (showYear) prevYear = year;
-  return { ...row, year, showYear };
-});
 
 const catVar = (tag?: TimelineTag) => {
   if (!tag) return undefined;
@@ -64,159 +42,129 @@ const catVar = (tag?: TimelineTag) => {
   </p>
 
   <div class="tl-stream">
-    <div class="tl-rail" aria-hidden="true">
-      <span class="tl-rail-track"></span>
-      <span class="tl-rail-fill" data-tl-fill></span>
-    </div>
+    <div
+      class="tl-canvas"
+      style={`--tl-h: ${scale.height}px`}
+      data-tl-canvas
+    >
+      <div class="tl-rail" aria-hidden="true" style={`height: ${scale.height}px`}>
+        <span class="tl-rail-track"></span>
+        <span class="tl-rail-fill" data-tl-fill></span>
 
-    <ol class="tl-board">
-      {
-        rows.map((row) =>
-          row.kind === 'group' ? (
-            <li class="tl-row tl-row--group" data-side="left">
-              <h2
-                class="tl-group-h tl-part"
-                id={`group-${row.name.replace(/\s+/g, '-').toLowerCase()}`}
-                style="--d: 0"
-                data-tl-group-h
-              >
-                {row.name}
-              </h2>
-              <span class="tl-rail-slot" aria-hidden="true" />
-              <span class="tl-side-spacer" aria-hidden="true" />
-            </li>
-          ) : (
-            <li
+        {
+          scale.months.map((tick) => (
+            <span
               class:list={[
-                'tl-row',
-                { 'tl-row--pair': Boolean(row.left && row.right) },
-                { 'tl-row--left-only': Boolean(row.left && !row.right) },
-                { 'tl-row--right-only': Boolean(row.right && !row.left) },
+                'tl-month-tick',
+                { 'tl-month-tick--year': tick.isJanuary },
               ]}
-              data-year={row.year || undefined}
+              style={`top: ${tick.top}px`}
+              data-month={tick.monthIndex}
+            />
+          ))
+        }
+
+        {
+          scale.years.map((mark) => (
+            <span
+              class="tl-year-pill"
+              style={`top: ${mark.top}px`}
+              data-tl-year-pill={mark.year}
+              >{mark.year}</span
             >
-              {row.left ? (
-                <article
-                  class="tl-card tl-side tl-side--left"
-                  id={row.left.id}
-                  data-tag={row.left.tag}
-                  data-year={row.left.start.year}
-                  data-side="left"
-                >
-                  <span
-                    class="tl-dot tl-dot--side"
-                    aria-hidden="true"
-                    style={`--tl-cat: ${catVar(row.left.tag)}`}
-                  />
-                  <p class="tl-meta">
-                    <span class="tl-date tnum tl-part" style="--d: 0">
-                      {formatRange(row.left)}
-                    </span>
-                    <span class="tl-type tl-part" style="--d: 1">
-                      {row.left.tag}
-                    </span>
-                  </p>
-                  <h3 class="tl-title tl-part" style="--d: 2">
-                    {row.left.title}
-                  </h3>
-                  {showOrg(row.left) && (
-                    <p class="tl-org tl-part" style="--d: 3">
-                      {row.left.org}
-                    </p>
-                  )}
-                  {row.left.body && (
-                    <div
-                      class:list={[
-                        'tl-body',
-                        'tl-part',
-                        { 'tl-body--placeholder': row.left.placeholder },
-                      ]}
-                      style="--d: 4"
-                    >
-                      {paragraphs(row.left.body).map((p) => (
-                        <p>{p}</p>
-                      ))}
-                    </div>
-                  )}
-                </article>
-              ) : (
-                <span class="tl-side-spacer" aria-hidden="true" />
-              )}
+          ))
+        }
 
-              <span class="tl-rail-slot" aria-hidden="true">
-                {row.showYear && (
-                  <span class="tl-year-pill">{row.year}</span>
-                )}
-                {row.left && row.right ? (
-                  <span
-                    class="tl-dot tl-dot--rail tl-dot--pair"
-                    data-tl-dot
-                    style={`--tl-cat-a: ${catVar(row.left.tag)}; --tl-cat-b: ${catVar(row.right.tag)}`}
-                  >
-                    <span class="tl-dot-half tl-dot-half--a" />
-                    <span class="tl-dot-half tl-dot-half--b" />
-                  </span>
-                ) : (
-                  <span
-                    class="tl-dot tl-dot--rail"
-                    data-tl-dot
-                    style={`--tl-cat: ${catVar((row.left || row.right)?.tag)}`}
-                  />
-                )}
+        {
+          scale.dots.map((dot) =>
+            dot.kind === 'pair' ? (
+              <span
+                class="tl-dot tl-dot--rail tl-dot--pair"
+                data-tl-dot
+                data-year={dot.events[0].start.year}
+                data-month={dot.monthIndex}
+                style={`top: ${dot.top}px; --tl-cat-a: ${catVar(dot.events[0].tag)}; --tl-cat-b: ${catVar(dot.events[1].tag)}`}
+              >
+                <span class="tl-dot-half tl-dot-half--a" />
+                <span class="tl-dot-half tl-dot-half--b" />
               </span>
+            ) : (
+              <span
+                class="tl-dot tl-dot--rail"
+                data-tl-dot
+                data-year={dot.events[0].start.year}
+                data-month={dot.monthIndex}
+                style={`top: ${dot.top}px; --tl-cat: ${catVar(dot.events[0].tag)}`}
+              />
+            ),
+          )
+        }
+      </div>
 
-              {row.right ? (
-                <article
-                  class="tl-card tl-side tl-side--right"
-                  id={row.right.id}
-                  data-tag={row.right.tag}
-                  data-year={row.right.start.year}
-                  data-side="right"
-                >
-                  <span
-                    class="tl-dot tl-dot--side"
-                    aria-hidden="true"
-                    style={`--tl-cat: ${catVar(row.right.tag)}`}
-                  />
-                  <p class="tl-meta">
-                    <span class="tl-date tnum tl-part" style="--d: 0">
-                      {formatRange(row.right)}
-                    </span>
-                    <span class="tl-type tl-part" style="--d: 1">
-                      {row.right.tag}
-                    </span>
-                  </p>
-                  <h3 class="tl-title tl-part" style="--d: 2">
-                    {row.right.title}
-                  </h3>
-                  {showOrg(row.right) && (
-                    <p class="tl-org tl-part" style="--d: 3">
-                      {row.right.org}
-                    </p>
-                  )}
-                  {row.right.body && (
-                    <div
-                      class:list={[
-                        'tl-body',
-                        'tl-part',
-                        { 'tl-body--placeholder': row.right.placeholder },
-                      ]}
-                      style="--d: 4"
-                    >
-                      {paragraphs(row.right.body).map((p) => (
-                        <p>{p}</p>
-                      ))}
-                    </div>
-                  )}
-                </article>
-              ) : (
-                <span class="tl-side-spacer" aria-hidden="true" />
-              )}
-            </li>
-          ),
-        )
+      {
+        scale.groups.map((g) => (
+          <h2
+            class="tl-group-h tl-part"
+            id={`group-${g.name.replace(/\s+/g, '-').toLowerCase()}`}
+            style={`--d: 0; --tl-top: ${g.top}px`}
+            data-tl-group-h
+          >
+            {g.name}
+          </h2>
+        ))
       }
-    </ol>
+
+      {
+        scale.placements.map((p) => (
+          <article
+            class:list={['tl-card', 'tl-side', `tl-side--${p.side}`]}
+            id={p.event.id}
+            data-tag={p.event.tag}
+            data-year={p.event.start.year}
+            data-month={p.monthIndex}
+            data-side={p.side}
+            data-top={p.top}
+            style={`--tl-top: ${p.top}px`}
+          >
+            <span
+              class="tl-dot tl-dot--side"
+              aria-hidden="true"
+              style={`--tl-cat: ${catVar(p.event.tag)}`}
+            />
+            <p class="tl-meta">
+              <span class="tl-date tnum tl-part" style="--d: 0">
+                {formatRange(p.event)}
+              </span>
+              <span class="tl-type tl-part" style="--d: 1">
+                {p.event.tag}
+              </span>
+            </p>
+            <h3 class="tl-title tl-part" style="--d: 2">
+              {p.event.title}
+            </h3>
+            {showOrg(p.event) && (
+              <p class="tl-org tl-part" style="--d: 3">
+                {p.event.org}
+              </p>
+            )}
+            {p.event.body && (
+              <div
+                class:list={[
+                  'tl-body',
+                  'tl-part',
+                  { 'tl-body--placeholder': p.event.placeholder },
+                ]}
+                style="--d: 4"
+              >
+                {paragraphs(p.event.body).map((para) => (
+                  <p>{para}</p>
+                ))}
+              </div>
+            )}
+          </article>
+        ))
+      }
+    </div>
   </div>
 </div>
 
@@ -228,13 +176,14 @@ const catVar = (tag?: TimelineTag) => {
     const fill = root.querySelector('[data-tl-fill]');
     const mobileYear = root.querySelector('[data-tl-year-mobile]');
     const events = Array.from(root.querySelectorAll('.tl-side[data-tag]'));
-    const rows = Array.from(root.querySelectorAll('.tl-row[data-year]'));
     const railDots = Array.from(root.querySelectorAll('[data-tl-dot]'));
     const groupHeads = Array.from(root.querySelectorAll('[data-tl-group-h]'));
     if (!fill || events.length === 0) return;
 
     const setMobileYear = (year) => {
-      if (mobileYear && mobileYear.textContent !== year) mobileYear.textContent = year;
+      if (mobileYear && mobileYear.textContent !== year) {
+        mobileYear.textContent = year;
+      }
     };
 
     const staticMotion = reduceMotion();
@@ -251,11 +200,12 @@ const catVar = (tag?: TimelineTag) => {
 
     const measure = () => {
       const compact = isCompact();
+      const stream = root.querySelector('.tl-stream');
+      const canvas = root.querySelector('[data-tl-canvas]');
       const firstDot = compact
         ? events[0].querySelector('.tl-dot--side')
-        : root.querySelector('.tl-dot--rail');
+        : railDots[0];
       const lastEvent = events[events.length - 1];
-      const stream = root.querySelector('.tl-stream');
       if (!firstDot || !stream || !lastEvent) return;
 
       const streamRect = stream.getBoundingClientRect();
@@ -270,9 +220,15 @@ const catVar = (tag?: TimelineTag) => {
 
       const streamTopDoc = streamRect.top + scrollY;
       const rail = root.querySelector('.tl-rail');
-      if (rail) {
+      if (rail && compact) {
         rail.style.top = `${topDoc - streamTopDoc}px`;
         rail.style.height = `${railHeight}px`;
+      } else if (rail && canvas) {
+        rail.style.top = '0px';
+        rail.style.height = `${canvas.offsetHeight}px`;
+        const canvasTop = canvas.getBoundingClientRect().top + scrollY;
+        railTop = canvasTop;
+        railHeight = Math.max(1, canvas.offsetHeight);
       }
 
       if (compact) {
@@ -280,32 +236,32 @@ const catVar = (tag?: TimelineTag) => {
           const dot = side.querySelector('.tl-dot--side');
           const rect = (dot || side).getBoundingClientRect();
           return {
-            row: side.closest('.tl-row'),
             sides: [side],
-            dot,
+            dots: dot ? [dot] : [],
             top: rect.top + scrollY + rect.height / 2,
             year: side.dataset.year || '',
           };
         });
       } else {
-        metrics = rows.map((row) => {
-          const dot = row.querySelector('[data-tl-dot]');
-          const sides = Array.from(row.querySelectorAll('.tl-side[data-tag]'));
-          const rect = (dot || row).getBoundingClientRect();
+        metrics = railDots.map((dot) => {
+          const rect = dot.getBoundingClientRect();
+          const month = dot.getAttribute('data-month') || '';
+          const sides = events.filter(
+            (side) => side.getAttribute('data-month') === month,
+          );
           return {
-            row,
             sides,
-            dot,
+            dots: [dot],
             top: rect.top + scrollY + rect.height / 2,
-            year: row.dataset.year || sides[0]?.dataset.year || '',
+            year: dot.dataset.year || '',
           };
         });
       }
     };
 
-    const lightRow = (node) => {
-      if (node.dot && !node.dot.classList.contains('is-lit')) {
-        node.dot.classList.add('is-lit');
+    const lightNode = (node) => {
+      for (const dot of node.dots) {
+        if (!dot.classList.contains('is-lit')) dot.classList.add('is-lit');
       }
       for (const side of node.sides) {
         if (!side.classList.contains('is-lit')) side.classList.add('is-lit');
@@ -329,10 +285,10 @@ const catVar = (tag?: TimelineTag) => {
       let currentYear = metrics[0]?.year || mobileYear?.textContent || '';
       for (const node of metrics) {
         if (node.top <= tip) {
-          lightRow(node);
+          lightNode(node);
           currentYear = node.year || currentYear;
         } else if (staticMotion || root.classList.contains('tl-static')) {
-          lightRow(node);
+          lightNode(node);
         }
       }
       setMobileYear(currentYear);

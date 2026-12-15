@@ -240,12 +240,327 @@ const endKey = (e: TimelineEvent) => {
 export const timelineSide = (e: TimelineEvent): 'left' | 'right' =>
   e.tag === 'Work' ? 'left' : 'right';
 
-/** Right-side event can share a row with a Work role when dates line up. */
-const canPair = (left: TimelineEvent, right: TimelineEvent) => {
-  const rs = startKey(right);
-  return rs >= startKey(left) - 3 && rs <= endKey(left);
+export const eventMonthIndex = startKey;
+
+/** Desktop time scale: px per month, with clamped gaps so the page stays readable. */
+export const TL_PX_PER_MONTH = 14;
+/** Minimum vertical gap between consecutive event anchors (opposite sides). */
+export const TL_MIN_GAP = 100;
+/** Stronger floor when two consecutive events sit on the same side (bodies need room). */
+export const TL_MIN_GAP_SAME_SIDE = 200;
+/** Cap on visual gap for long empty stretches (compress rather than drift). */
+export const TL_MAX_GAP = 200;
+/** Space above the newest event for the first year pill / group label. */
+export const TL_TOP_PAD = 52;
+/** Space below the oldest event. */
+export const TL_BOTTOM_PAD = 64;
+
+export type TimelinePlacement = {
+  event: TimelineEvent;
+  side: 'left' | 'right';
+  monthIndex: number;
+  /** Pixel offset from the top of the timed canvas to the date line / dot. */
+  top: number;
+  /** Unclamped ideal top on a pure px-per-month scale (for debugging). */
+  idealTop: number;
+  minGapAdjusted: boolean;
 };
 
+export type TimelineRailDot = {
+  top: number;
+  monthIndex: number;
+  kind: 'single' | 'pair';
+  events: TimelineEvent[];
+};
+
+export type TimelineYearMark = {
+  year: number;
+  /** January of this year on the piecewise scale. */
+  top: number;
+  monthIndex: number;
+};
+
+export type TimelineMonthTick = {
+  year: number;
+  month: number;
+  monthIndex: number;
+  top: number;
+  isJanuary: boolean;
+};
+
+export type TimelineGroupMark = {
+  name: string;
+  top: number;
+};
+
+export type TimelineMinGapAdjustment = {
+  earlier: TimelineEvent;
+  later: TimelineEvent;
+  monthsApart: number;
+  idealGap: number;
+  usedGap: number;
+};
+
+export type TimelineScale = {
+  height: number;
+  placements: TimelinePlacement[];
+  dots: TimelineRailDot[];
+  years: TimelineYearMark[];
+  months: TimelineMonthTick[];
+  groups: TimelineGroupMark[];
+  minGapAdjustments: TimelineMinGapAdjustment[];
+  /** Map a month index onto the piecewise Y scale. */
+  yForMonth: (monthIndex: number) => number;
+};
+
+/** Rough card height so same-side entries do not sit on top of each other. */
+const estimateCardSpan = (event: TimelineEvent) => {
+  let h = 88; // date line + title
+  if (event.org && !event.group) h += 22;
+  if (event.body) {
+    const chars = event.body.length;
+    // ~0.22px/char approximates wrapped ~34em column at body size
+    h += Math.min(420, 48 + Math.ceil(chars * 0.22));
+  }
+  return h;
+};
+
+const minGapBetween = (earlier: TimelineEvent, later: TimelineEvent) => {
+  if (timelineSide(earlier) !== timelineSide(later)) return TL_MIN_GAP;
+  return Math.max(TL_MIN_GAP_SAME_SIDE, estimateCardSpan(earlier) + 24);
+};
+
+const clampGap = (monthsApart: number, minGap: number) => {
+  const ideal = monthsApart * TL_PX_PER_MONTH;
+  if (monthsApart <= 0) {
+    return { ideal: 0, gap: 0 };
+  }
+  // Compress long empty stretches, but never below the content floor.
+  const maxGap = Math.max(TL_MAX_GAP, minGap);
+  return {
+    ideal,
+    gap: Math.min(Math.max(ideal, minGap), maxGap),
+  };
+};
+
+/**
+ * Piecewise Y from month index using event anchors (newest at top).
+ * Months between anchors interpolate so each event stays in its own month band.
+ */
+const buildMonthMapper = (anchors: Array<{ monthIndex: number; top: number }>) => {
+  const sorted = [...anchors].sort((a, b) => b.monthIndex - a.monthIndex);
+  return (monthIndex: number) => {
+    if (sorted.length === 0) return TL_TOP_PAD;
+    if (monthIndex >= sorted[0].monthIndex) {
+      const extra = (monthIndex - sorted[0].monthIndex) * TL_PX_PER_MONTH;
+      return sorted[0].top - extra;
+    }
+    const last = sorted[sorted.length - 1];
+    if (monthIndex <= last.monthIndex) {
+      const extra = (last.monthIndex - monthIndex) * TL_PX_PER_MONTH;
+      return last.top + extra;
+    }
+    for (let i = 0; i < sorted.length - 1; i += 1) {
+      const a = sorted[i];
+      const b = sorted[i + 1];
+      if (monthIndex <= a.monthIndex && monthIndex >= b.monthIndex) {
+        const span = a.monthIndex - b.monthIndex;
+        if (span === 0) return a.top;
+        const t = (a.monthIndex - monthIndex) / span;
+        return a.top + t * (b.top - a.top);
+      }
+    }
+    return last.top;
+  };
+};
+
+/**
+ * Time-accurate desktop layout: dots/entries on a clamped month scale.
+ * Long empty stretches compress (MAX_GAP); nearby dates expand to MIN_GAP
+ * without accumulating drift into later positions.
+ */
+export const getTimelineScale = (): TimelineScale => {
+  const sorted = [...allTimelineEvents].sort((a, b) => {
+    const d = startKey(b) - startKey(a);
+    if (d !== 0) return d;
+    return a.id.localeCompare(b.id);
+  });
+
+  const minGapAdjustments: TimelineMinGapAdjustment[] = [];
+  const tops: number[] = [];
+  const lastTopOnSide: { left: number; right: number } = {
+    left: -Infinity,
+    right: -Infinity,
+  };
+  const lastEventOnSide: {
+    left: TimelineEvent | null;
+    right: TimelineEvent | null;
+  } = { left: null, right: null };
+
+  for (let i = 0; i < sorted.length; i += 1) {
+    const event = sorted[i];
+    const side = timelineSide(event);
+
+    if (i === 0) {
+      tops.push(TL_TOP_PAD);
+      lastTopOnSide[side] = TL_TOP_PAD;
+      lastEventOnSide[side] = event;
+      continue;
+    }
+
+    const earlier = sorted[i - 1];
+    const monthsApart = startKey(earlier) - startKey(event);
+    const minGap = minGapBetween(earlier, event);
+    const { ideal, gap } = clampGap(Math.max(0, monthsApart), minGap);
+    let y = tops[i - 1] + gap;
+
+    // Same-side content floor: keep bodies from stacking on the next card.
+    const prevSame = lastEventOnSide[side];
+    if (prevSame) {
+      const floor = lastTopOnSide[side] + estimateCardSpan(prevSame) + 24;
+      if (y < floor) y = floor;
+    }
+
+    const usedGap = y - tops[i - 1];
+    tops.push(y);
+    lastTopOnSide[side] = y;
+    lastEventOnSide[side] = event;
+
+    if (usedGap > ideal + 0.5) {
+      minGapAdjustments.push({
+        earlier,
+        later: event,
+        monthsApart,
+        idealGap: ideal,
+        usedGap,
+      });
+    }
+  }
+
+  const height = (tops[tops.length - 1] ?? TL_TOP_PAD) + TL_BOTTOM_PAD;
+
+  const placements: TimelinePlacement[] = sorted.map((event, i) => {
+    const monthIndex = startKey(event);
+    const top = tops[i];
+    const idealTop =
+      TL_TOP_PAD +
+      (startKey(sorted[0]) - monthIndex) * TL_PX_PER_MONTH;
+    return {
+      event,
+      side: timelineSide(event),
+      monthIndex,
+      top,
+      idealTop,
+      minGapAdjusted: minGapAdjustments.some(
+        (a) => a.later.id === event.id || a.earlier.id === event.id,
+      ),
+    };
+  });
+
+  const anchors = placements.map((p) => ({
+    monthIndex: p.monthIndex,
+    top: p.top,
+  }));
+  const yForMonth = buildMonthMapper(anchors);
+
+  // Dots: one per month; two-tone only when opposite sides share a month.
+  const byMonth = new Map<number, TimelinePlacement[]>();
+  for (const p of placements) {
+    const list = byMonth.get(p.monthIndex) ?? [];
+    list.push(p);
+    byMonth.set(p.monthIndex, list);
+  }
+
+  const dots: TimelineRailDot[] = [];
+  for (const [monthIndex, group] of [...byMonth.entries()].sort(
+    (a, b) => b[0] - a[0],
+  )) {
+    const left = group.filter((g) => g.side === 'left');
+    const right = group.filter((g) => g.side === 'right');
+    if (left.length && right.length) {
+      dots.push({
+        top: group[0].top,
+        monthIndex,
+        kind: 'pair',
+        events: [left[0].event, right[0].event],
+      });
+      for (const extra of [...left.slice(1), ...right.slice(1)]) {
+        dots.push({
+          top: extra.top,
+          monthIndex,
+          kind: 'single',
+          events: [extra.event],
+        });
+      }
+    } else {
+      for (const g of group) {
+        dots.push({
+          top: g.top,
+          monthIndex,
+          kind: 'single',
+          events: [g.event],
+        });
+      }
+    }
+  }
+
+  const newest = startKey(sorted[0]);
+  const oldest = startKey(sorted[sorted.length - 1]);
+  const startYear = Math.floor((oldest - 1) / 12);
+  const endYear = Math.floor((newest - 1) / 12);
+
+  const years: TimelineYearMark[] = [];
+  for (let year = endYear; year >= startYear; year -= 1) {
+    const monthIndex = year * 12 + 1; // January
+    if (monthIndex > newest + 1 || monthIndex < oldest - 1) continue;
+    years.push({ year, monthIndex, top: yForMonth(monthIndex) });
+  }
+
+  const months: TimelineMonthTick[] = [];
+  for (let m = newest; m >= oldest; m -= 1) {
+    const month = ((m - 1) % 12) + 1;
+    const year = Math.floor((m - 1) / 12);
+    months.push({
+      year,
+      month,
+      monthIndex: m,
+      top: yForMonth(m),
+      isJanuary: month === 1,
+    });
+  }
+
+  const groups: TimelineGroupMark[] = [];
+  const seen = new Set<string>();
+  for (const p of placements) {
+    if (!p.event.group || seen.has(p.event.group)) continue;
+    seen.add(p.event.group);
+    groups.push({
+      name: p.event.group,
+      top: Math.max(0, p.top - 28),
+    });
+  }
+
+  return {
+    height,
+    placements,
+    dots,
+    years,
+    months,
+    groups,
+    minGapAdjustments,
+    yForMonth,
+  };
+};
+
+/** Mobile / list order: newest first. */
+export const getTimelineChronological = (): TimelineEvent[] =>
+  [...allTimelineEvents].sort((a, b) => {
+    const d = startKey(b) - startKey(a);
+    if (d !== 0) return d;
+    return a.id.localeCompare(b.id);
+  });
+
+/** @deprecated Prefer getTimelineScale(); kept for any residual board consumers. */
 export type TimelineBoardRow =
   | { kind: 'group'; name: string }
   | {
@@ -254,61 +569,41 @@ export type TimelineBoardRow =
       right: TimelineEvent | null;
     };
 
-/**
- * Desktop board rows: Work on the left, other tags on the right.
- * Contemporaneous Life/Education/Project entries share a row with Work when dates overlap.
- */
 export const getTimelineBoard = (): TimelineBoardRow[] => {
-  const work = allTimelineEvents
-    .filter((e) => timelineSide(e) === 'left')
-    .sort((a, b) => startKey(b) - startKey(a));
-  const other = allTimelineEvents
-    .filter((e) => timelineSide(e) === 'right')
-    .sort((a, b) => startKey(b) - startKey(a));
-
-  const rows: Array<{ left: TimelineEvent; right: TimelineEvent | null }> = work.map(
-    (left) => ({ left, right: null }),
-  );
-  const placed = new Set<string>();
-
-  for (const right of other) {
-    const match = rows.find((row) => !row.right && canPair(row.left, right));
-    if (match) {
-      match.right = right;
-      placed.add(right.id);
-    }
-  }
-
+  const scale = getTimelineScale();
   const board: TimelineBoardRow[] = [];
   const seenGroups = new Set<string>();
-  let workIdx = 0;
-  let otherIdx = 0;
-  const unpaired = other.filter((e) => !placed.has(e.id));
+  const used = new Set<string>();
 
-  while (workIdx < rows.length || otherIdx < unpaired.length) {
-    const nextWork = rows[workIdx];
-    const nextOther = unpaired[otherIdx];
-    const takeOther =
-      nextOther &&
-      (!nextWork || startKey(nextOther) > startKey(nextWork.left));
+  for (const p of scale.placements) {
+    if (used.has(p.event.id)) continue;
+    if (p.event.group && !seenGroups.has(p.event.group)) {
+      seenGroups.add(p.event.group);
+      board.push({ kind: 'group', name: p.event.group });
+    }
 
-    if (takeOther && nextOther) {
-      board.push({ kind: 'pair', left: null, right: nextOther });
-      otherIdx += 1;
+    const pairDot = scale.dots.find(
+      (d) =>
+        d.kind === 'pair' &&
+        d.monthIndex === p.monthIndex &&
+        d.events.some((e) => e.id === p.event.id),
+    );
+    if (pairDot) {
+      const left = pairDot.events.find((e) => timelineSide(e) === 'left') ?? null;
+      const right =
+        pairDot.events.find((e) => timelineSide(e) === 'right') ?? null;
+      if (left) used.add(left.id);
+      if (right) used.add(right.id);
+      board.push({ kind: 'pair', left, right });
       continue;
     }
 
-    if (nextWork) {
-      if (nextWork.left.group && !seenGroups.has(nextWork.left.group)) {
-        seenGroups.add(nextWork.left.group);
-        board.push({ kind: 'group', name: nextWork.left.group });
-      }
-      board.push({ kind: 'pair', left: nextWork.left, right: nextWork.right });
-      workIdx += 1;
-      continue;
-    }
-
-    break;
+    used.add(p.event.id);
+    board.push({
+      kind: 'pair',
+      left: p.side === 'left' ? p.event : null,
+      right: p.side === 'right' ? p.event : null,
+    });
   }
 
   return board;
