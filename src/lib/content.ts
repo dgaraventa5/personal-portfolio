@@ -58,10 +58,9 @@ export const roles = careerEvents.map((e, i) => {
   const end = endLabel(e);
   const startYear = e.start.year;
   const endYear = e.end === 'present' ? undefined : e.end?.year;
-  const title = e.title.replace(new RegExp(` at ${e.org!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '');
   return {
     id: e.id,
-    title,
+    title: e.title,
     org: e.org!,
     years:
       endYear === undefined

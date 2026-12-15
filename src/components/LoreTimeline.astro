@@ -15,6 +15,9 @@ const formatRange = (event: TimelineEvent) => {
   if (!event.end) return start;
   return `${start} to ${formatDate(event.end)}`;
 };
+
+/** Show company under the title for Work entries outside a named group. */
+const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
 ---
 
 <div class="lore">
@@ -73,6 +76,7 @@ const formatRange = (event: TimelineEvent) => {
                 <span class="tl-type">{section.event.tag}</span>
               </p>
               <h3 class="tl-title">{section.event.title}</h3>
+              {showOrg(section.event) && <p class="tl-org">{section.event.org}</p>}
               {section.event.body && (
                 <div class:list={['tl-body', { 'tl-body--placeholder': section.event.placeholder }]}>
                   {paragraphs(section.event.body).map((p) => (

@@ -1152,6 +1152,12 @@ a:focus-visible .thumb::after {
   text-wrap: balance;
 }
 
+.tl-org {
+  margin-top: 4px;
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
 .tl-body {
   margin-top: 14px;
   max-width: 36em;

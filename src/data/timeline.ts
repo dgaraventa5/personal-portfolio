@@ -74,7 +74,7 @@ export const allTimelineEvents: TimelineEvent[] = [
   },
   {
     id: '2022-dapper-team-lead',
-    title: 'Marketing Team Lead at Dapper Labs',
+    title: 'Marketing Team Lead',
     org: 'Dapper Labs',
     start: { year: 2022, month: 11 },
     end: { year: 2023, month: 6 },
@@ -83,7 +83,7 @@ export const allTimelineEvents: TimelineEvent[] = [
   },
   {
     id: '2022-dapper-pmm',
-    title: 'Product Marketing Lead, Acquisition at Dapper Labs',
+    title: 'Product Marketing Lead, Acquisition',
     org: 'Dapper Labs',
     start: { year: 2022, month: 2 },
     end: { year: 2022, month: 10 },
@@ -92,7 +92,7 @@ export const allTimelineEvents: TimelineEvent[] = [
   },
   {
     id: '2020-ea-senior-ua',
-    title: 'Senior User Acquisition Manager at Electronic Arts',
+    title: 'Senior User Acquisition Manager',
     org: 'Electronic Arts',
     start: { year: 2020, month: 4 },
     end: { year: 2022, month: 1 },
@@ -109,7 +109,7 @@ export const allTimelineEvents: TimelineEvent[] = [
   },
   {
     id: '2019-ea-media',
-    title: 'Performance Media Lead at Electronic Arts',
+    title: 'Performance Media Lead',
     org: 'Electronic Arts',
     start: { year: 2019, month: 1 },
     end: { year: 2020, month: 4 },
@@ -126,7 +126,7 @@ export const allTimelineEvents: TimelineEvent[] = [
   },
   {
     id: '2018-fetch',
-    title: 'User Acquisition Manager at Fetch',
+    title: 'User Acquisition Manager',
     org: 'Fetch',
     start: { year: 2018, month: 1 },
     end: { year: 2018, month: 12 },
@@ -135,7 +135,7 @@ export const allTimelineEvents: TimelineEvent[] = [
   },
   {
     id: '2017-merkle',
-    title: 'Media Planner & Buyer at Merkle',
+    title: 'Media Planner & Buyer',
     org: 'Merkle',
     start: { year: 2017, month: 1 },
     end: { year: 2018, month: 1 },
@@ -152,7 +152,7 @@ export const allTimelineEvents: TimelineEvent[] = [
   },
   {
     id: '2015-cisco',
-    title: 'Operations Analyst at Cisco',
+    title: 'Operations Analyst',
     org: 'Cisco',
     start: { year: 2015, month: 1 },
     end: { year: 2016, month: 5 },
@@ -177,7 +177,7 @@ export const allTimelineEvents: TimelineEvent[] = [
   },
   {
     id: '2013-plantronics',
-    title: 'Product Management Intern at Plantronics',
+    title: 'Product Management Intern',
     org: 'Plantronics',
     start: { year: 2013, month: 6 },
     end: { year: 2013, month: 8 },
