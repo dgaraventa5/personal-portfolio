@@ -1050,13 +1050,84 @@ a:focus-visible .thumb::after {
   color: var(--accent);
 }
 
-/* Timeline: the original vertical timeline (year, rail, one node per event), set in the site system */
+/* Timeline: vertical rail, sticky year, scroll-drawn progress */
 
 .lore {
-  grid-column: 3 / span 8;
+  grid-column: 2 / span 10;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 4.5rem) minmax(0, 1fr);
+  column-gap: clamp(16px, 2.5vw, 28px);
   overflow-x: clip;
   padding-block: clamp(40px, 4vw, 56px) clamp(64px, 7vw, 112px);
   border-top: 1px solid var(--rule);
+}
+
+.tl-year {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 28vh;
+  align-self: start;
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--steel-soft);
+  pointer-events: none;
+  user-select: none;
+  visibility: hidden;
+}
+
+.tl-js .tl-year {
+  visibility: visible;
+}
+
+.tl-year-val {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-stream {
+  grid-column: 2;
+  position: relative;
+  min-width: 0;
+}
+
+.tl-rail {
+  display: none;
+  position: absolute;
+  left: 5px;
+  width: 1px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tl-js .tl-rail {
+  display: block;
+}
+
+.tl-rail-track,
+.tl-rail-fill {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+}
+
+.tl-rail-track {
+  background: var(--rule);
+}
+
+.tl-rail-fill {
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.tl-static .tl-rail-fill {
+  transform: scaleY(1);
 }
 
 .tl-group + .tl-group,
@@ -1093,6 +1164,7 @@ a:focus-visible .thumb::after {
   padding-bottom: 0;
 }
 
+/* Static (no-JS) segmented rail */
 .tl-event::before {
   content: '';
   position: absolute;
@@ -1103,19 +1175,34 @@ a:focus-visible .thumb::after {
   background: var(--rule);
 }
 
+.tl-js .tl-event::before {
+  display: none;
+}
+
 .tl-dot {
   position: absolute;
   left: 0;
   top: -6px;
+  z-index: 1;
   width: 11px;
   height: 11px;
   border-radius: 50%;
   border: 1.5px solid var(--rule-strong);
   background: var(--bg);
-  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
 .tl-event[data-tag='Work'] .tl-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Enhanced: dots start quiet, light when the fill reaches them */
+.tl-js .tl-dot {
+  background: var(--bg);
+  border-color: var(--rule-strong);
+}
+
+.tl-js .tl-event.is-lit .tl-dot {
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -1173,7 +1260,37 @@ a:focus-visible .thumb::after {
   color: var(--muted);
 }
 
+/* Progressive reveal: only after JS opts in, and only if motion is OK.
+   Without .tl-js, content stays fully visible (no-JS / crawlers). */
 @media (prefers-reduced-motion: no-preference) {
+  .tl-js .tl-dot {
+    transition:
+      transform 0.25s var(--ease),
+      background-color 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+  }
+
+  .tl-js .tl-part {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition:
+      opacity 0.55s var(--ease),
+      transform 0.55s var(--ease);
+    transition-delay: calc(var(--d, 0) * 55ms);
+  }
+
+  .tl-js .is-in.tl-part,
+  .tl-js .is-in .tl-part {
+    opacity: 1;
+    transform: none;
+  }
+
+  .tl-js.tl-static .tl-part {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .reveal [data-reveal] {
     transition:
       opacity 0.6s var(--ease),
@@ -1306,7 +1423,8 @@ a:focus-visible .thumb::after {
     grid-column: 5 / -1;
   }
   .lore {
-    grid-column: 2 / span 10;
+    grid-column: 1 / -1;
+    padding-inline: 0;
   }
   .hero {
     grid-column: 2 / 12;
@@ -1436,6 +1554,23 @@ a:focus-visible .thumb::after {
   }
   .lore {
     grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  .tl-year {
+    grid-column: 1;
+    grid-row: auto;
+    top: 12px;
+    z-index: 2;
+    margin: 0 0 10px;
+    padding: 6px 0 8px;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+    color: var(--muted);
+    background: var(--bg);
+  }
+  .tl-stream {
+    grid-column: 1;
   }
   .tl-group-h {
     margin-bottom: 14px;
