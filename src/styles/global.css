@@ -1050,7 +1050,7 @@ a:focus-visible .thumb::after {
   color: var(--accent);
 }
 
-/* Timeline: time-scaled center rail; Work left / Life-Education-Project right */
+/* Timeline: time-scaled center rail; sides alternate by chronology */
 
 .lore {
   --tl-gutter: 28px;

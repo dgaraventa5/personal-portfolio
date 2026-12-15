@@ -236,7 +236,14 @@ const endKey = (e: TimelineEvent) => {
   return e.end.year * 12 + (e.end.month ?? 6);
 };
 
-/** Work sits left of the rail; Life / Education / Project sit right. */
+/**
+ * Desktop side from chronological index (newest first): even → left, odd → right.
+ * Category no longer determines side; alternation packs the rail and cuts whitespace.
+ */
+export const timelineSideFromIndex = (index: number): 'left' | 'right' =>
+  index % 2 === 0 ? 'left' : 'right';
+
+/** @deprecated Prefer timelineSideFromIndex; kept for any residual callers. */
 export const timelineSide = (e: TimelineEvent): 'left' | 'right' =>
   e.tag === 'Work' ? 'left' : 'right';
 
@@ -248,7 +255,7 @@ export const eventMonthIndex = startKey;
  */
 export const TL_PX_PER_MONTH = 14;
 /** Cap on visual gap for long empty stretches between consecutive events. */
-export const TL_MAX_GAP = 200;
+export const TL_MAX_GAP = 120;
 /** Padding below a card before the next same-side card may start. */
 export const TL_CARD_PAD = 28;
 export const TL_TOP_PAD = 52;
@@ -305,9 +312,9 @@ export const getTimelineScale = (): TimelineScale => {
     return a.id.localeCompare(b.id);
   });
 
-  const placements: TimelinePlacement[] = sorted.map((event) => ({
+  const placements: TimelinePlacement[] = sorted.map((event, index) => ({
     event,
-    side: timelineSide(event),
+    side: timelineSideFromIndex(index),
     monthIndex: startKey(event),
   }));
 
@@ -428,9 +435,18 @@ export const getTimelineBoard = (): TimelineBoardRow[] => {
         d.events.some((e) => e.id === p.event.id),
     );
     if (pairDot) {
-      const left = pairDot.events.find((e) => timelineSide(e) === 'left') ?? null;
+      const left =
+        pairDot.events.find((e) =>
+          scale.placements.some(
+            (x) => x.event.id === e.id && x.side === 'left',
+          ),
+        ) ?? null;
       const right =
-        pairDot.events.find((e) => timelineSide(e) === 'right') ?? null;
+        pairDot.events.find((e) =>
+          scale.placements.some(
+            (x) => x.event.id === e.id && x.side === 'right',
+          ),
+        ) ?? null;
       if (left) used.add(left.id);
       if (right) used.add(right.id);
       board.push({ kind: 'pair', left, right });
