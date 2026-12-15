@@ -273,30 +273,33 @@ export type TimelineRailDot = {
   events: TimelineEvent[];
 };
 
+/**
+ * Year label on the rail. Sits on the Dec/Jan boundary above the year it
+ * names (newest at top), so the entries below a pill belong to that year.
+ */
 export type TimelineYearMark = {
   year: number;
+  /** Fractional month index of the boundary between this year and the next. */
   monthIndex: number;
 };
 
-export type TimelineMonthTick = {
+/** One tick per year boundary between the newest and oldest entries. */
+export type TimelineYearTick = {
   year: number;
-  month: number;
   monthIndex: number;
-  isJanuary: boolean;
 };
 
-export type TimelineGroupMark = {
-  name: string;
-  /** Id of the first (newest) event in the group. */
-  anchorId: string;
+export type TimelineTagCount = {
+  tag: TimelineTag;
+  count: number;
 };
 
 export type TimelineScale = {
   placements: TimelinePlacement[];
   dots: TimelineRailDot[];
   years: TimelineYearMark[];
-  months: TimelineMonthTick[];
-  groups: TimelineGroupMark[];
+  ticks: TimelineYearTick[];
+  tags: TimelineTagCount[];
   newestMonth: number;
   oldestMonth: number;
 };
@@ -357,42 +360,39 @@ export const getTimelineScale = (): TimelineScale => {
 
   const newestMonth = startKey(sorted[0]);
   const oldestMonth = startKey(sorted[sorted.length - 1]);
-  const startYear = Math.floor((oldestMonth - 1) / 12);
-  const endYear = Math.floor((newestMonth - 1) / 12);
+  const yearOf = (monthIndex: number) => Math.floor((monthIndex - 1) / 12);
+  /** Boundary between December of `year` and January of the next. */
+  const boundaryAbove = (year: number) => (year + 1) * 12 + 0.5;
 
-  const years: TimelineYearMark[] = [];
-  for (let year = endYear; year >= startYear; year -= 1) {
-    const monthIndex = year * 12 + 1;
-    if (monthIndex > newestMonth + 1 || monthIndex < oldestMonth - 1) continue;
-    years.push({ year, monthIndex });
+  // Pills only for years in which something starts.
+  const entryYears = [...new Set(sorted.map((e) => e.start.year))].sort(
+    (a, b) => b - a,
+  );
+  const years: TimelineYearMark[] = entryYears.map((year) => ({
+    year,
+    monthIndex: boundaryAbove(year),
+  }));
+
+  // A tick at every year boundary inside the range keeps skipped years visible.
+  const ticks: TimelineYearTick[] = [];
+  for (let year = yearOf(newestMonth) - 1; year >= yearOf(oldestMonth); year -= 1) {
+    ticks.push({ year, monthIndex: boundaryAbove(year) });
   }
 
-  const months: TimelineMonthTick[] = [];
-  for (let m = newestMonth; m >= oldestMonth; m -= 1) {
-    const month = ((m - 1) % 12) + 1;
-    const year = Math.floor((m - 1) / 12);
-    months.push({
-      year,
-      month,
-      monthIndex: m,
-      isJanuary: month === 1,
-    });
-  }
-
-  const groups: TimelineGroupMark[] = [];
-  const seen = new Set<string>();
-  for (const p of placements) {
-    if (!p.event.group || seen.has(p.event.group)) continue;
-    seen.add(p.event.group);
-    groups.push({ name: p.event.group, anchorId: p.event.id });
-  }
+  const tagOrder: TimelineTag[] = ['Work', 'Education', 'Project', 'Life'];
+  const tags: TimelineTagCount[] = tagOrder
+    .map((tag) => ({
+      tag,
+      count: sorted.filter((e) => e.tag === tag).length,
+    }))
+    .filter((t) => t.count > 0);
 
   return {
     placements,
     dots,
     years,
-    months,
-    groups,
+    ticks,
+    tags,
     newestMonth,
     oldestMonth,
   };

@@ -1095,13 +1095,13 @@ a:focus-visible .thumb::after {
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding-left: 28px;
+  padding-left: 31px;
   min-height: 0;
 }
 
 .tl-rail {
   position: absolute;
-  left: 5px;
+  left: 8px;
   top: 0;
   bottom: 0;
   width: 1px;
@@ -1137,30 +1137,65 @@ a:focus-visible .thumb::after {
   transform: scaleY(1);
 }
 
-/* Timed-only chrome (month ticks, year pills, center dots) */
-.tl-month-tick,
+/* Type filter: the legend for the dot colors, and a way to follow one thread. */
+.tl-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0 0 clamp(28px, 3vw, 40px);
+}
+
+.tl-filter[hidden] {
+  display: none;
+}
+
+.tl-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: var(--t-small);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tl-filter-btn:hover,
+.tl-filter-btn[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.tl-filter-btn[aria-pressed='true'] {
+  border-bottom-color: var(--ink);
+}
+
+.tl-filter-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tl-cat);
+}
+
+.tl-filter-n {
+  font-size: var(--t-meta);
+  color: var(--muted);
+}
+
+/* Timed-only chrome (year ticks, year pills, center dots) */
+.tl-year-tick,
 .tl-year-pill,
 .tl-dot--rail {
   display: none;
 }
 
-.tl-group-h {
-  position: relative;
-  margin: 20px 0 8px;
-  padding: 0;
-  font-size: var(--t-small);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--muted);
-  z-index: 1;
-}
-
 .tl-side {
   position: relative;
   min-width: 0;
-  scroll-margin-top: 24px;
+  /* A linked entry lands with its dot just above the rail tip (52vh). */
+  scroll-margin-top: calc(52vh - 36px);
   z-index: 1;
   padding: 16px 0 32px;
   border-top: 1px solid var(--rule);
@@ -1257,22 +1292,16 @@ a:focus-visible .thumb::after {
     margin-left: -0.5px;
   }
 
-  .tl-js.tl-timed .tl-month-tick {
+  .tl-js.tl-timed .tl-year-tick {
     display: block;
     position: absolute;
     left: 50%;
-    width: 5px;
+    width: 9px;
     height: 1px;
-    margin-left: -2.5px;
-    background: rgb(26 26 24 / 0.16);
+    margin-left: -4.5px;
+    background: var(--rule-strong);
     transform: translateY(-0.5px);
     z-index: 1;
-  }
-
-  .tl-js.tl-timed .tl-month-tick--year {
-    width: 9px;
-    margin-left: -4.5px;
-    background: rgb(26 26 24 / 0.28);
   }
 
   /* Centered on the rail; JS nudges vertically to clear nearby dots */
@@ -1302,7 +1331,22 @@ a:focus-visible .thumb::after {
     left: 50%;
     z-index: 4;
     transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: pointer;
   }
+
+  /* Larger hit area than the 11px dot. */
+  .tl-js.tl-timed .tl-dot--rail::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+  }
+
+  .tl-js.tl-timed .tl-dot--rail.is-current {
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+
 
   .tl-js.tl-timed .tl-dot--rail:not(.tl-dot--pair) {
     border-color: var(--tl-cat, var(--rule-strong));
@@ -1342,24 +1386,44 @@ a:focus-visible .thumb::after {
     background: var(--tl-cat-b, var(--accent));
   }
 
+  /* The current dot is always filled, even before the rail tip reaches it. */
+  .tl-js.tl-timed .tl-dot--rail.is-current:not(.tl-dot--pair) {
+    background: var(--tl-cat, var(--accent));
+    border-color: var(--tl-cat, var(--accent));
+  }
+
+  .tl-js.tl-timed .tl-dot--pair.is-current {
+    border-color: transparent;
+  }
+
+  .tl-js.tl-timed .tl-dot--pair.is-current .tl-dot-half--a {
+    background: var(--tl-cat-a, var(--accent));
+  }
+
+  .tl-js.tl-timed .tl-dot--pair.is-current .tl-dot-half--b {
+    background: var(--tl-cat-b, var(--accent));
+  }
+
+  /* Filtered out: back to an empty ring, whatever the scroll position. */
+  .tl-js.tl-timed .tl-dot--rail.tl-dot--rail.is-off {
+    background: var(--bg);
+    border-color: var(--rule);
+  }
+
+  .tl-js.tl-timed .tl-dot--pair.tl-dot--pair.is-off .tl-dot-half {
+    background: transparent;
+  }
+
   .tl-js.tl-timed .tl-dot--rail:hover {
-    transform: translate(-50%, -50%) scale(1.25);
+    transform: translate(-50%, -50%) scale(1.45);
   }
 
   .tl-js.tl-timed .tl-dot--side {
     display: none;
   }
 
-  .tl-js.tl-timed .tl-group-h {
-    position: absolute;
-    left: 0;
-    right: calc(50% + var(--tl-gutter) + var(--tl-rail-w) / 2);
-    top: var(--tl-top, 0);
-    margin: 0;
-    text-align: right;
-  }
-
   .tl-js.tl-timed .tl-side {
+    scroll-margin-top: calc(52vh - 12px);
     position: absolute;
     width: calc(50% - var(--tl-gutter) - var(--tl-rail-w) / 2);
     top: var(--tl-top, 0);
@@ -1385,9 +1449,11 @@ a:focus-visible .thumb::after {
     justify-content: flex-end;
   }
 
+  /* Meta, title and company hug the rail; running text stays flush left. */
   .tl-js.tl-timed .tl-side--left .tl-body {
+    width: fit-content;
     margin-left: auto;
-    text-align: right;
+    text-align: left;
   }
 }
 
@@ -1406,6 +1472,50 @@ a:focus-visible .thumb::after {
   font-size: var(--t-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.tl-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tl-title-link:hover,
+.tl-title-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/*
+ * Focus: the entry at the rail tip reads in full ink, the rest sit back in
+ * the muted gray (still AA on white). A filter dims everything off-type.
+ */
+.tl-focus .tl-side:not(.is-current) .tl-title,
+.tl-focus .tl-side:not(.is-current) .tl-body {
+  color: var(--muted);
+}
+
+.tl-focus .tl-side.is-current .tl-date {
+  color: var(--ink);
+}
+
+.tl-focus .tl-side {
+  transition: opacity 0.35s var(--ease);
+}
+
+.tl-focus .tl-side.is-off {
+  opacity: 0.3;
+}
+
+.tl-focus .tl-side.is-off .tl-dot--side {
+  background: var(--bg);
+  border-color: var(--rule);
+}
+
+.tl-focus .tl-side.is-current:not(.is-off) .tl-dot--side {
+  background: var(--tl-cat, var(--accent));
+  border-color: var(--tl-cat, var(--accent));
+  transform: scale(1.45);
 }
 
 .tl-title {
@@ -1451,7 +1561,8 @@ a:focus-visible .thumb::after {
     opacity: 0;
     transition:
       opacity 0.55s var(--ease),
-      transform 0.55s var(--ease);
+      transform 0.55s var(--ease),
+      color 0.35s var(--ease);
     transition-delay: calc(var(--d, 0) * 55ms);
   }
 
@@ -1459,13 +1570,15 @@ a:focus-visible .thumb::after {
     transform: translate3d(-12px, 0, 0);
   }
 
-  .tl-js .tl-side--right .tl-part,
-  .tl-js .tl-group-h.tl-part {
+  .tl-js .tl-side--right .tl-part {
     transform: translate3d(12px, 0, 0);
   }
 
-  .tl-js .tl-group-h.tl-part {
-    transform: translate3d(-12px, 0, 0);
+  /* Single column: every entry comes in from the same side. */
+  @media (max-width: 960px) {
+    .tl-js .tl-side--left .tl-part {
+      transform: translate3d(12px, 0, 0);
+    }
   }
 
   .tl-js .is-in.tl-part,
@@ -1629,10 +1742,10 @@ a:focus-visible .thumb::after {
   .tl-year--mobile {
     display: block;
     position: sticky;
-    top: 12px;
-    z-index: 2;
+    top: 0;
+    z-index: 3;
     margin: 0 0 16px;
-    padding: 8px 0 10px;
+    padding: 14px 0 10px;
     font-size: 1.35rem;
     font-weight: 500;
     letter-spacing: -0.03em;
@@ -1646,30 +1759,19 @@ a:focus-visible .thumb::after {
     display: flex;
     flex-direction: column;
     gap: 0;
-    padding-left: 28px;
+    padding-left: 31px;
   }
 
   .tl-rail {
-    left: 5px;
+    left: 8px;
     margin-left: 0;
     height: auto !important;
   }
 
-  .tl-month-tick,
+  .tl-year-tick,
   .tl-year-pill,
   .tl-dot--rail {
     display: none;
-  }
-
-  .tl-group-h {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto !important;
-    width: auto;
-    text-align: left;
-    margin: 20px 0 8px;
-    order: 0;
   }
 
   .tl-side {

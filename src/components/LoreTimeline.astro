@@ -26,8 +26,6 @@ const formatRange = (event: TimelineEvent) => {
   return `${start} to ${formatDate(event.end)}`;
 };
 
-const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
-
 const catVar = (tag?: TimelineTag) => {
   if (!tag) return undefined;
   return (
@@ -50,6 +48,26 @@ const catVar = (tag?: TimelineTag) => {
   data-tl-top-pad={TL_TOP_PAD}
   data-tl-bottom-pad={TL_BOTTOM_PAD}
 >
+  <div class="tl-filter" role="group" aria-label="Show entries by type" data-tl-filter hidden>
+    <button class="tl-filter-btn" type="button" data-tl-filter-btn="" aria-pressed="true">
+      All <span class="tl-filter-n tnum">{scale.placements.length}</span>
+    </button>
+    {
+      scale.tags.map((t) => (
+        <button
+          class="tl-filter-btn"
+          type="button"
+          data-tl-filter-btn={t.tag}
+          aria-pressed="false"
+          style={`--tl-cat: ${catVar(t.tag)}`}
+        >
+          <span class="tl-filter-dot" aria-hidden="true" />
+          {t.tag} <span class="tl-filter-n tnum">{t.count}</span>
+        </button>
+      ))
+    }
+  </div>
+
   <p class="tl-year tl-year--mobile" aria-hidden="true">
     <span class="tl-year-val" data-tl-year-mobile>{firstYear}</span>
   </p>
@@ -61,15 +79,8 @@ const catVar = (tag?: TimelineTag) => {
         <span class="tl-rail-fill" data-tl-fill></span>
 
         {
-          scale.months.map((tick) => (
-            <span
-              class:list={[
-                'tl-month-tick',
-                { 'tl-month-tick--year': tick.isJanuary },
-              ]}
-              data-tl-tick
-              data-month={tick.monthIndex}
-            />
+          scale.ticks.map((tick) => (
+            <span class="tl-year-tick" data-tl-tick data-month={tick.monthIndex} />
           ))
         }
 
@@ -87,8 +98,10 @@ const catVar = (tag?: TimelineTag) => {
         {
           scale.dots.map((dot) =>
             dot.kind === 'pair' ? (
-              <span
+              <a
                 class="tl-dot tl-dot--rail tl-dot--pair"
+                href={`#${dot.events[0].id}`}
+                tabindex="-1"
                 data-tl-dot
                 data-year={dot.events[0].start.year}
                 data-month={dot.monthIndex}
@@ -96,10 +109,12 @@ const catVar = (tag?: TimelineTag) => {
               >
                 <span class="tl-dot-half tl-dot-half--a" />
                 <span class="tl-dot-half tl-dot-half--b" />
-              </span>
+              </a>
             ) : (
-              <span
+              <a
                 class="tl-dot tl-dot--rail"
+                href={`#${dot.events[0].id}`}
+                tabindex="-1"
                 data-tl-dot
                 data-year={dot.events[0].start.year}
                 data-month={dot.monthIndex}
@@ -109,20 +124,6 @@ const catVar = (tag?: TimelineTag) => {
           )
         }
       </div>
-
-      {
-        scale.groups.map((g) => (
-          <h2
-            class="tl-group-h tl-part"
-            id={`group-${g.name.replace(/\s+/g, '-').toLowerCase()}`}
-            style="--d: 0"
-            data-tl-group-h
-            data-anchor={g.anchorId}
-          >
-            {g.name}
-          </h2>
-        ))
-      }
 
       {
         scale.placements.map((p) => (
@@ -148,9 +149,9 @@ const catVar = (tag?: TimelineTag) => {
               </span>
             </p>
             <h3 class="tl-title tl-part" style="--d: 2">
-              {p.event.title}
+              <a class="tl-title-link" href={`#${p.event.id}`}>{p.event.title}</a>
             </h3>
-            {showOrg(p.event) && (
+            {p.event.org && (
               <p class="tl-org tl-part" style="--d: 3">
                 {p.event.org}
               </p>
@@ -217,7 +218,8 @@ const catVar = (tag?: TimelineTag) => {
     const railDots = Array.from(root.querySelectorAll('[data-tl-dot]'));
     const ticks = Array.from(root.querySelectorAll('[data-tl-tick]'));
     const yearPills = Array.from(root.querySelectorAll('[data-tl-year-pill]'));
-    const groupHeads = Array.from(root.querySelectorAll('[data-tl-group-h]'));
+    const filterRow = root.querySelector('[data-tl-filter]');
+    const filterBtns = Array.from(root.querySelectorAll('[data-tl-filter-btn]'));
     if (!fill || !canvas || events.length === 0) return;
 
     const PX = num(root, 'data-tl-px', 14);
@@ -263,10 +265,6 @@ const catVar = (tag?: TimelineTag) => {
           el.style.removeProperty('--tl-top');
           el.style.removeProperty('top');
         }
-        for (const g of groupHeads) {
-          g.style.removeProperty('--tl-top');
-          g.style.removeProperty('top');
-        }
         return;
       }
 
@@ -274,9 +272,6 @@ const catVar = (tag?: TimelineTag) => {
       root.classList.add('tl-timed');
       for (const el of events) {
         el.style.setProperty('--tl-top', '0px');
-      }
-      for (const g of groupHeads) {
-        g.style.setProperty('--tl-top', '0px');
       }
       canvas.style.height = 'auto';
       void canvas.offsetHeight;
@@ -348,15 +343,6 @@ const catVar = (tag?: TimelineTag) => {
         items[i].el.dataset.top = String(top);
       }
 
-      for (const g of groupHeads) {
-        const anchorId = g.getAttribute('data-anchor');
-        const anchor = items.find((it) => it.id === anchorId);
-        const top = anchor
-          ? Math.max(0, tops[items.indexOf(anchor)] - 28)
-          : TOP_PAD;
-        g.style.setProperty('--tl-top', `${top}px`);
-      }
-
       for (const tick of ticks) {
         const m = Number(tick.getAttribute('data-month'));
         tick.style.top = `${yForMonth(m, uniqueAnchors, PX, TOP_PAD)}px`;
@@ -376,12 +362,14 @@ const catVar = (tag?: TimelineTag) => {
       // Keep pills centered on the rail; nudge vertically to clear nearby dots.
       // ~16px visual gap: half pill (~11) + half dot (~6) + ~4px breathing room.
       const PILL_CLEAR = 22;
+      const PILL_MIN = 12;
       const clearOfDots = (cand) =>
         dotTops.every((dy) => Math.abs(dy - cand) >= PILL_CLEAR);
 
       for (const pill of yearPills) {
         const m = Number(pill.getAttribute('data-month'));
-        let y = yForMonth(m, uniqueAnchors, PX, TOP_PAD);
+        // The newest year's boundary sits above the first dot; keep it on canvas.
+        let y = Math.max(PILL_MIN, yForMonth(m, uniqueAnchors, PX, TOP_PAD));
 
         let nearest = null;
         let nearestDist = Infinity;
@@ -399,9 +387,9 @@ const catVar = (tag?: TimelineTag) => {
             nearest <= y ? nearest + PILL_CLEAR : nearest - PILL_CLEAR;
           const secondary =
             nearest <= y ? nearest - PILL_CLEAR : nearest + PILL_CLEAR;
-          if (clearOfDots(primary) && primary >= 0) {
+          if (clearOfDots(primary) && primary >= PILL_MIN) {
             y = primary;
-          } else if (clearOfDots(secondary) && secondary >= 0) {
+          } else if (clearOfDots(secondary) && secondary >= PILL_MIN) {
             y = secondary;
           } else {
             // Walk outward until clear of every dot.
@@ -413,7 +401,7 @@ const catVar = (tag?: TimelineTag) => {
                 found = a;
                 break;
               }
-              if (b >= 0 && clearOfDots(b)) {
+              if (b >= PILL_MIN && clearOfDots(b)) {
                 found = b;
                 break;
               }
@@ -522,6 +510,46 @@ const catVar = (tag?: TimelineTag) => {
       }
     };
 
+    let activeTag = '';
+    let currentNode = null;
+
+    const matches = (side) =>
+      !activeTag || side.getAttribute('data-tag') === activeTag;
+
+    /** The entry at the rail tip gets full ink; the rest sit back. */
+    const setCurrent = (node) => {
+      if (node === currentNode) return;
+      if (currentNode) {
+        for (const dot of currentNode.dots) dot.classList.remove('is-current');
+        for (const side of currentNode.sides) side.classList.remove('is-current');
+      }
+      currentNode = node;
+      if (!node) return;
+      for (const dot of node.dots) dot.classList.add('is-current');
+      for (const side of node.sides) {
+        if (matches(side)) side.classList.add('is-current');
+      }
+    };
+
+    const applyFilter = (tag) => {
+      activeTag = tag;
+      root.classList.toggle('tl-filtered', Boolean(tag));
+      for (const btn of filterBtns) {
+        const on = (btn.getAttribute('data-tl-filter-btn') || '') === tag;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      for (const side of events) side.classList.toggle('is-off', !matches(side));
+      for (const dot of railDots) {
+        const month = dot.getAttribute('data-month');
+        const any = events.some(
+          (side) => side.getAttribute('data-month') === month && matches(side),
+        );
+        dot.classList.toggle('is-off', !any);
+      }
+      setCurrent(null);
+      update();
+    };
+
     const update = () => {
       ticking = false;
       const scrollY = window.scrollY || window.pageYOffset;
@@ -534,15 +562,29 @@ const catVar = (tag?: TimelineTag) => {
         fill.style.transform = `scaleY(${progress})`;
       }
 
+      const atEnd =
+        scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+
       let currentYear = metrics[0]?.year || mobileYear?.textContent || '';
+      let focus = null;
+      let firstMatch = null;
       for (const node of metrics) {
+        const eligible = node.sides.some(matches);
+        if (eligible && !firstMatch) firstMatch = node;
         if (node.top <= tip) {
           lightNode(node);
           currentYear = node.year || currentYear;
-        } else if (staticMotion || root.classList.contains('tl-static')) {
-          lightNode(node);
+          if (eligible) focus = node;
+        } else {
+          if (staticMotion || root.classList.contains('tl-static')) {
+            lightNode(node);
+          }
+          // The last entries can sit below the tip when the page runs out.
+          if (atEnd && eligible) focus = node;
         }
       }
+      setCurrent(focus || firstMatch);
       setMobileYear(currentYear);
     };
 
@@ -552,7 +594,18 @@ const catVar = (tag?: TimelineTag) => {
       requestAnimationFrame(update);
     };
 
-    const revealTargets = [...events, ...groupHeads];
+    const revealTargets = [...events];
+
+    root.classList.add('tl-focus');
+    if (filterRow) {
+      filterRow.hidden = false;
+      for (const btn of filterBtns) {
+        btn.addEventListener('click', () => {
+          const tag = btn.getAttribute('data-tl-filter-btn') || '';
+          applyFilter(tag === activeTag ? '' : tag);
+        });
+      }
+    }
 
     // First paint: stacked measure → timed layout (desktop only).
     layoutTimed();
