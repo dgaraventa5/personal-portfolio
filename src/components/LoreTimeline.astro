@@ -89,9 +89,6 @@ const formatRange = (event: TimelineEvent) => {
               <span class="tl-date tnum tl-part" style="--d: 0">
                 {formatRange(p.event)}
               </span>
-              <span class="tl-type tl-part" style="--d: 1">
-                {p.event.tag}
-              </span>
             </p>
             <h3 class="tl-title tl-part" style="--d: 2">
               <a class="tl-title-link" href={`#${p.event.id}`}>{p.event.title}</a>

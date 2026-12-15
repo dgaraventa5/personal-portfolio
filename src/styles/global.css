@@ -1333,10 +1333,6 @@ a:focus-visible .thumb::after {
   color: var(--muted);
 }
 
-.tl-type {
-  color: var(--muted);
-}
-
 .tl-title-link {
   color: inherit;
   text-decoration: none;
