@@ -2,19 +2,11 @@
 import {
   getTimelineBoard,
   type TimelineEvent,
+  type TimelineTag,
 } from '../data/timeline';
 import { monthName, paragraphs } from '../lib/content';
 
 const board = getTimelineBoard();
-const firstYear = (() => {
-  for (const row of board) {
-    if (row.kind === 'pair') {
-      const e = row.left || row.right;
-      if (e) return e.start.year;
-    }
-  }
-  return new Date().getFullYear();
-})();
 
 const shortMonth = (month?: number) => monthName(month, 'short');
 
@@ -29,6 +21,41 @@ const formatRange = (event: TimelineEvent) => {
 };
 
 const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
+
+const rowYear = (left: TimelineEvent | null, right: TimelineEvent | null) =>
+  Math.max(left?.start.year ?? 0, right?.start.year ?? 0);
+
+const firstYear = (() => {
+  for (const row of board) {
+    if (row.kind === 'pair') {
+      const y = rowYear(row.left, row.right);
+      if (y) return y;
+    }
+  }
+  return new Date().getFullYear();
+})();
+
+/** Build rows with year-pill flags (latest start year on the row). */
+let prevYear = 0;
+const rows = board.map((row) => {
+  if (row.kind === 'group') return { ...row, year: 0, showYear: false };
+  const year = rowYear(row.left, row.right);
+  const showYear = year > 0 && year !== prevYear;
+  if (showYear) prevYear = year;
+  return { ...row, year, showYear };
+});
+
+const catVar = (tag?: TimelineTag) => {
+  if (!tag) return undefined;
+  return (
+    {
+      Work: 'var(--tl-work)',
+      Education: 'var(--tl-education)',
+      Project: 'var(--tl-project)',
+      Life: 'var(--tl-life)',
+    } as const
+  )[tag];
+};
 ---
 
 <div class="lore" data-timeline>
@@ -40,12 +67,11 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
     <div class="tl-rail" aria-hidden="true">
       <span class="tl-rail-track"></span>
       <span class="tl-rail-fill" data-tl-fill></span>
-      <span class="tl-year-mark" data-tl-year>{firstYear}</span>
     </div>
 
     <ol class="tl-board">
       {
-        board.map((row) =>
+        rows.map((row) =>
           row.kind === 'group' ? (
             <li class="tl-row tl-row--group" data-side="left">
               <h2
@@ -67,6 +93,7 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
                 { 'tl-row--left-only': Boolean(row.left && !row.right) },
                 { 'tl-row--right-only': Boolean(row.right && !row.left) },
               ]}
+              data-year={row.year || undefined}
             >
               {row.left ? (
                 <article
@@ -76,7 +103,11 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
                   data-year={row.left.start.year}
                   data-side="left"
                 >
-                  <span class="tl-dot" aria-hidden="true" />
+                  <span
+                    class="tl-dot tl-dot--side"
+                    aria-hidden="true"
+                    style={`--tl-cat: ${catVar(row.left.tag)}`}
+                  />
                   <p class="tl-meta">
                     <span class="tl-date tnum tl-part" style="--d: 0">
                       {formatRange(row.left)}
@@ -112,7 +143,27 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
                 <span class="tl-side-spacer" aria-hidden="true" />
               )}
 
-              <span class="tl-rail-slot" aria-hidden="true" />
+              <span class="tl-rail-slot" aria-hidden="true">
+                {row.showYear && (
+                  <span class="tl-year-pill">{row.year}</span>
+                )}
+                {row.left && row.right ? (
+                  <span
+                    class="tl-dot tl-dot--rail tl-dot--pair"
+                    data-tl-dot
+                    style={`--tl-cat-a: ${catVar(row.left.tag)}; --tl-cat-b: ${catVar(row.right.tag)}`}
+                  >
+                    <span class="tl-dot-half tl-dot-half--a" />
+                    <span class="tl-dot-half tl-dot-half--b" />
+                  </span>
+                ) : (
+                  <span
+                    class="tl-dot tl-dot--rail"
+                    data-tl-dot
+                    style={`--tl-cat: ${catVar((row.left || row.right)?.tag)}`}
+                  />
+                )}
+              </span>
 
               {row.right ? (
                 <article
@@ -122,7 +173,11 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
                   data-year={row.right.start.year}
                   data-side="right"
                 >
-                  <span class="tl-dot" aria-hidden="true" />
+                  <span
+                    class="tl-dot tl-dot--side"
+                    aria-hidden="true"
+                    style={`--tl-cat: ${catVar(row.right.tag)}`}
+                  />
                   <p class="tl-meta">
                     <span class="tl-date tnum tl-part" style="--d: 0">
                       {formatRange(row.right)}
@@ -171,18 +226,15 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
 
   const initTimeline = (root) => {
     const fill = root.querySelector('[data-tl-fill]');
-    const yearEls = [
-      ...root.querySelectorAll('[data-tl-year]'),
-      ...root.querySelectorAll('[data-tl-year-mobile]'),
-    ];
+    const mobileYear = root.querySelector('[data-tl-year-mobile]');
     const events = Array.from(root.querySelectorAll('.tl-side[data-tag]'));
+    const rows = Array.from(root.querySelectorAll('.tl-row[data-year]'));
+    const railDots = Array.from(root.querySelectorAll('[data-tl-dot]'));
     const groupHeads = Array.from(root.querySelectorAll('[data-tl-group-h]'));
     if (!fill || events.length === 0) return;
 
-    const setYear = (year) => {
-      for (const el of yearEls) {
-        if (el.textContent !== year) el.textContent = year;
-      }
+    const setMobileYear = (year) => {
+      if (mobileYear && mobileYear.textContent !== year) mobileYear.textContent = year;
     };
 
     const staticMotion = reduceMotion();
@@ -195,8 +247,13 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
     const revealed = new WeakSet();
     let metrics = [];
 
+    const isCompact = () => window.matchMedia('(max-width: 960px)').matches;
+
     const measure = () => {
-      const firstDot = events[0].querySelector('.tl-dot');
+      const compact = isCompact();
+      const firstDot = compact
+        ? events[0].querySelector('.tl-dot--side')
+        : root.querySelector('.tl-dot--rail');
       const lastEvent = events[events.length - 1];
       const stream = root.querySelector('.tl-stream');
       if (!firstDot || !stream || !lastEvent) return;
@@ -218,15 +275,43 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
         rail.style.height = `${railHeight}px`;
       }
 
-      metrics = events.map((el) => {
-        const dot = el.querySelector('.tl-dot');
-        const rect = (dot || el).getBoundingClientRect();
-        return {
-          el,
-          top: rect.top + scrollY + rect.height / 2,
-          year: el.dataset.year || '',
-        };
-      });
+      if (compact) {
+        metrics = events.map((side) => {
+          const dot = side.querySelector('.tl-dot--side');
+          const rect = (dot || side).getBoundingClientRect();
+          return {
+            row: side.closest('.tl-row'),
+            sides: [side],
+            dot,
+            top: rect.top + scrollY + rect.height / 2,
+            year: side.dataset.year || '',
+          };
+        });
+      } else {
+        metrics = rows.map((row) => {
+          const dot = row.querySelector('[data-tl-dot]');
+          const sides = Array.from(row.querySelectorAll('.tl-side[data-tag]'));
+          const rect = (dot || row).getBoundingClientRect();
+          return {
+            row,
+            sides,
+            dot,
+            top: rect.top + scrollY + rect.height / 2,
+            year: row.dataset.year || sides[0]?.dataset.year || '',
+          };
+        });
+      }
+    };
+
+    const lightRow = (node) => {
+      if (node.dot && !node.dot.classList.contains('is-lit')) {
+        node.dot.classList.add('is-lit');
+      }
+      for (const side of node.sides) {
+        if (!side.classList.contains('is-lit')) side.classList.add('is-lit');
+        const sideDot = side.querySelector('.tl-dot--side');
+        if (sideDot) sideDot.classList.add('is-lit');
+      }
     };
 
     const update = () => {
@@ -241,16 +326,16 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
         fill.style.transform = `scaleY(${progress})`;
       }
 
-      let currentYear = metrics[0]?.year || yearEls[0]?.textContent || '';
+      let currentYear = metrics[0]?.year || mobileYear?.textContent || '';
       for (const node of metrics) {
         if (node.top <= tip) {
-          if (!node.el.classList.contains('is-lit')) node.el.classList.add('is-lit');
+          lightRow(node);
           currentYear = node.year || currentYear;
         } else if (staticMotion || root.classList.contains('tl-static')) {
-          if (!node.el.classList.contains('is-lit')) node.el.classList.add('is-lit');
+          lightRow(node);
         }
       }
-      setYear(currentYear);
+      setMobileYear(currentYear);
     };
 
     const onScroll = () => {
@@ -263,6 +348,11 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
 
     if (staticMotion) {
       for (const el of revealTargets) el.classList.add('is-lit', 'is-in');
+      for (const dot of railDots) dot.classList.add('is-lit');
+      for (const side of events) {
+        const sideDot = side.querySelector('.tl-dot--side');
+        if (sideDot) sideDot.classList.add('is-lit');
+      }
       measure();
       update();
       window.addEventListener('scroll', onScroll, { passive: true });
@@ -328,6 +418,7 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
       if (!motionQuery.matches) return;
       root.classList.add('tl-static');
       for (const el of revealTargets) el.classList.add('is-lit', 'is-in');
+      for (const dot of railDots) dot.classList.add('is-lit');
       fill.style.transform = 'scaleY(1)';
       update();
     };
