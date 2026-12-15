@@ -1404,16 +1404,6 @@ a:focus-visible .thumb::after {
     background: var(--tl-cat-b, var(--accent));
   }
 
-  /* Filtered out: back to an empty ring, whatever the scroll position. */
-  .tl-js.tl-timed .tl-dot--rail.tl-dot--rail.is-off {
-    background: var(--bg);
-    border-color: var(--rule);
-  }
-
-  .tl-js.tl-timed .tl-dot--pair.tl-dot--pair.is-off .tl-dot-half {
-    background: transparent;
-  }
-
   .tl-js.tl-timed .tl-dot--rail:hover {
     transform: translate(-50%, -50%) scale(1.45);
   }
@@ -1487,32 +1477,20 @@ a:focus-visible .thumb::after {
 }
 
 /*
- * Focus: the entry at the rail tip reads in full ink, the rest sit back in
- * the muted gray (still AA on white). A filter dims everything off-type.
+ * One entry at a time: the script fades each entry with scroll position.
+ * will-change keeps the fade on the compositor.
  */
-.tl-focus .tl-side:not(.is-current) .tl-title,
-.tl-focus .tl-side:not(.is-current) .tl-body {
-  color: var(--muted);
-}
-
-.tl-focus .tl-side.is-current .tl-date {
-  color: var(--ink);
-}
-
 .tl-focus .tl-side {
-  transition: opacity 0.35s var(--ease);
+  will-change: opacity;
 }
 
-.tl-focus .tl-side.is-off {
-  opacity: 0.3;
+.tl-focus .tl-side.is-off,
+.tl-focus .tl-dot--rail.is-off,
+.tl-focus .tl-year-pill[hidden] {
+  display: none !important;
 }
 
-.tl-focus .tl-side.is-off .tl-dot--side {
-  background: var(--bg);
-  border-color: var(--rule);
-}
-
-.tl-focus .tl-side.is-current:not(.is-off) .tl-dot--side {
+.tl-focus .tl-side.is-current .tl-dot--side {
   background: var(--tl-cat, var(--accent));
   border-color: var(--tl-cat, var(--accent));
   transform: scale(1.45);
@@ -1789,6 +1767,16 @@ a:focus-visible .thumb::after {
     text-align: left;
     padding-left: 0;
     padding-right: 0;
+  }
+
+  /* Empty scroll between entries so one shows at a time. */
+  .tl-focus .tl-side {
+    margin-bottom: 50vh;
+    margin-bottom: 50svh;
+  }
+
+  .tl-focus .tl-side:last-of-type {
+    margin-bottom: 0;
   }
 
   .tl-side--left .tl-meta {
