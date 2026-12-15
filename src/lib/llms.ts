@@ -39,7 +39,7 @@ export async function llmsTxt() {
     '',
     ...block('Pages', [
       `- [Home](${absolute('/')}): Bio, experience and links`,
-      // Lore, Case studies, and Writing are Coming soon placeholders for launch.
+      // Timeline, Case studies, and Writing are Coming soon placeholders for launch.
       `- Case studies: Coming soon`,
       `- Writing: Coming soon`,
     ]),
@@ -78,7 +78,7 @@ export async function llmsFullTxt() {
     ...block('Profiles', profiles()),
     ...block('Pages', [
       `- [Home](${absolute('/')})`,
-      // Lore, Case studies, and Writing are Coming soon placeholders for launch.
+      // Timeline, Case studies, and Writing are Coming soon placeholders for launch.
       `- Case studies: Coming soon`,
       `- Writing: Coming soon`,
       `- [RSS feed](${absolute('/rss.xml')})`,

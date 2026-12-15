@@ -4,6 +4,16 @@
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "statusCode": 308
+    },
+    {
+      "source": "/lore",
+      "destination": "/timeline/",
+      "statusCode": 308
+    },
+    {
+      "source": "/lore/",
+      "destination": "/timeline/",
+      "statusCode": 308
     }
   ]
 }

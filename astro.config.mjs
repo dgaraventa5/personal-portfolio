@@ -31,6 +31,14 @@ export default defineConfig({
       status: 308,
       destination: '/sitemap-index.xml',
     },
+    '/lore': {
+      status: 308,
+      destination: '/timeline/',
+    },
+    '/lore/': {
+      status: 308,
+      destination: '/timeline/',
+    },
   },
   integrations: [
     mdx(),
@@ -38,7 +46,7 @@ export default defineConfig({
       // Coming-soon placeholders stay reachable but out of the sitemap (with noindex).
       filter: (page) =>
         !page.endsWith('/404/') &&
-        !page.endsWith('/lore/') &&
+        !page.endsWith('/timeline/') &&
         !page.endsWith('/work/') &&
         !page.endsWith('/blog/'),
       lastmod: new Date(),

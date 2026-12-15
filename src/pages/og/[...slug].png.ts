@@ -11,7 +11,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   const cards: Record<string, Card> = {
     // Name + role reads cleaner on the card than the long homepage intro.
     default: { kicker: `${siteConfig.person.jobTitle} at ${siteConfig.person.employer.name}`, title: siteConfig.name, image: headshotSource(), portrait: true, footer: location },
-    lore: { kicker: 'Lore', title: 'The story so far, from San José State to Uniswap Labs' },
+    timeline: { kicker: 'Timeline', title: 'The story so far, from San José State to Uniswap Labs' },
     work: { kicker: 'Case studies', title: 'Marketing and growth work from Uniswap Labs, Dapper Labs and EA' },
     blog: { kicker: 'Writing', title: 'Notes on marketing, growth, crypto and building products' },
   };

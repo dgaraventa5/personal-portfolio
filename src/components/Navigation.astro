@@ -6,7 +6,7 @@ const path = Astro.url.pathname;
 const nav = [
   { href: '/work/', label: 'Work' },
   { href: '/blog/', label: 'Writing' },
-  { href: '/lore/', label: 'Lore' },
+  { href: '/timeline/', label: 'Timeline' },
 ];
 // The exact page is `page`; a case study or post marks its section as `true`.
 const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
