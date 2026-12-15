@@ -1137,53 +1137,6 @@ a:focus-visible .thumb::after {
   transform: scaleY(1);
 }
 
-/* Type filter: the legend for the dot colors, and a way to follow one thread. */
-.tl-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  margin: 0 0 clamp(28px, 3vw, 40px);
-}
-
-.tl-filter[hidden] {
-  display: none;
-}
-
-.tl-filter-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 0;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  font: inherit;
-  font-size: var(--t-small);
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.tl-filter-btn:hover,
-.tl-filter-btn[aria-pressed='true'] {
-  color: var(--ink);
-}
-
-.tl-filter-btn[aria-pressed='true'] {
-  border-bottom-color: var(--ink);
-}
-
-.tl-filter-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--tl-cat);
-}
-
-.tl-filter-n {
-  font-size: var(--t-meta);
-  color: var(--muted);
-}
-
 /* Timed-only chrome (year ticks, year pills, center dots) */
 .tl-year-tick,
 .tl-year-pill,
@@ -1482,12 +1435,6 @@ a:focus-visible .thumb::after {
  */
 .tl-focus .tl-side {
   will-change: opacity;
-}
-
-.tl-focus .tl-side.is-off,
-.tl-focus .tl-dot--rail.is-off,
-.tl-focus .tl-year-pill[hidden] {
-  display: none !important;
 }
 
 .tl-focus .tl-side.is-current .tl-dot--side {

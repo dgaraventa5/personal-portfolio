@@ -289,17 +289,11 @@ export type TimelineYearTick = {
   monthIndex: number;
 };
 
-export type TimelineTagCount = {
-  tag: TimelineTag;
-  count: number;
-};
-
 export type TimelineScale = {
   placements: TimelinePlacement[];
   dots: TimelineRailDot[];
   years: TimelineYearMark[];
   ticks: TimelineYearTick[];
-  tags: TimelineTagCount[];
   newestMonth: number;
   oldestMonth: number;
 };
@@ -379,20 +373,11 @@ export const getTimelineScale = (): TimelineScale => {
     ticks.push({ year, monthIndex: boundaryAbove(year) });
   }
 
-  const tagOrder: TimelineTag[] = ['Work', 'Education', 'Project', 'Life'];
-  const tags: TimelineTagCount[] = tagOrder
-    .map((tag) => ({
-      tag,
-      count: sorted.filter((e) => e.tag === tag).length,
-    }))
-    .filter((t) => t.count > 0);
-
   return {
     placements,
     dots,
     years,
     ticks,
-    tags,
     newestMonth,
     oldestMonth,
   };
