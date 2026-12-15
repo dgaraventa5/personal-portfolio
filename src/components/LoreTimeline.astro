@@ -1,6 +1,11 @@
 ---
 import {
   getTimelineScale,
+  TL_BOTTOM_PAD,
+  TL_CARD_PAD,
+  TL_MAX_GAP,
+  TL_PX_PER_MONTH,
+  TL_TOP_PAD,
   type TimelineEvent,
   type TimelineTag,
 } from '../data/timeline';
@@ -36,18 +41,22 @@ const catVar = (tag?: TimelineTag) => {
 };
 ---
 
-<div class="lore" data-timeline>
+<div
+  class="lore"
+  data-timeline
+  data-tl-px={TL_PX_PER_MONTH}
+  data-tl-max-gap={TL_MAX_GAP}
+  data-tl-card-pad={TL_CARD_PAD}
+  data-tl-top-pad={TL_TOP_PAD}
+  data-tl-bottom-pad={TL_BOTTOM_PAD}
+>
   <p class="tl-year tl-year--mobile" aria-hidden="true">
     <span class="tl-year-val" data-tl-year-mobile>{firstYear}</span>
   </p>
 
   <div class="tl-stream">
-    <div
-      class="tl-canvas"
-      style={`--tl-h: ${scale.height}px`}
-      data-tl-canvas
-    >
-      <div class="tl-rail" aria-hidden="true" style={`height: ${scale.height}px`}>
+    <div class="tl-canvas" data-tl-canvas>
+      <div class="tl-rail" aria-hidden="true" data-tl-rail>
         <span class="tl-rail-track"></span>
         <span class="tl-rail-fill" data-tl-fill></span>
 
@@ -58,7 +67,7 @@ const catVar = (tag?: TimelineTag) => {
                 'tl-month-tick',
                 { 'tl-month-tick--year': tick.isJanuary },
               ]}
-              style={`top: ${tick.top}px`}
+              data-tl-tick
               data-month={tick.monthIndex}
             />
           ))
@@ -68,8 +77,8 @@ const catVar = (tag?: TimelineTag) => {
           scale.years.map((mark) => (
             <span
               class="tl-year-pill"
-              style={`top: ${mark.top}px`}
-              data-tl-year-pill={mark.year}
+              data-tl-year-pill
+              data-month={mark.monthIndex}
               >{mark.year}</span
             >
           ))
@@ -83,7 +92,7 @@ const catVar = (tag?: TimelineTag) => {
                 data-tl-dot
                 data-year={dot.events[0].start.year}
                 data-month={dot.monthIndex}
-                style={`top: ${dot.top}px; --tl-cat-a: ${catVar(dot.events[0].tag)}; --tl-cat-b: ${catVar(dot.events[1].tag)}`}
+                style={`--tl-cat-a: ${catVar(dot.events[0].tag)}; --tl-cat-b: ${catVar(dot.events[1].tag)}`}
               >
                 <span class="tl-dot-half tl-dot-half--a" />
                 <span class="tl-dot-half tl-dot-half--b" />
@@ -94,7 +103,7 @@ const catVar = (tag?: TimelineTag) => {
                 data-tl-dot
                 data-year={dot.events[0].start.year}
                 data-month={dot.monthIndex}
-                style={`top: ${dot.top}px; --tl-cat: ${catVar(dot.events[0].tag)}`}
+                style={`--tl-cat: ${catVar(dot.events[0].tag)}`}
               />
             ),
           )
@@ -106,8 +115,9 @@ const catVar = (tag?: TimelineTag) => {
           <h2
             class="tl-group-h tl-part"
             id={`group-${g.name.replace(/\s+/g, '-').toLowerCase()}`}
-            style={`--d: 0; --tl-top: ${g.top}px`}
+            style="--d: 0"
             data-tl-group-h
+            data-anchor={g.anchorId}
           >
             {g.name}
           </h2>
@@ -123,8 +133,6 @@ const catVar = (tag?: TimelineTag) => {
             data-year={p.event.start.year}
             data-month={p.monthIndex}
             data-side={p.side}
-            data-top={p.top}
-            style={`--tl-top: ${p.top}px`}
           >
             <span
               class="tl-dot tl-dot--side"
@@ -172,13 +180,51 @@ const catVar = (tag?: TimelineTag) => {
   const reduceMotion = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const num = (el, attr, fallback) => {
+    const v = Number(el.getAttribute(attr));
+    return Number.isFinite(v) ? v : fallback;
+  };
+
+  /** Piecewise month → Y from event anchors (newest at top). */
+  const yForMonth = (monthIndex, anchors, pxPerMonth, topPad) => {
+    if (anchors.length === 0) return topPad;
+    if (monthIndex >= anchors[0].month) {
+      return anchors[0].top - (monthIndex - anchors[0].month) * pxPerMonth;
+    }
+    const last = anchors[anchors.length - 1];
+    if (monthIndex <= last.month) {
+      return last.top + (last.month - monthIndex) * pxPerMonth;
+    }
+    for (let i = 0; i < anchors.length - 1; i += 1) {
+      const a = anchors[i];
+      const b = anchors[i + 1];
+      if (monthIndex <= a.month && monthIndex >= b.month) {
+        const span = a.month - b.month;
+        if (span === 0) return a.top;
+        const t = (a.month - monthIndex) / span;
+        return a.top + t * (b.top - a.top);
+      }
+    }
+    return last.top;
+  };
+
   const initTimeline = (root) => {
     const fill = root.querySelector('[data-tl-fill]');
     const mobileYear = root.querySelector('[data-tl-year-mobile]');
+    const canvas = root.querySelector('[data-tl-canvas]');
+    const rail = root.querySelector('[data-tl-rail]');
     const events = Array.from(root.querySelectorAll('.tl-side[data-tag]'));
     const railDots = Array.from(root.querySelectorAll('[data-tl-dot]'));
+    const ticks = Array.from(root.querySelectorAll('[data-tl-tick]'));
+    const yearPills = Array.from(root.querySelectorAll('[data-tl-year-pill]'));
     const groupHeads = Array.from(root.querySelectorAll('[data-tl-group-h]'));
-    if (!fill || events.length === 0) return;
+    if (!fill || !canvas || events.length === 0) return;
+
+    const PX = num(root, 'data-tl-px', 14);
+    const MAX_GAP = num(root, 'data-tl-max-gap', 200);
+    const CARD_PAD = num(root, 'data-tl-card-pad', 28);
+    const TOP_PAD = num(root, 'data-tl-top-pad', 52);
+    const BOTTOM_PAD = num(root, 'data-tl-bottom-pad', 64);
 
     const setMobileYear = (year) => {
       if (mobileYear && mobileYear.textContent !== year) {
@@ -193,15 +239,172 @@ const catVar = (tag?: TimelineTag) => {
     let railTop = 0;
     let railHeight = 1;
     let ticking = false;
+    let layoutTicking = false;
+    let layoutSig = '';
     const revealed = new WeakSet();
     let metrics = [];
 
     const isCompact = () => window.matchMedia('(max-width: 960px)').matches;
 
-    const measure = () => {
+    /**
+     * Measure real card heights, then stretch the piecewise month scale so
+     * same-side cards never overlap. Both sides share one rail scale.
+     */
+    const layoutTimed = () => {
+      if (isCompact()) {
+        root.classList.remove('tl-timed');
+        canvas.style.removeProperty('--tl-h');
+        canvas.style.removeProperty('height');
+        if (rail) {
+          rail.style.removeProperty('height');
+          rail.style.removeProperty('top');
+        }
+        for (const el of events) {
+          el.style.removeProperty('--tl-top');
+          el.style.removeProperty('top');
+        }
+        for (const g of groupHeads) {
+          g.style.removeProperty('--tl-top');
+          g.style.removeProperty('top');
+        }
+        return;
+      }
+
+      // Enter timed mode at column width first, park cards at 0, then measure.
+      root.classList.add('tl-timed');
+      for (const el of events) {
+        el.style.setProperty('--tl-top', '0px');
+      }
+      for (const g of groupHeads) {
+        g.style.setProperty('--tl-top', '0px');
+      }
+      canvas.style.height = 'auto';
+      void canvas.offsetHeight;
+
+      const items = events.map((el) => ({
+        el,
+        id: el.id,
+        month: Number(el.getAttribute('data-month')) || 0,
+        side: el.getAttribute('data-side') === 'right' ? 'right' : 'left',
+        year: el.dataset.year || '',
+        height: Math.ceil(el.getBoundingClientRect().height),
+      }));
+
+      items.sort((a, b) => b.month - a.month || a.id.localeCompare(b.id));
+
+      const nextSig = `${window.innerWidth}|${items.map((it) => `${it.id}:${it.height}`).join(',')}`;
+      const tops = new Array(items.length);
+      const lastIdx = { left: -1, right: -1 };
+
+      for (let i = 0; i < items.length; i += 1) {
+        const item = items[i];
+        if (i === 0) {
+          tops[i] = TOP_PAD;
+        } else {
+          const monthsApart = items[i - 1].month - item.month;
+          let timeGap = 0;
+          if (monthsApart > 0) {
+            timeGap = Math.min(monthsApart * PX, MAX_GAP);
+          }
+          let y = tops[i - 1] + timeGap;
+
+          const prev = lastIdx[item.side];
+          if (prev >= 0) {
+            const floor = tops[prev] + items[prev].height + CARD_PAD;
+            if (y < floor) y = floor;
+          }
+          tops[i] = y;
+        }
+        lastIdx[item.side] = i;
+      }
+
+      let canvasH = BOTTOM_PAD;
+      for (let i = 0; i < items.length; i += 1) {
+        canvasH = Math.max(canvasH, tops[i] + items[i].height + BOTTOM_PAD);
+      }
+
+      const anchors = items.map((item, i) => ({
+        month: item.month,
+        top: tops[i],
+      }));
+
+      const uniqueAnchors = [];
+      for (const a of anchors) {
+        const prev = uniqueAnchors[uniqueAnchors.length - 1];
+        if (prev && prev.month === a.month) continue;
+        uniqueAnchors.push(a);
+      }
+
+      canvas.style.setProperty('--tl-h', `${canvasH}px`);
+      canvas.style.height = `${canvasH}px`;
+      if (rail) {
+        rail.style.top = '0px';
+        rail.style.height = `${canvasH}px`;
+      }
+
+      for (let i = 0; i < items.length; i += 1) {
+        const top = tops[i];
+        items[i].el.style.setProperty('--tl-top', `${top}px`);
+        items[i].el.dataset.top = String(top);
+      }
+
+      for (const g of groupHeads) {
+        const anchorId = g.getAttribute('data-anchor');
+        const anchor = items.find((it) => it.id === anchorId);
+        const top = anchor
+          ? Math.max(0, tops[items.indexOf(anchor)] - 28)
+          : TOP_PAD;
+        g.style.setProperty('--tl-top', `${top}px`);
+      }
+
+      for (const tick of ticks) {
+        const m = Number(tick.getAttribute('data-month'));
+        tick.style.top = `${yForMonth(m, uniqueAnchors, PX, TOP_PAD)}px`;
+      }
+
+      for (const pill of yearPills) {
+        const m = Number(pill.getAttribute('data-month'));
+        pill.style.top = `${yForMonth(m, uniqueAnchors, PX, TOP_PAD)}px`;
+      }
+
+      for (const dot of railDots) {
+        const m = Number(dot.getAttribute('data-month'));
+        const owner = items.find((it) => it.month === m);
+        const y = owner
+          ? tops[items.indexOf(owner)]
+          : yForMonth(m, uniqueAnchors, PX, TOP_PAD);
+        dot.style.top = `${y}px`;
+      }
+
+      layoutSig = nextSig;
+    };
+
+    const scheduleLayout = () => {
+      if (layoutTicking) return;
+      layoutTicking = true;
+      requestAnimationFrame(() => {
+        layoutTicking = false;
+        // Skip no-op ResizeObserver loops once positions are stable.
+        if (root.classList.contains('tl-timed') && !isCompact()) {
+          const probe = events
+            .map((el) => `${el.id}:${Math.ceil(el.getBoundingClientRect().height)}`)
+            .join(',');
+          const probeSig = `${window.innerWidth}|${probe}`;
+          if (probeSig === layoutSig) {
+            measureScroll();
+            update();
+            return;
+          }
+        }
+        layoutTimed();
+        measureScroll();
+        update();
+      });
+    };
+
+    const measureScroll = () => {
       const compact = isCompact();
       const stream = root.querySelector('.tl-stream');
-      const canvas = root.querySelector('[data-tl-canvas]');
       const firstDot = compact
         ? events[0].querySelector('.tl-dot--side')
         : railDots[0];
@@ -219,11 +422,10 @@ const catVar = (tag?: TimelineTag) => {
       railHeight = Math.max(1, bottomDoc - topDoc);
 
       const streamTopDoc = streamRect.top + scrollY;
-      const rail = root.querySelector('.tl-rail');
       if (rail && compact) {
         rail.style.top = `${topDoc - streamTopDoc}px`;
         rail.style.height = `${railHeight}px`;
-      } else if (rail && canvas) {
+      } else if (rail && !compact) {
         rail.style.top = '0px';
         rail.style.height = `${canvas.offsetHeight}px`;
         const canvasTop = canvas.getBoundingClientRect().top + scrollY;
@@ -302,6 +504,9 @@ const catVar = (tag?: TimelineTag) => {
 
     const revealTargets = [...events, ...groupHeads];
 
+    // First paint: stacked measure → timed layout (desktop only).
+    layoutTimed();
+
     if (staticMotion) {
       for (const el of revealTargets) el.classList.add('is-lit', 'is-in');
       for (const dot of railDots) dot.classList.add('is-lit');
@@ -309,17 +514,10 @@ const catVar = (tag?: TimelineTag) => {
         const sideDot = side.querySelector('.tl-dot--side');
         if (sideDot) sideDot.classList.add('is-lit');
       }
-      measure();
+      measureScroll();
       update();
       window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener(
-        'resize',
-        () => {
-          measure();
-          update();
-        },
-        { passive: true },
-      );
+      window.addEventListener('resize', scheduleLayout, { passive: true });
       return;
     }
 
@@ -339,7 +537,7 @@ const catVar = (tag?: TimelineTag) => {
 
     for (const el of revealTargets) io.observe(el);
 
-    measure();
+    measureScroll();
     update();
 
     for (const el of revealTargets) {
@@ -352,21 +550,12 @@ const catVar = (tag?: TimelineTag) => {
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener(
-      'resize',
-      () => {
-        measure();
-        update();
-      },
-      { passive: true },
-    );
+    window.addEventListener('resize', scheduleLayout, { passive: true });
 
     if (typeof ResizeObserver !== 'undefined') {
-      const ro = new ResizeObserver(() => {
-        measure();
-        update();
-      });
-      ro.observe(root);
+      const ro = new ResizeObserver(() => scheduleLayout());
+      ro.observe(canvas);
+      for (const el of events) ro.observe(el);
     }
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
