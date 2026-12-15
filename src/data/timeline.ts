@@ -227,3 +227,89 @@ export const getTimelineSections = () => {
   }
   return sections;
 };
+
+const startKey = (e: TimelineEvent) => e.start.year * 12 + (e.start.month ?? 6);
+
+const endKey = (e: TimelineEvent) => {
+  if (e.end === 'present') return 99999;
+  if (!e.end) return startKey(e);
+  return e.end.year * 12 + (e.end.month ?? 6);
+};
+
+/** Work sits left of the rail; Life / Education / Project sit right. */
+export const timelineSide = (e: TimelineEvent): 'left' | 'right' =>
+  e.tag === 'Work' ? 'left' : 'right';
+
+/** Right-side event can share a row with a Work role when dates line up. */
+const canPair = (left: TimelineEvent, right: TimelineEvent) => {
+  const rs = startKey(right);
+  return rs >= startKey(left) - 3 && rs <= endKey(left);
+};
+
+export type TimelineBoardRow =
+  | { kind: 'group'; name: string }
+  | {
+      kind: 'pair';
+      left: TimelineEvent | null;
+      right: TimelineEvent | null;
+    };
+
+/**
+ * Desktop board rows: Work on the left, other tags on the right.
+ * Contemporaneous Life/Education/Project entries share a row with Work when dates overlap.
+ */
+export const getTimelineBoard = (): TimelineBoardRow[] => {
+  const work = allTimelineEvents
+    .filter((e) => timelineSide(e) === 'left')
+    .sort((a, b) => startKey(b) - startKey(a));
+  const other = allTimelineEvents
+    .filter((e) => timelineSide(e) === 'right')
+    .sort((a, b) => startKey(b) - startKey(a));
+
+  const rows: Array<{ left: TimelineEvent; right: TimelineEvent | null }> = work.map(
+    (left) => ({ left, right: null }),
+  );
+  const placed = new Set<string>();
+
+  for (const right of other) {
+    const match = rows.find((row) => !row.right && canPair(row.left, right));
+    if (match) {
+      match.right = right;
+      placed.add(right.id);
+    }
+  }
+
+  const board: TimelineBoardRow[] = [];
+  const seenGroups = new Set<string>();
+  let workIdx = 0;
+  let otherIdx = 0;
+  const unpaired = other.filter((e) => !placed.has(e.id));
+
+  while (workIdx < rows.length || otherIdx < unpaired.length) {
+    const nextWork = rows[workIdx];
+    const nextOther = unpaired[otherIdx];
+    const takeOther =
+      nextOther &&
+      (!nextWork || startKey(nextOther) > startKey(nextWork.left));
+
+    if (takeOther && nextOther) {
+      board.push({ kind: 'pair', left: null, right: nextOther });
+      otherIdx += 1;
+      continue;
+    }
+
+    if (nextWork) {
+      if (nextWork.left.group && !seenGroups.has(nextWork.left.group)) {
+        seenGroups.add(nextWork.left.group);
+        board.push({ kind: 'group', name: nextWork.left.group });
+      }
+      board.push({ kind: 'pair', left: nextWork.left, right: nextWork.right });
+      workIdx += 1;
+      continue;
+    }
+
+    break;
+  }
+
+  return board;
+};

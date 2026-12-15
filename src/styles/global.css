@@ -1050,45 +1050,30 @@ a:focus-visible .thumb::after {
   color: var(--accent);
 }
 
-/* Timeline: vertical rail, sticky year, scroll-drawn progress */
+/* Timeline: center rail, Work left / Life-Education-Project right, category colors */
 
 .lore {
-  --tl-year-col: 6.5rem;
-  --tl-year-gutter: 32px;
-  --tl-rail-inset: 40px;
+  --tl-gutter: 28px;
+  --tl-rail-w: 11px;
+  /* Desaturated category colors (AA on white for tag text) */
+  --tl-work: #3d5678;
+  --tl-education: #3f6b4a;
+  --tl-project: #8a6a2f;
+  --tl-life: #8a5562;
   grid-column: 2 / span 10;
   position: relative;
-  display: grid;
-  /* Fixed year column (no shrink-to-zero) + generous gutter before the rail */
-  grid-template-columns: var(--tl-year-col) minmax(0, 1fr);
-  column-gap: var(--tl-year-gutter);
   overflow-x: clip;
   padding-block: clamp(40px, 4vw, 56px) clamp(64px, 7vw, 112px);
   border-top: 1px solid var(--rule);
 }
 
-.tl-year {
-  grid-column: 1;
-  grid-row: 1;
-  position: sticky;
-  top: 28vh;
-  align-self: start;
-  box-sizing: border-box;
-  width: 100%;
+.tl-year--mobile {
+  display: none;
   margin: 0;
-  padding: 0;
-  font-size: clamp(2rem, 3.2vw, 3rem);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  text-align: right;
-  color: var(--steel-soft);
-  pointer-events: none;
-  user-select: none;
   visibility: hidden;
 }
 
-.tl-js .tl-year {
+.tl-js .tl-year--mobile {
   visibility: visible;
 }
 
@@ -1098,7 +1083,6 @@ a:focus-visible .thumb::after {
 }
 
 .tl-stream {
-  grid-column: 2;
   position: relative;
   min-width: 0;
 }
@@ -1106,8 +1090,9 @@ a:focus-visible .thumb::after {
 .tl-rail {
   display: none;
   position: absolute;
-  left: 5px;
+  left: 50%;
   width: 1px;
+  margin-left: -0.5px;
   pointer-events: none;
   z-index: 0;
 }
@@ -1138,62 +1123,138 @@ a:focus-visible .thumb::after {
   transform: scaleY(1);
 }
 
-.tl-group + .tl-group,
-.tl-group + .tl--solo,
-.tl--solo + .tl-group,
-.tl--solo + .tl--solo {
-  margin-top: 16px;
+/* Small year marker parked on the center rail (desktop) */
+.tl-year-mark {
+  position: sticky;
+  top: 26vh;
+  display: block;
+  width: max-content;
+  margin-left: 10px;
+  padding: 2px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--steel-soft);
+  background: var(--bg);
+  visibility: hidden;
+}
+
+.tl-js .tl-year-mark {
+  visibility: visible;
+}
+
+.tl-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--tl-rail-w) minmax(0, 1fr);
+  column-gap: var(--tl-gutter);
+  align-items: start;
+  position: relative;
+  padding: 18px 0 36px;
+  scroll-margin-top: 24px;
+}
+
+.tl-row + .tl-row {
+  border-top: 1px solid var(--rule);
+}
+
+.tl-row--group {
+  padding-bottom: 10px;
+  border-top: none;
+}
+
+.tl-row--group + .tl-row {
+  border-top: 1px solid var(--rule);
+}
+
+.tl-rail-slot {
+  grid-column: 2;
+  position: relative;
+  height: 1px;
+}
+
+.tl-side-spacer {
+  min-height: 0;
 }
 
 .tl-group-h {
-  /* Sit with entry text, clear of the rail/dot column */
-  margin: 0 0 20px;
-  padding-left: var(--tl-rail-inset);
+  grid-column: 1;
+  margin: 0;
+  padding: 0;
   font-size: var(--t-small);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  text-align: right;
   color: var(--muted);
 }
 
-.tl,
-.tl--solo {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.tl-event {
+.tl-side {
   position: relative;
-  padding: 20px 0 44px var(--tl-rail-inset);
-  border-top: 1px solid var(--rule);
+  min-width: 0;
   scroll-margin-top: 24px;
 }
 
-.tl-event:last-child {
-  padding-bottom: 0;
+.tl-side--left {
+  grid-column: 1;
+  justify-self: stretch;
+  text-align: right;
+  padding-right: 2px;
 }
 
-/* Static (no-JS) segmented rail */
-.tl-event::before {
+.tl-side--right {
+  grid-column: 3;
+  justify-self: stretch;
+  text-align: left;
+  padding-left: 2px;
+}
+
+.tl-side--left .tl-meta {
+  justify-content: flex-end;
+}
+
+.tl-side--left .tl-body {
+  margin-left: auto;
+  text-align: left;
+}
+
+.tl-side--left .tl-title,
+.tl-side--left .tl-org {
+  text-wrap: balance;
+}
+
+/* Static (no-JS) rail segments via row center */
+.tl-row::before {
   content: '';
   position: absolute;
-  left: 5px;
+  left: 50%;
   top: 0;
   bottom: 0;
   width: 1px;
+  margin-left: -0.5px;
   background: var(--rule);
+  z-index: 0;
 }
 
-.tl-js .tl-event::before {
+.tl-js .tl-row::before {
   display: none;
 }
 
 .tl-dot {
   position: absolute;
-  left: 0;
-  top: -6px;
-  z-index: 1;
+  top: 2px;
+  z-index: 2;
   width: 11px;
   height: 11px;
   border-radius: 50%;
@@ -1201,24 +1262,59 @@ a:focus-visible .thumb::after {
   background: var(--bg);
 }
 
-.tl-event[data-tag='Work'] .tl-dot {
-  background: var(--accent);
-  border-color: var(--accent);
+.tl-side--left .tl-dot {
+  right: calc(-1 * var(--tl-gutter) - var(--tl-rail-w) / 2 - 5.5px);
 }
 
-/* Enhanced: dots start quiet, light when the fill reaches them */
-.tl-js .tl-dot {
+.tl-side--right .tl-dot {
+  left: calc(-1 * var(--tl-gutter) - var(--tl-rail-w) / 2 - 5.5px);
+}
+
+/* Category tag colors (always); dots take color when lit / without JS */
+.tl-side[data-tag='Work'] {
+  --tl-cat: var(--tl-work);
+}
+.tl-side[data-tag='Education'] {
+  --tl-cat: var(--tl-education);
+}
+.tl-side[data-tag='Project'] {
+  --tl-cat: var(--tl-project);
+}
+.tl-side[data-tag='Life'] {
+  --tl-cat: var(--tl-life);
+}
+
+.tl-side .tl-type {
+  color: var(--tl-cat, var(--muted));
+}
+
+/* Default / no-JS: outline uses category color */
+.tl-side .tl-dot {
+  background: var(--bg);
+  border-color: var(--tl-cat, var(--rule-strong));
+}
+
+.tl-js .tl-side .tl-dot {
   background: var(--bg);
   border-color: var(--rule-strong);
 }
 
-.tl-js .tl-event.is-lit .tl-dot {
-  background: var(--accent);
-  border-color: var(--accent);
+.tl-js .tl-side.is-lit .tl-dot {
+  background: var(--tl-cat, var(--accent));
+  border-color: var(--tl-cat, var(--accent));
 }
 
-.tl-event:hover .tl-dot,
-.tl-event:target .tl-dot {
+/* Paired row: nudge the right entry so its dot sits just below the left */
+.tl-row--pair .tl-side--right {
+  padding-top: 14px;
+}
+
+.tl-row--pair .tl-side--right .tl-dot {
+  top: 16px;
+}
+
+.tl-side:hover .tl-dot,
+.tl-side:target .tl-dot {
   transform: scale(1.3);
 }
 
@@ -1237,7 +1333,6 @@ a:focus-visible .thumb::after {
   font-size: var(--t-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
 }
 
 .tl-title {
@@ -1257,7 +1352,7 @@ a:focus-visible .thumb::after {
 
 .tl-body {
   margin-top: 14px;
-  max-width: 36em;
+  max-width: 34em;
   color: var(--ink-2);
   text-wrap: pretty;
 }
@@ -1270,8 +1365,7 @@ a:focus-visible .thumb::after {
   color: var(--muted);
 }
 
-/* Progressive reveal: only after JS opts in, and only if motion is OK.
-   Without .tl-js, content stays fully visible (no-JS / crawlers). */
+/* Progressive reveal: only after JS opts in, and only if motion is OK. */
 @media (prefers-reduced-motion: no-preference) {
   .tl-js .tl-dot {
     transition:
@@ -1282,11 +1376,24 @@ a:focus-visible .thumb::after {
 
   .tl-js .tl-part {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
     transition:
       opacity 0.55s var(--ease),
       transform 0.55s var(--ease);
     transition-delay: calc(var(--d, 0) * 55ms);
+  }
+
+  .tl-js .tl-side--left .tl-part {
+    transform: translate3d(-12px, 0, 0);
+  }
+
+  .tl-js .tl-side--right .tl-part,
+  .tl-js .tl-group-h.tl-part {
+    transform: translate3d(12px, 0, 0);
+  }
+
+  .tl-js .tl-side--left .tl-group-h.tl-part,
+  .tl-js .tl-row--group .tl-group-h.tl-part {
+    transform: translate3d(-12px, 0, 0);
   }
 
   .tl-js .is-in.tl-part,
@@ -1435,37 +1542,103 @@ a:focus-visible .thumb::after {
   .lore {
     grid-column: 1 / -1;
     padding-inline: 0;
-    --tl-year-col: 6rem;
-    --tl-year-gutter: 32px;
   }
   .hero {
     grid-column: 2 / 12;
   }
 }
 
-/* Side year needs a dedicated column; below this, use compact sticky year */
+/* Single-column timeline below desktop split */
 @media (max-width: 960px) {
   .lore {
-    grid-template-columns: 1fr;
-    row-gap: 0;
-    --tl-rail-inset: 36px;
+    --tl-gutter: 16px;
   }
-  .tl-year {
-    grid-column: 1;
-    grid-row: auto;
+
+  .tl-year--mobile {
+    display: block;
+    position: sticky;
     top: 12px;
     z-index: 2;
-    width: auto;
-    margin: 0 0 16px !important; /* override JS first-entry offset */
+    margin: 0 0 16px;
     padding: 8px 0 10px;
     font-size: 1.35rem;
+    font-weight: 500;
     letter-spacing: -0.03em;
-    text-align: left;
+    line-height: 1;
     color: var(--muted);
     background: var(--bg);
   }
-  .tl-stream {
-    grid-column: 1;
+
+  .tl-year-mark {
+    display: none;
+  }
+
+  .tl-rail {
+    left: 5px;
+    margin-left: 0;
+  }
+
+  .tl-row {
+    display: block;
+    padding: 16px 0 32px 28px;
+  }
+
+  .tl-row::before {
+    left: 5px;
+    margin-left: 0;
+  }
+
+  .tl-group-h {
+    text-align: left;
+    margin: 0 0 8px;
+    padding-left: 0;
+  }
+
+  .tl-row--group {
+    padding-bottom: 4px;
+    padding-left: 28px;
+  }
+
+  .tl-rail-slot,
+  .tl-side-spacer {
+    display: none;
+  }
+
+  .tl-side--left,
+  .tl-side--right {
+    grid-column: auto;
+    text-align: left;
+    padding: 0;
+  }
+
+  .tl-side--left .tl-meta {
+    justify-content: flex-start;
+  }
+
+  .tl-side--left .tl-body {
+    margin-left: 0;
+  }
+
+  .tl-side--left .tl-dot,
+  .tl-side--right .tl-dot {
+    left: -28px;
+    right: auto;
+    top: -4px;
+  }
+
+  .tl-body {
+    max-width: none;
+  }
+
+  /* Stack paired sides: left (Work) then right */
+  .tl-row--pair .tl-side--right {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .tl-row--pair .tl-side--right .tl-dot {
+    top: 24px;
   }
 }
 
@@ -1592,13 +1765,6 @@ a:focus-visible .thumb::after {
   }
   .lore {
     grid-column: 1 / -1;
-    --tl-rail-inset: 28px;
-  }
-  .tl-group-h {
-    margin-bottom: 16px;
-  }
-  .tl-event {
-    padding-bottom: 36px;
   }
   .lost {
     grid-column: 1 / -1;

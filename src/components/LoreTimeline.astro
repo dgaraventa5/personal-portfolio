@@ -1,12 +1,19 @@
 ---
-import { getTimelineSections, type TimelineEvent } from '../data/timeline';
+import {
+  getTimelineBoard,
+  type TimelineEvent,
+} from '../data/timeline';
 import { monthName, paragraphs } from '../lib/content';
 
-const sections = getTimelineSections();
+const board = getTimelineBoard();
 const firstYear = (() => {
-  const first = sections[0];
-  if (!first) return new Date().getFullYear();
-  return first.kind === 'group' ? first.events[0].start.year : first.event.start.year;
+  for (const row of board) {
+    if (row.kind === 'pair') {
+      const e = row.left || row.right;
+      if (e) return e.start.year;
+    }
+  }
+  return new Date().getFullYear();
 })();
 
 const shortMonth = (month?: number) => monthName(month, 'short');
@@ -21,122 +28,140 @@ const formatRange = (event: TimelineEvent) => {
   return `${start} to ${formatDate(event.end)}`;
 };
 
-/** Show company under the title for Work entries outside a named group. */
 const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
 ---
 
 <div class="lore" data-timeline>
-  <p class="tl-year" aria-hidden="true">
-    <span class="tl-year-val" data-tl-year>{firstYear}</span>
+  <p class="tl-year tl-year--mobile" aria-hidden="true">
+    <span class="tl-year-val" data-tl-year-mobile>{firstYear}</span>
   </p>
 
   <div class="tl-stream">
     <div class="tl-rail" aria-hidden="true">
       <span class="tl-rail-track"></span>
       <span class="tl-rail-fill" data-tl-fill></span>
+      <span class="tl-year-mark" data-tl-year>{firstYear}</span>
     </div>
 
-    {
-      sections.map((section) =>
-        section.kind === 'group' ? (
-          <section
-            class="tl-group"
-            aria-labelledby={`group-${section.name.replace(/\s+/g, '-').toLowerCase()}`}
-          >
-            <h2
-              class="tl-group-h tl-part"
-              id={`group-${section.name.replace(/\s+/g, '-').toLowerCase()}`}
-              style="--d: 0"
-              data-tl-group-h
+    <ol class="tl-board">
+      {
+        board.map((row) =>
+          row.kind === 'group' ? (
+            <li class="tl-row tl-row--group" data-side="left">
+              <h2
+                class="tl-group-h tl-part"
+                id={`group-${row.name.replace(/\s+/g, '-').toLowerCase()}`}
+                style="--d: 0"
+                data-tl-group-h
+              >
+                {row.name}
+              </h2>
+              <span class="tl-rail-slot" aria-hidden="true" />
+              <span class="tl-side-spacer" aria-hidden="true" />
+            </li>
+          ) : (
+            <li
+              class:list={[
+                'tl-row',
+                { 'tl-row--pair': Boolean(row.left && row.right) },
+                { 'tl-row--left-only': Boolean(row.left && !row.right) },
+                { 'tl-row--right-only': Boolean(row.right && !row.left) },
+              ]}
             >
-              {section.name}
-            </h2>
-            <ol class="tl">
-              {section.events.map((event) => (
-                <li
-                  class="tl-event"
-                  id={event.id}
-                  data-tag={event.tag}
-                  data-year={event.start.year}
+              {row.left ? (
+                <article
+                  class="tl-card tl-side tl-side--left"
+                  id={row.left.id}
+                  data-tag={row.left.tag}
+                  data-year={row.left.start.year}
+                  data-side="left"
                 >
                   <span class="tl-dot" aria-hidden="true" />
-                  <article class="tl-card">
-                    <p class="tl-meta">
-                      <span class="tl-date tnum tl-part" style="--d: 0">
-                        {formatRange(event)}
-                      </span>
-                      <span class="tl-type tl-part" style="--d: 1">
-                        {event.tag}
-                      </span>
-                    </p>
-                    <h3 class="tl-title tl-part" style="--d: 2">
-                      {event.title}
-                    </h3>
-                    {event.body && (
-                      <div
-                        class:list={[
-                          'tl-body',
-                          'tl-part',
-                          { 'tl-body--placeholder': event.placeholder },
-                        ]}
-                        style="--d: 4"
-                      >
-                        {paragraphs(event.body).map((p) => (
-                          <p>{p}</p>
-                        ))}
-                      </div>
-                    )}
-                  </article>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ) : (
-          <ol class="tl tl--solo">
-            <li
-              class="tl-event"
-              id={section.event.id}
-              data-tag={section.event.tag}
-              data-year={section.event.start.year}
-            >
-              <span class="tl-dot" aria-hidden="true" />
-              <article class="tl-card">
-                <p class="tl-meta">
-                  <span class="tl-date tnum tl-part" style="--d: 0">
-                    {formatRange(section.event)}
-                  </span>
-                  <span class="tl-type tl-part" style="--d: 1">
-                    {section.event.tag}
-                  </span>
-                </p>
-                <h3 class="tl-title tl-part" style="--d: 2">
-                  {section.event.title}
-                </h3>
-                {showOrg(section.event) && (
-                  <p class="tl-org tl-part" style="--d: 3">
-                    {section.event.org}
+                  <p class="tl-meta">
+                    <span class="tl-date tnum tl-part" style="--d: 0">
+                      {formatRange(row.left)}
+                    </span>
+                    <span class="tl-type tl-part" style="--d: 1">
+                      {row.left.tag}
+                    </span>
                   </p>
-                )}
-                {section.event.body && (
-                  <div
-                    class:list={[
-                      'tl-body',
-                      'tl-part',
-                      { 'tl-body--placeholder': section.event.placeholder },
-                    ]}
-                    style="--d: 4"
-                  >
-                    {paragraphs(section.event.body).map((p) => (
-                      <p>{p}</p>
-                    ))}
-                  </div>
-                )}
-              </article>
+                  <h3 class="tl-title tl-part" style="--d: 2">
+                    {row.left.title}
+                  </h3>
+                  {showOrg(row.left) && (
+                    <p class="tl-org tl-part" style="--d: 3">
+                      {row.left.org}
+                    </p>
+                  )}
+                  {row.left.body && (
+                    <div
+                      class:list={[
+                        'tl-body',
+                        'tl-part',
+                        { 'tl-body--placeholder': row.left.placeholder },
+                      ]}
+                      style="--d: 4"
+                    >
+                      {paragraphs(row.left.body).map((p) => (
+                        <p>{p}</p>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ) : (
+                <span class="tl-side-spacer" aria-hidden="true" />
+              )}
+
+              <span class="tl-rail-slot" aria-hidden="true" />
+
+              {row.right ? (
+                <article
+                  class="tl-card tl-side tl-side--right"
+                  id={row.right.id}
+                  data-tag={row.right.tag}
+                  data-year={row.right.start.year}
+                  data-side="right"
+                >
+                  <span class="tl-dot" aria-hidden="true" />
+                  <p class="tl-meta">
+                    <span class="tl-date tnum tl-part" style="--d: 0">
+                      {formatRange(row.right)}
+                    </span>
+                    <span class="tl-type tl-part" style="--d: 1">
+                      {row.right.tag}
+                    </span>
+                  </p>
+                  <h3 class="tl-title tl-part" style="--d: 2">
+                    {row.right.title}
+                  </h3>
+                  {showOrg(row.right) && (
+                    <p class="tl-org tl-part" style="--d: 3">
+                      {row.right.org}
+                    </p>
+                  )}
+                  {row.right.body && (
+                    <div
+                      class:list={[
+                        'tl-body',
+                        'tl-part',
+                        { 'tl-body--placeholder': row.right.placeholder },
+                      ]}
+                      style="--d: 4"
+                    >
+                      {paragraphs(row.right.body).map((p) => (
+                        <p>{p}</p>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ) : (
+                <span class="tl-side-spacer" aria-hidden="true" />
+              )}
             </li>
-          </ol>
-        ),
-      )
-    }
+          ),
+        )
+      }
+    </ol>
   </div>
 </div>
 
@@ -146,17 +171,19 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
 
   const initTimeline = (root) => {
     const fill = root.querySelector('[data-tl-fill]');
-    const yearEl = root.querySelector('[data-tl-year]');
-    const yearWrap = root.querySelector('.tl-year');
-    const events = Array.from(root.querySelectorAll('.tl-event'));
+    const yearEls = [
+      ...root.querySelectorAll('[data-tl-year]'),
+      ...root.querySelectorAll('[data-tl-year-mobile]'),
+    ];
+    const events = Array.from(root.querySelectorAll('.tl-side[data-tag]'));
     const groupHeads = Array.from(root.querySelectorAll('[data-tl-group-h]'));
-    if (!fill || !yearEl || events.length === 0) return;
+    if (!fill || events.length === 0) return;
 
     const setYear = (year) => {
-      if (yearEl.textContent !== year) yearEl.textContent = year;
+      for (const el of yearEls) {
+        if (el.textContent !== year) el.textContent = year;
+      }
     };
-
-    const sideYear = () => window.matchMedia('(min-width: 961px)').matches;
 
     const staticMotion = reduceMotion();
     root.classList.add('tl-js');
@@ -191,18 +218,6 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
         rail.style.height = `${railHeight}px`;
       }
 
-      // Desktop: park the year beside the first entry's date/dot, not the group label.
-      // Offset relative to the stream (sibling grid cell), not .lore - padding would double-count.
-      if (yearWrap) {
-        if (sideYear()) {
-          const yearH = yearEl.offsetHeight || 0;
-          const offset = firstRect.top - streamRect.top - yearH * 0.2;
-          yearWrap.style.marginTop = `${Math.max(0, Math.round(offset))}px`;
-        } else {
-          yearWrap.style.marginTop = '';
-        }
-      }
-
       metrics = events.map((el) => {
         const dot = el.querySelector('.tl-dot');
         const rect = (dot || el).getBoundingClientRect();
@@ -217,7 +232,6 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
     const update = () => {
       ticking = false;
       const scrollY = window.scrollY || window.pageYOffset;
-      // Reading line ~mid viewport so the open view already draws into the first entries.
       const tip = scrollY + window.innerHeight * 0.52;
 
       if (staticMotion || root.classList.contains('tl-static')) {
@@ -227,13 +241,12 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
         fill.style.transform = `scaleY(${progress})`;
       }
 
-      let currentYear = metrics[0]?.year || yearEl.textContent || '';
+      let currentYear = metrics[0]?.year || yearEls[0]?.textContent || '';
       for (const node of metrics) {
         if (node.top <= tip) {
           if (!node.el.classList.contains('is-lit')) node.el.classList.add('is-lit');
           currentYear = node.year || currentYear;
         } else if (staticMotion || root.classList.contains('tl-static')) {
-          // Reduced motion: keep every node lit; year still tracks the tip.
           if (!node.el.classList.contains('is-lit')) node.el.classList.add('is-lit');
         }
       }
@@ -246,9 +259,10 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
       requestAnimationFrame(update);
     };
 
+    const revealTargets = [...events, ...groupHeads];
+
     if (staticMotion) {
-      for (const event of events) event.classList.add('is-lit', 'is-in');
-      for (const head of groupHeads) head.classList.add('is-in');
+      for (const el of revealTargets) el.classList.add('is-lit', 'is-in');
       measure();
       update();
       window.addEventListener('scroll', onScroll, { passive: true });
@@ -277,26 +291,17 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
       { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     );
 
-    for (const event of events) io.observe(event);
-    for (const head of groupHeads) io.observe(head);
+    for (const el of revealTargets) io.observe(el);
 
     measure();
     update();
 
-    for (const event of events) {
-      const rect = event.getBoundingClientRect();
+    for (const el of revealTargets) {
+      const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.92) {
-        event.classList.add('is-in');
-        revealed.add(event);
-        io.unobserve(event);
-      }
-    }
-    for (const head of groupHeads) {
-      const rect = head.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
-        head.classList.add('is-in');
-        revealed.add(head);
-        io.unobserve(head);
+        el.classList.add('is-in');
+        revealed.add(el);
+        io.unobserve(el);
       }
     }
 
@@ -322,8 +327,7 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
     const onMotionChange = () => {
       if (!motionQuery.matches) return;
       root.classList.add('tl-static');
-      for (const event of events) event.classList.add('is-lit', 'is-in');
-      for (const head of groupHeads) head.classList.add('is-in');
+      for (const el of revealTargets) el.classList.add('is-lit', 'is-in');
       fill.style.transform = 'scaleY(1)';
       update();
     };
