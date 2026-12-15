@@ -362,11 +362,7 @@ const catVar = (tag?: TimelineTag) => {
         tick.style.top = `${yForMonth(m, uniqueAnchors, PX, TOP_PAD)}px`;
       }
 
-      for (const pill of yearPills) {
-        const m = Number(pill.getAttribute('data-month'));
-        pill.style.top = `${yForMonth(m, uniqueAnchors, PX, TOP_PAD)}px`;
-      }
-
+      const dotTops = [];
       for (const dot of railDots) {
         const m = Number(dot.getAttribute('data-month'));
         const owner = items.find((it) => it.month === m);
@@ -374,6 +370,31 @@ const catVar = (tag?: TimelineTag) => {
           ? tops[items.indexOf(owner)]
           : yForMonth(m, uniqueAnchors, PX, TOP_PAD);
         dot.style.top = `${y}px`;
+        dotTops.push(y);
+      }
+
+      // Year pills sit beside the rail; nudge vertically if a dot is within 16px.
+      const PILL_CLEAR = 16;
+      for (const pill of yearPills) {
+        const m = Number(pill.getAttribute('data-month'));
+        let y = yForMonth(m, uniqueAnchors, PX, TOP_PAD);
+        let nearest = null;
+        let nearestDist = Infinity;
+        for (const dy of dotTops) {
+          const d = Math.abs(dy - y);
+          if (d < nearestDist) {
+            nearestDist = d;
+            nearest = dy;
+          }
+        }
+        if (nearest !== null && nearestDist < PILL_CLEAR) {
+          // Prefer shifting the pill upward (away from the next month's dot).
+          const up = nearest - PILL_CLEAR;
+          const down = nearest + PILL_CLEAR;
+          y = up >= 0 ? up : down;
+        }
+        pill.style.top = `${y}px`;
+        pill.style.transform = 'translateY(-50%)';
       }
 
       layoutSig = nextSig;
