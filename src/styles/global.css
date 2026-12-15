@@ -1053,11 +1053,15 @@ a:focus-visible .thumb::after {
 /* Timeline: vertical rail, sticky year, scroll-drawn progress */
 
 .lore {
+  --tl-year-col: 6.5rem;
+  --tl-year-gutter: 32px;
+  --tl-rail-inset: 40px;
   grid-column: 2 / span 10;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 4.5rem) minmax(0, 1fr);
-  column-gap: clamp(16px, 2.5vw, 28px);
+  /* Fixed year column (no shrink-to-zero) + generous gutter before the rail */
+  grid-template-columns: var(--tl-year-col) minmax(0, 1fr);
+  column-gap: var(--tl-year-gutter);
   overflow-x: clip;
   padding-block: clamp(40px, 4vw, 56px) clamp(64px, 7vw, 112px);
   border-top: 1px solid var(--rule);
@@ -1069,11 +1073,15 @@ a:focus-visible .thumb::after {
   position: sticky;
   top: 28vh;
   align-self: start;
+  box-sizing: border-box;
+  width: 100%;
   margin: 0;
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  padding: 0;
+  font-size: clamp(2rem, 3.2vw, 3rem);
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1;
+  text-align: right;
   color: var(--steel-soft);
   pointer-events: none;
   user-select: none;
@@ -1134,11 +1142,13 @@ a:focus-visible .thumb::after {
 .tl-group + .tl--solo,
 .tl--solo + .tl-group,
 .tl--solo + .tl--solo {
-  margin-top: 8px;
+  margin-top: 16px;
 }
 
 .tl-group-h {
-  margin: 0 0 18px;
+  /* Sit with entry text, clear of the rail/dot column */
+  margin: 0 0 20px;
+  padding-left: var(--tl-rail-inset);
   font-size: var(--t-small);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1155,7 +1165,7 @@ a:focus-visible .thumb::after {
 
 .tl-event {
   position: relative;
-  padding: 18px 0 40px 40px;
+  padding: 20px 0 44px var(--tl-rail-inset);
   border-top: 1px solid var(--rule);
   scroll-margin-top: 24px;
 }
@@ -1425,9 +1435,37 @@ a:focus-visible .thumb::after {
   .lore {
     grid-column: 1 / -1;
     padding-inline: 0;
+    --tl-year-col: 6rem;
+    --tl-year-gutter: 32px;
   }
   .hero {
     grid-column: 2 / 12;
+  }
+}
+
+/* Side year needs a dedicated column; below this, use compact sticky year */
+@media (max-width: 960px) {
+  .lore {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+    --tl-rail-inset: 36px;
+  }
+  .tl-year {
+    grid-column: 1;
+    grid-row: auto;
+    top: 12px;
+    z-index: 2;
+    width: auto;
+    margin: 0 0 16px !important; /* override JS first-entry offset */
+    padding: 8px 0 10px;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+    text-align: left;
+    color: var(--muted);
+    background: var(--bg);
+  }
+  .tl-stream {
+    grid-column: 1;
   }
 }
 
@@ -1554,30 +1592,13 @@ a:focus-visible .thumb::after {
   }
   .lore {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr;
-    row-gap: 0;
-  }
-  .tl-year {
-    grid-column: 1;
-    grid-row: auto;
-    top: 12px;
-    z-index: 2;
-    margin: 0 0 10px;
-    padding: 6px 0 8px;
-    font-size: 1.35rem;
-    letter-spacing: -0.03em;
-    color: var(--muted);
-    background: var(--bg);
-  }
-  .tl-stream {
-    grid-column: 1;
+    --tl-rail-inset: 28px;
   }
   .tl-group-h {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .tl-event {
-    padding-left: 28px;
-    padding-bottom: 32px;
+    padding-bottom: 36px;
   }
   .lost {
     grid-column: 1 / -1;

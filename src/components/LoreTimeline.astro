@@ -147,6 +147,7 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
   const initTimeline = (root) => {
     const fill = root.querySelector('[data-tl-fill]');
     const yearEl = root.querySelector('[data-tl-year]');
+    const yearWrap = root.querySelector('.tl-year');
     const events = Array.from(root.querySelectorAll('.tl-event'));
     const groupHeads = Array.from(root.querySelectorAll('[data-tl-group-h]'));
     if (!fill || !yearEl || events.length === 0) return;
@@ -154,6 +155,8 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
     const setYear = (year) => {
       if (yearEl.textContent !== year) yearEl.textContent = year;
     };
+
+    const sideYear = () => window.matchMedia('(min-width: 961px)').matches;
 
     const staticMotion = reduceMotion();
     root.classList.add('tl-js');
@@ -186,6 +189,18 @@ const showOrg = (event: TimelineEvent) => Boolean(event.org && !event.group);
       if (rail) {
         rail.style.top = `${topDoc - streamTopDoc}px`;
         rail.style.height = `${railHeight}px`;
+      }
+
+      // Desktop: park the year beside the first entry's date/dot, not the group label.
+      // Offset relative to the stream (sibling grid cell), not .lore - padding would double-count.
+      if (yearWrap) {
+        if (sideYear()) {
+          const yearH = yearEl.offsetHeight || 0;
+          const offset = firstRect.top - streamRect.top - yearH * 0.2;
+          yearWrap.style.marginTop = `${Math.max(0, Math.round(offset))}px`;
+        } else {
+          yearWrap.style.marginTop = '';
+        }
       }
 
       metrics = events.map((el) => {
