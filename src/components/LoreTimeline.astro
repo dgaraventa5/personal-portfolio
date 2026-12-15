@@ -10,11 +10,6 @@ import {
 import { monthName, paragraphs } from '../lib/content';
 
 const scale = getTimelineScale();
-// Year index: each year links to its newest entry.
-const yearLinks = scale.years.map((mark) => ({
-  year: mark.year,
-  id: scale.placements.find((p) => p.event.start.year === mark.year)?.event.id,
-}));
 const oldest = scale.placements.at(-1)?.event;
 
 const firstYear = scale.years[0]?.year ?? new Date().getFullYear();
@@ -40,16 +35,6 @@ const formatRange = (event: TimelineEvent) => {
   data-tl-top-pad={TL_TOP_PAD}
   data-tl-bottom-pad={TL_BOTTOM_PAD}
 >
-  <nav class="tl-index" aria-label="Jump to a year">
-    {
-      yearLinks.map((y) => (
-        <a class="tl-index-link tnum" href={`#${y.id}`} data-tl-index={y.year}>
-          {y.year}
-        </a>
-      ))
-    }
-  </nav>
-
   {
     oldest && (
       <a
@@ -195,7 +180,6 @@ const formatRange = (event: TimelineEvent) => {
   const initTimeline = (root) => {
     const fill = root.querySelector('[data-tl-fill]');
     const mobileYear = root.querySelector('[data-tl-year-mobile]');
-    const indexLinks = Array.from(root.querySelectorAll('[data-tl-index]'));
     const jump = root.querySelector('[data-tl-jump]');
     const canvas = root.querySelector('[data-tl-canvas]');
     const rail = root.querySelector('[data-tl-rail]');
@@ -599,14 +583,6 @@ const formatRange = (event: TimelineEvent) => {
       setCurrent(shownNode || metrics[0] || null);
       if (shownNode?.year) currentYear = shownNode.year;
       setMobileYear(currentYear);
-
-      for (const link of indexLinks) {
-        if (link.getAttribute('data-tl-index') === String(currentYear)) {
-          link.setAttribute('aria-current', 'true');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      }
 
       // On the last entry the jump button turns round and leads back up.
       if (jump) {
