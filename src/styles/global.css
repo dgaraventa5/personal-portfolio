@@ -307,7 +307,6 @@ img {
   display: none;
 }
 
-
 /* Intro: same 12-col rhythm as About - square photo sized to the text block */
 
 .intro {
@@ -432,7 +431,6 @@ img {
   color: var(--muted);
   text-wrap: balance;
 }
-
 
 /* Rows: label left, content right */
 
@@ -1055,10 +1053,6 @@ a:focus-visible .thumb::after {
 .lore {
   --tl-gutter: 28px;
   --tl-rail-w: 11px;
-  --tl-work: #3d5678;
-  --tl-education: #3f6b4a;
-  --tl-project: #8a6a2f;
-  --tl-life: #8a5562;
   grid-column: 2 / span 10;
   position: relative;
   overflow-x: clip;
@@ -1137,9 +1131,9 @@ a:focus-visible .thumb::after {
   transform: scaleY(1);
 }
 
-/* Timed-only chrome (year ticks, year pills, center dots) */
+/* Timed-only chrome (year ticks, year labels, center dots) */
 .tl-year-tick,
-.tl-year-pill,
+.tl-year-mark,
 .tl-dot--rail {
   display: none;
 }
@@ -1185,37 +1179,7 @@ a:focus-visible .thumb::after {
   left: -28px;
   right: auto;
   top: 18px;
-  border-color: var(--tl-cat, var(--rule-strong));
-}
-
-.tl-dot--pair {
-  overflow: hidden;
-  display: flex;
-  padding: 0;
   border-color: var(--rule-strong);
-}
-
-.tl-dot-half {
-  flex: 1;
-  height: 100%;
-  background: transparent;
-}
-
-.tl-side[data-tag='Work'] {
-  --tl-cat: var(--tl-work);
-}
-.tl-side[data-tag='Education'] {
-  --tl-cat: var(--tl-education);
-}
-.tl-side[data-tag='Project'] {
-  --tl-cat: var(--tl-project);
-}
-.tl-side[data-tag='Life'] {
-  --tl-cat: var(--tl-life);
-}
-
-.tl-side .tl-type {
-  color: var(--tl-cat, var(--muted));
 }
 
 .tl-js .tl-dot--side {
@@ -1225,8 +1189,8 @@ a:focus-visible .thumb::after {
 
 .tl-js .tl-dot--side.is-lit,
 .tl-js .tl-side.is-lit .tl-dot--side {
-  background: var(--tl-cat, var(--accent));
-  border-color: var(--tl-cat, var(--accent));
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 /* Desktop timed split: measured heights → absolute positions on a month scale */
@@ -1257,21 +1221,17 @@ a:focus-visible .thumb::after {
     z-index: 1;
   }
 
-  /* Centered on the rail; JS nudges vertically to clear nearby dots */
-  .tl-js.tl-timed .tl-year-pill {
+  /* Centered on the rail; the script nudges it vertically to clear nearby dots */
+  .tl-js.tl-timed .tl-year-mark {
     display: block;
     position: absolute;
     left: 50%;
     z-index: 2;
     transform: translate(-50%, -50%);
-    padding: 4px 8px;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
+    padding: 5px 0;
     background: var(--bg);
-    font-family: var(--mono);
-    font-size: 13px;
+    font-size: var(--t-meta);
     font-weight: 500;
-    letter-spacing: 0.03em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
     color: var(--ink-2);
@@ -1300,17 +1260,8 @@ a:focus-visible .thumb::after {
     transform: translate(-50%, -50%) scale(1.45);
   }
 
-
-  .tl-js.tl-timed .tl-dot--rail:not(.tl-dot--pair) {
-    border-color: var(--tl-cat, var(--rule-strong));
-  }
-
-  .tl-js.tl-timed .tl-dot--pair .tl-dot-half--a {
-    background: var(--tl-cat-a, var(--rule-strong));
-  }
-
-  .tl-js.tl-timed .tl-dot--pair .tl-dot-half--b {
-    background: var(--tl-cat-b, var(--rule-strong));
+  .tl-js.tl-timed .tl-dot--rail {
+    border-color: var(--rule-strong);
   }
 
   .tl-js.tl-timed .tl-dot--rail:not(.is-lit) {
@@ -1318,43 +1269,15 @@ a:focus-visible .thumb::after {
     border-color: var(--rule-strong);
   }
 
-  .tl-js.tl-timed .tl-dot--pair:not(.is-lit) .tl-dot-half {
-    background: transparent;
-  }
-
-  .tl-js.tl-timed .tl-dot--rail.is-lit:not(.tl-dot--pair) {
-    background: var(--tl-cat, var(--accent));
-    border-color: var(--tl-cat, var(--accent));
-  }
-
-  .tl-js.tl-timed .tl-dot--pair.is-lit {
-    border-color: transparent;
-  }
-
-  .tl-js.tl-timed .tl-dot--pair.is-lit .tl-dot-half--a {
-    background: var(--tl-cat-a, var(--accent));
-  }
-
-  .tl-js.tl-timed .tl-dot--pair.is-lit .tl-dot-half--b {
-    background: var(--tl-cat-b, var(--accent));
+  .tl-js.tl-timed .tl-dot--rail.is-lit {
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
   /* The current dot is always filled, even before the rail tip reaches it. */
-  .tl-js.tl-timed .tl-dot--rail.is-current:not(.tl-dot--pair) {
-    background: var(--tl-cat, var(--accent));
-    border-color: var(--tl-cat, var(--accent));
-  }
-
-  .tl-js.tl-timed .tl-dot--pair.is-current {
-    border-color: transparent;
-  }
-
-  .tl-js.tl-timed .tl-dot--pair.is-current .tl-dot-half--a {
-    background: var(--tl-cat-a, var(--accent));
-  }
-
-  .tl-js.tl-timed .tl-dot--pair.is-current .tl-dot-half--b {
-    background: var(--tl-cat-b, var(--accent));
+  .tl-js.tl-timed .tl-dot--rail.is-current {
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
   .tl-js.tl-timed .tl-dot--rail:hover {
@@ -1411,10 +1334,7 @@ a:focus-visible .thumb::after {
 }
 
 .tl-type {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .tl-title-link {
@@ -1438,8 +1358,8 @@ a:focus-visible .thumb::after {
 }
 
 .tl-focus .tl-side.is-current .tl-dot--side {
-  background: var(--tl-cat, var(--accent));
-  border-color: var(--tl-cat, var(--accent));
+  background: var(--accent);
+  border-color: var(--accent);
   transform: scale(1.45);
 }
 
@@ -1694,7 +1614,7 @@ a:focus-visible .thumb::after {
   }
 
   .tl-year-tick,
-  .tl-year-pill,
+  .tl-year-mark,
   .tl-dot--rail {
     display: none;
   }
@@ -1740,7 +1660,7 @@ a:focus-visible .thumb::after {
     left: -28px;
     right: auto;
     top: 18px;
-    border-color: var(--tl-cat, var(--rule-strong));
+    border-color: var(--rule-strong);
   }
 
   .tl-js .tl-dot--side {
@@ -1750,8 +1670,8 @@ a:focus-visible .thumb::after {
 
   .tl-js .tl-dot--side.is-lit,
   .tl-js .tl-side.is-lit .tl-dot--side {
-    background: var(--tl-cat, var(--accent));
-    border-color: var(--tl-cat, var(--accent));
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
   .tl-body {

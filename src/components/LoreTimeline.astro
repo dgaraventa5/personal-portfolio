@@ -6,7 +6,6 @@ import {
   TL_PX_PER_MONTH,
   TL_TOP_PAD,
   type TimelineEvent,
-  type TimelineTag,
 } from '../data/timeline';
 import { monthName, paragraphs } from '../lib/content';
 
@@ -23,18 +22,6 @@ const formatRange = (event: TimelineEvent) => {
   if (event.end === 'present') return `${start} to Today`;
   if (!event.end) return start;
   return `${start} to ${formatDate(event.end)}`;
-};
-
-const catVar = (tag?: TimelineTag) => {
-  if (!tag) return undefined;
-  return (
-    {
-      Work: 'var(--tl-work)',
-      Education: 'var(--tl-education)',
-      Project: 'var(--tl-project)',
-      Life: 'var(--tl-life)',
-    } as const
-  )[tag];
 };
 ---
 
@@ -65,7 +52,7 @@ const catVar = (tag?: TimelineTag) => {
         {
           scale.years.map((mark) => (
             <span
-              class="tl-year-pill"
+              class="tl-year-mark"
               data-tl-year-pill
               data-month={mark.monthIndex}
               >{mark.year}</span
@@ -74,32 +61,16 @@ const catVar = (tag?: TimelineTag) => {
         }
 
         {
-          scale.dots.map((dot) =>
-            dot.kind === 'pair' ? (
-              <a
-                class="tl-dot tl-dot--rail tl-dot--pair"
-                href={`#${dot.events[0].id}`}
-                tabindex="-1"
-                data-tl-dot
-                data-year={dot.events[0].start.year}
-                data-month={dot.monthIndex}
-                style={`--tl-cat-a: ${catVar(dot.events[0].tag)}; --tl-cat-b: ${catVar(dot.events[1].tag)}`}
-              >
-                <span class="tl-dot-half tl-dot-half--a" />
-                <span class="tl-dot-half tl-dot-half--b" />
-              </a>
-            ) : (
-              <a
-                class="tl-dot tl-dot--rail"
-                href={`#${dot.events[0].id}`}
-                tabindex="-1"
-                data-tl-dot
-                data-year={dot.events[0].start.year}
-                data-month={dot.monthIndex}
-                style={`--tl-cat: ${catVar(dot.events[0].tag)}`}
-              />
-            ),
-          )
+          scale.dots.map((dot) => (
+            <a
+              class="tl-dot tl-dot--rail"
+              href={`#${dot.events[0].id}`}
+              tabindex="-1"
+              data-tl-dot
+              data-year={dot.events[0].start.year}
+              data-month={dot.monthIndex}
+            />
+          ))
         }
       </div>
 
@@ -113,11 +84,7 @@ const catVar = (tag?: TimelineTag) => {
             data-month={p.monthIndex}
             data-side={p.side}
           >
-            <span
-              class="tl-dot tl-dot--side"
-              aria-hidden="true"
-              style={`--tl-cat: ${catVar(p.event.tag)}`}
-            />
+            <span class="tl-dot tl-dot--side" aria-hidden="true" />
             <p class="tl-meta">
               <span class="tl-date tnum tl-part" style="--d: 0">
                 {formatRange(p.event)}
@@ -341,8 +308,8 @@ const catVar = (tag?: TimelineTag) => {
         dotTops.push(y);
       }
 
-      // Keep pills centered on the rail; nudge vertically to clear nearby dots.
-      // ~16px visual gap: half pill (~11) + half dot (~6) + ~4px breathing room.
+      // Keep year labels centered on the rail; nudge vertically to clear nearby dots.
+      // Half label (~12) + half dot (~6) + ~4px breathing room.
       const PILL_CLEAR = 22;
       const PILL_MIN = 12;
       const clearOfDots = (cand) =>
