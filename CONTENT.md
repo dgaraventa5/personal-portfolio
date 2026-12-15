@@ -114,7 +114,7 @@ Every published post and case study gets a unique title, meta description, canon
 - **`date`:** posts use a full date (`YYYY-MM-DD`); case studies use a year string (`"2024"`). Dates feed JSON-LD and the social card kicker.
 - **`tags`:** become `keywords` in structured data and show on the page. Prefer the same vocabulary as existing entries (Growth, Product Marketing, Crypto, DeFi, etc.).
 - **`cover` / `coverAlt`:** when both are set, the cover appears as the list thumbnail and page hero, and the social card uses it (duotoned) beside the title. Without a cover, the card is text-only on paper. Always write real alt text for `coverAlt`.
-- **Body:** start with a short factual lede that could stand alone if quoted. Use one `h1` (the template provides it) and `h2`/`h3` for sections. Link related case studies, Lore entries or posts where it helps.
+- **Body:** start with a short factual lede that could stand alone if quoted. Use one `h1` (the template provides it) and `h2`/`h3` for sections. Link related case studies, Timeline entries or posts where it helps.
 
 Site-wide facts (name, job title, employer, location, social profiles) live in `src/data/config.ts`. The About copy on the homepage and the third-person bio in `src/data/bio.ts` must stay in sync; `llms.txt` / `llms-full.txt` are generated from those files plus the timeline.
 

@@ -1050,7 +1050,7 @@ a:focus-visible .thumb::after {
   color: var(--accent);
 }
 
-/* Lore: the original vertical timeline (year, rail, one node per event), set in the site system */
+/* Timeline: the original vertical timeline (year, rail, one node per event), set in the site system */
 
 .lore {
   grid-column: 3 / span 8;

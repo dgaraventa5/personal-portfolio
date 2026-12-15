@@ -98,7 +98,7 @@ Your case study content...
 │   │   └── Footer.astro
 │   ├── pages/
 │   │   ├── index.astro        # Home
-│   │   ├── lore.astro         # Career timeline
+│   │   ├── timeline.astro     # Career timeline
 │   │   ├── work/              # Portfolio pages
 │   │   ├── blog/              # Blog pages
 │   │   └── 404.astro
