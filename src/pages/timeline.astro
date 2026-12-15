@@ -1,9 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LoreTimeline from '../components/LoreTimeline.astro';
-import { getTimelineChronological } from '../data/timeline';
-
-const oldest = getTimelineChronological().at(-1);
 ---
 
 <BaseLayout
@@ -15,14 +12,6 @@ const oldest = getTimelineChronological().at(-1);
 >
   <header class="page-head">
     <h1 class="rise">Timeline</h1>
-    {
-      oldest && (
-        <p class="rise rise-2">
-          Newest first. Or <a href={`#${oldest.id}`}>start from {oldest.start.year}</a> and
-          scroll up.
-        </p>
-      )
-    }
   </header>
 
   <LoreTimeline />

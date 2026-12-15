@@ -10,6 +10,13 @@ import {
 import { monthName, paragraphs } from '../lib/content';
 
 const scale = getTimelineScale();
+// Year index: each year links to its newest entry.
+const yearLinks = scale.years.map((mark) => ({
+  year: mark.year,
+  id: scale.placements.find((p) => p.event.start.year === mark.year)?.event.id,
+}));
+const oldest = scale.placements.at(-1)?.event;
+
 const firstYear = scale.years[0]?.year ?? new Date().getFullYear();
 
 const shortMonth = (month?: number) => monthName(month, 'short');
@@ -33,6 +40,40 @@ const formatRange = (event: TimelineEvent) => {
   data-tl-top-pad={TL_TOP_PAD}
   data-tl-bottom-pad={TL_BOTTOM_PAD}
 >
+  <nav class="tl-index" aria-label="Jump to a year">
+    {
+      yearLinks.map((y) => (
+        <a class="tl-index-link tnum" href={`#${y.id}`} data-tl-index={y.year}>
+          {y.year}
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    oldest && (
+      <a
+        class="tl-jump"
+        href={`#${oldest.id}`}
+        aria-label={`Jump to the start, ${oldest.start.year}`}
+        data-tl-jump
+        data-label-down={`Jump to the start, ${oldest.start.year}`}
+        data-label-up="Back to the latest"
+      >
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path
+            d="M8 2.5v11M3.5 9 8 13.5 12.5 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    )
+  }
+
   <p class="tl-year tl-year--mobile" aria-hidden="true">
     <span class="tl-year-val" data-tl-year-mobile>{firstYear}</span>
   </p>
@@ -154,6 +195,8 @@ const formatRange = (event: TimelineEvent) => {
   const initTimeline = (root) => {
     const fill = root.querySelector('[data-tl-fill]');
     const mobileYear = root.querySelector('[data-tl-year-mobile]');
+    const indexLinks = Array.from(root.querySelectorAll('[data-tl-index]'));
+    const jump = root.querySelector('[data-tl-jump]');
     const canvas = root.querySelector('[data-tl-canvas]');
     const rail = root.querySelector('[data-tl-rail]');
     const events = Array.from(root.querySelectorAll('.tl-side[data-tag]'));
@@ -556,6 +599,27 @@ const formatRange = (event: TimelineEvent) => {
       setCurrent(shownNode || metrics[0] || null);
       if (shownNode?.year) currentYear = shownNode.year;
       setMobileYear(currentYear);
+
+      for (const link of indexLinks) {
+        if (link.getAttribute('data-tl-index') === String(currentYear)) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+
+      // On the last entry the jump button turns round and leads back up.
+      if (jump) {
+        const last = metrics[metrics.length - 1];
+        const up = Boolean(last) && shownNode === last;
+        if (jump.classList.contains('is-up') !== up) {
+          jump.classList.toggle('is-up', up);
+          jump.setAttribute(
+            'aria-label',
+            jump.getAttribute(up ? 'data-label-up' : 'data-label-down') || '',
+          );
+        }
+      }
     };
 
     const onScroll = () => {
@@ -567,6 +631,13 @@ const formatRange = (event: TimelineEvent) => {
     const revealTargets = [...events];
 
     root.classList.add('tl-focus');
+    if (jump) {
+      jump.addEventListener('click', (event) => {
+        if (!jump.classList.contains('is-up')) return;
+        event.preventDefault();
+        window.scrollTo(0, 0);
+      });
+    }
     // First paint: stacked measure → timed layout (desktop only).
     layoutTimed();
 

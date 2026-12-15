@@ -1131,6 +1131,72 @@ a:focus-visible .thumb::after {
   transform: scaleY(1);
 }
 
+/* Year index: fixed at the right edge on wide screens. */
+.tl-index {
+  display: none;
+}
+
+@media (min-width: 1081px) {
+  .tl-index {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    right: var(--margin);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    text-align: right;
+  }
+
+  .tl-index-link {
+    padding: 4px 0 4px 16px;
+    font-size: var(--t-meta);
+    line-height: 16px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color var(--dur-hover) var(--ease);
+  }
+
+  .tl-index-link:hover,
+  .tl-index-link[aria-current] {
+    color: var(--ink);
+  }
+
+  .tl-index-link[aria-current] {
+    font-weight: 600;
+  }
+}
+
+/* Jump button: stands in for the year index on narrow screens. */
+.tl-jump {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .tl-jump {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    right: var(--margin);
+    bottom: calc(var(--margin) + env(safe-area-inset-bottom, 0px));
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .tl-jump svg {
+    transition: transform var(--dur-move) var(--ease);
+  }
+
+  .tl-jump.is-up svg {
+    transform: rotate(180deg);
+  }
+}
+
 /* Timed-only chrome (year ticks, year labels, center dots) */
 .tl-year-tick,
 .tl-year-mark,
