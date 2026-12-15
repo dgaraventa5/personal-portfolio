@@ -373,11 +373,16 @@ const catVar = (tag?: TimelineTag) => {
         dotTops.push(y);
       }
 
-      // Year pills sit beside the rail; nudge if any dot is within clear range.
-      const PILL_CLEAR = 36;
+      // Keep pills centered on the rail; nudge vertically to clear nearby dots.
+      // ~16px visual gap: half pill (~11) + half dot (~6) + ~4px breathing room.
+      const PILL_CLEAR = 22;
+      const clearOfDots = (cand) =>
+        dotTops.every((dy) => Math.abs(dy - cand) >= PILL_CLEAR);
+
       for (const pill of yearPills) {
         const m = Number(pill.getAttribute('data-month'));
         let y = yForMonth(m, uniqueAnchors, PX, TOP_PAD);
+
         let nearest = null;
         let nearestDist = Infinity;
         for (const dy of dotTops) {
@@ -387,17 +392,38 @@ const catVar = (tag?: TimelineTag) => {
             nearest = dy;
           }
         }
+
         if (nearest !== null && nearestDist < PILL_CLEAR) {
-          // Push pill away from the nearest dot (prefer further down the rail =
-          // older months, so it stays below Jan/Feb entry dots above).
-          if (nearest <= y) {
-            y = nearest + PILL_CLEAR;
+          // Prefer pushing down the rail (older); if that hits another dot, go up.
+          const primary =
+            nearest <= y ? nearest + PILL_CLEAR : nearest - PILL_CLEAR;
+          const secondary =
+            nearest <= y ? nearest - PILL_CLEAR : nearest + PILL_CLEAR;
+          if (clearOfDots(primary) && primary >= 0) {
+            y = primary;
+          } else if (clearOfDots(secondary) && secondary >= 0) {
+            y = secondary;
           } else {
-            y = nearest - PILL_CLEAR;
+            // Walk outward until clear of every dot.
+            let found = y;
+            for (let step = PILL_CLEAR; step < 240; step += 2) {
+              const a = nearest + step;
+              const b = nearest - step;
+              if (clearOfDots(a)) {
+                found = a;
+                break;
+              }
+              if (b >= 0 && clearOfDots(b)) {
+                found = b;
+                break;
+              }
+            }
+            y = found;
           }
         }
+
         pill.style.top = `${y}px`;
-        pill.style.transform = 'translateY(-50%)';
+        pill.style.transform = 'translate(-50%, -50%)';
       }
 
       layoutSig = nextSig;
