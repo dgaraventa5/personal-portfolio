@@ -46,7 +46,6 @@ export default defineConfig({
       // Coming-soon placeholders stay reachable but out of the sitemap (with noindex).
       filter: (page) =>
         !page.endsWith('/404/') &&
-        !page.endsWith('/timeline/') &&
         !page.endsWith('/work/') &&
         !page.endsWith('/blog/'),
       lastmod: new Date(),

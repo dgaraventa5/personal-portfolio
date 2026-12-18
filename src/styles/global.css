@@ -133,7 +133,6 @@ a:hover {
 /* In-text links carry the accent; navigation and index rows stay ink until hover. */
 .facts dd a,
 .row-body--text a,
-.row-more a,
 .split a,
 .lost-links a {
   color: var(--accent);
@@ -142,7 +141,6 @@ a:hover {
 
 .facts dd a:hover,
 .row-body--text a:hover,
-.row-more a:hover,
 .split a:hover,
 .lost-links a:hover {
   color: var(--ink);
@@ -307,7 +305,6 @@ img {
   display: none;
 }
 
-
 /* Intro: same 12-col rhythm as About - square photo sized to the text block */
 
 .intro {
@@ -433,7 +430,6 @@ img {
   text-wrap: balance;
 }
 
-
 /* Rows: label left, content right */
 
 .row {
@@ -470,11 +466,6 @@ img {
 
 .row-body--text p + p {
   margin-top: 0.85em;
-}
-
-.row-more {
-  margin-top: 22px;
-  font-size: var(--t-small);
 }
 
 /* Index lists */
@@ -724,15 +715,16 @@ a:focus-visible .thumb::after {
   grid-template-columns: subgrid;
   /* Sit the intro's last line on the title's baseline. */
   align-items: last baseline;
-  padding-block: clamp(72px, 9vw, 136px) clamp(40px, 5vw, 72px);
+  /* Compact: the title is a label for the page, not a banner. */
+  padding-block: clamp(40px, 4vw, 56px) clamp(20px, 2vw, 28px);
 }
 
 .page-head h1 {
   grid-column: 1 / span 7;
-  font-size: var(--t-display);
+  font-size: var(--t-headline);
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .page-head p {
@@ -1050,68 +1042,323 @@ a:focus-visible .thumb::after {
   color: var(--accent);
 }
 
-/* Timeline: the original vertical timeline (year, rail, one node per event), set in the site system */
+/* Timeline: time-scaled center rail; sides alternate by chronology */
 
 .lore {
-  grid-column: 3 / span 8;
-  overflow-x: clip;
-  padding-block: clamp(40px, 4vw, 56px) clamp(64px, 7vw, 112px);
-  border-top: 1px solid var(--rule);
-}
-
-.lore-year + .lore-year {
-  margin-top: 64px;
-}
-
-.lore-year-h {
-  margin-bottom: 30px;
-  font-size: var(--t-figure);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--muted);
-}
-
-.tl-event {
+  --tl-gutter: 28px;
+  --tl-rail-w: 11px;
+  grid-column: 2 / span 10;
   position: relative;
-  padding: 18px 0 48px 40px;
+  overflow-x: clip;
+  /* The rail brings its own lead-in, so the top stays tight. */
+  padding-block: clamp(12px, 1.5vw, 20px) clamp(64px, 7vw, 112px);
   border-top: 1px solid var(--rule);
-  scroll-margin-top: 24px;
 }
 
-.tl-event:last-child {
-  padding-bottom: 0;
+.tl-year--mobile {
+  display: none;
+  margin: 0;
+  visibility: hidden;
 }
 
-.tl-event::before {
-  content: '';
+.tl-js .tl-year--mobile {
+  visibility: visible;
+}
+
+.tl-year-val {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-stream {
+  position: relative;
+  min-width: 0;
+}
+
+/*
+ * Default / no-JS: stacked chronological list (no overlap).
+ * Desktop timed layout (absolute + month rail) only after .tl-js.tl-timed.
+ */
+.tl-canvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 31px;
+  min-height: 0;
+}
+
+.tl-rail {
   position: absolute;
-  left: 5px;
+  left: 8px;
   top: 0;
   bottom: 0;
   width: 1px;
-  background: var(--rule-strong);
+  margin-left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tl-rail-track,
+.tl-rail-fill {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+}
+
+.tl-rail-track {
+  background: var(--rule);
+}
+
+.tl-rail-fill {
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+  opacity: 0;
+}
+
+.tl-js .tl-rail-fill {
+  opacity: 1;
+}
+
+.tl-static .tl-rail-fill {
+  transform: scaleY(1);
+}
+
+/* Jump button: a quiet way to the oldest entry, and back from it. */
+.tl-jump {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  right: var(--margin);
+  bottom: calc(var(--margin) + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--muted);
+  transition:
+    color var(--dur-hover) var(--ease),
+    border-color var(--dur-hover) var(--ease);
+}
+
+.tl-jump:hover,
+.tl-jump:focus-visible {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.tl-jump svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--dur-move) var(--ease);
+}
+
+.tl-jump.is-up svg {
+  transform: rotate(180deg);
+}
+
+/* Full-size touch target on phones and tablets. */
+@media (max-width: 1080px) {
+  .tl-jump {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Timed-only chrome (year ticks, year labels, center dots) */
+.tl-year-tick,
+.tl-year-mark,
+.tl-dot--rail {
+  display: none;
+}
+
+.tl-side {
+  position: relative;
+  min-width: 0;
+  /* A linked entry lands with its dot just above the rail tip (52vh). */
+  scroll-margin-top: calc(52vh - 36px);
+  z-index: 1;
+  padding: 16px 0 32px;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+}
+
+.tl-side--left .tl-meta {
+  justify-content: flex-start;
+}
+
+.tl-side--left .tl-body {
+  margin-left: 0;
+  text-align: left;
+}
+
+.tl-side--left .tl-title,
+.tl-side--left .tl-org {
+  text-wrap: balance;
 }
 
 .tl-dot {
   position: absolute;
-  left: 0;
-  top: -6px;
+  z-index: 2;
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  border: 1.5px solid var(--accent);
+  border: 1.5px solid var(--rule-strong);
   background: var(--bg);
-  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
+  box-sizing: border-box;
 }
 
-.tl-event[data-type='career'] .tl-dot {
+.tl-dot--side {
+  display: block;
+  left: -28px;
+  right: auto;
+  top: 18px;
+  border-color: var(--rule-strong);
+}
+
+.tl-js .tl-dot--side {
+  background: var(--bg);
+  border-color: var(--rule-strong);
+}
+
+.tl-js .tl-dot--side.is-lit,
+.tl-js .tl-side.is-lit .tl-dot--side {
   background: var(--accent);
+  border-color: var(--accent);
 }
 
-.tl-event:hover .tl-dot,
-.tl-event:target .tl-dot {
-  transform: scale(1.3);
+/* Desktop timed split: measured heights → absolute positions on a month scale */
+@media (min-width: 961px) {
+  .tl-js.tl-timed .tl-canvas {
+    display: block;
+    padding-left: 0;
+    height: var(--tl-h, auto);
+    min-height: 40vh;
+  }
+
+  .tl-js.tl-timed .tl-rail {
+    left: 50%;
+    top: 0;
+    bottom: auto;
+    margin-left: -0.5px;
+  }
+
+  .tl-js.tl-timed .tl-year-tick {
+    display: block;
+    position: absolute;
+    left: 50%;
+    width: 9px;
+    height: 1px;
+    margin-left: -4.5px;
+    background: var(--rule-strong);
+    transform: translateY(-0.5px);
+    z-index: 1;
+  }
+
+  /* Centered on the rail; the script nudges it vertically to clear nearby dots */
+  .tl-js.tl-timed .tl-year-mark {
+    display: block;
+    position: absolute;
+    left: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    padding: 5px 0;
+    background: var(--bg);
+    font-size: var(--t-meta);
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .tl-js.tl-timed .tl-dot--rail {
+    display: block;
+    left: 50%;
+    z-index: 4;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  /* Larger hit area than the 11px dot. */
+  .tl-js.tl-timed .tl-dot--rail::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+  }
+
+  .tl-js.tl-timed .tl-dot--rail.is-current {
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+
+  .tl-js.tl-timed .tl-dot--rail {
+    border-color: var(--rule-strong);
+  }
+
+  .tl-js.tl-timed .tl-dot--rail:not(.is-lit) {
+    background: var(--bg);
+    border-color: var(--rule-strong);
+  }
+
+  .tl-js.tl-timed .tl-dot--rail.is-lit {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* The current dot is always filled, even before the rail tip reaches it. */
+  .tl-js.tl-timed .tl-dot--rail.is-current {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .tl-js.tl-timed .tl-dot--rail:hover {
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+
+  .tl-js.tl-timed .tl-dot--side {
+    display: none;
+  }
+
+  .tl-js.tl-timed .tl-side {
+    scroll-margin-top: calc(52vh - 12px);
+    position: absolute;
+    width: calc(50% - var(--tl-gutter) - var(--tl-rail-w) / 2);
+    top: var(--tl-top, 0);
+    padding: 0;
+    border-top: none;
+  }
+
+  .tl-js.tl-timed .tl-side--left {
+    right: calc(50% + var(--tl-gutter) + var(--tl-rail-w) / 2);
+    left: auto;
+    text-align: right;
+    padding-right: 2px;
+  }
+
+  .tl-js.tl-timed .tl-side--right {
+    left: calc(50% + var(--tl-gutter) + var(--tl-rail-w) / 2);
+    right: auto;
+    text-align: left;
+    padding-left: 2px;
+  }
+
+  .tl-js.tl-timed .tl-side--left .tl-meta {
+    justify-content: flex-end;
+  }
+
+  /* Meta, title and company hug the rail; running text stays flush left. */
+  .tl-js.tl-timed .tl-side--left .tl-body {
+    width: fit-content;
+    margin-left: auto;
+    text-align: left;
+  }
 }
 
 .tl-meta {
@@ -1119,15 +1366,35 @@ a:focus-visible .thumb::after {
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 12px;
+  row-gap: 4px;
   font-size: var(--t-small);
   color: var(--muted);
 }
 
-.tl-type {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.01em;
-  color: var(--accent);
+.tl-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tl-title-link:hover,
+.tl-title-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/*
+ * One entry at a time: the script fades each entry with scroll position.
+ * will-change keeps the fade on the compositor.
+ */
+.tl-focus .tl-side {
+  will-change: opacity;
+}
+
+.tl-focus .tl-side.is-current .tl-dot--side {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.45);
 }
 
 .tl-title {
@@ -1139,9 +1406,15 @@ a:focus-visible .thumb::after {
   text-wrap: balance;
 }
 
+.tl-org {
+  margin-top: 4px;
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
 .tl-body {
   margin-top: 14px;
-  max-width: 36em;
+  max-width: 34em;
   color: var(--ink-2);
   text-wrap: pretty;
 }
@@ -1150,21 +1423,55 @@ a:focus-visible .thumb::after {
   margin-top: 0.75em;
 }
 
-.tl-tags {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 18px;
-  font-size: var(--t-meta);
+.tl-body--placeholder {
   color: var(--muted);
 }
 
-.tl-tags li + li::before {
-  content: '\00b7';
-  padding-inline: 0.55em;
-  color: var(--accent);
-}
-
+/* Progressive reveal: only after JS opts in, and only if motion is OK. */
 @media (prefers-reduced-motion: no-preference) {
+  .tl-js .tl-dot {
+    transition:
+      transform 0.25s var(--ease),
+      background-color 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+  }
+
+  .tl-js .tl-part {
+    opacity: 0;
+    transition:
+      opacity 0.55s var(--ease),
+      transform 0.55s var(--ease),
+      color 0.35s var(--ease);
+    transition-delay: calc(var(--d, 0) * 55ms);
+  }
+
+  .tl-js .tl-side--left .tl-part {
+    transform: translate3d(-12px, 0, 0);
+  }
+
+  .tl-js .tl-side--right .tl-part {
+    transform: translate3d(12px, 0, 0);
+  }
+
+  /* Single column: every entry comes in from the same side. */
+  @media (max-width: 960px) {
+    .tl-js .tl-side--left .tl-part {
+      transform: translate3d(12px, 0, 0);
+    }
+  }
+
+  .tl-js .is-in.tl-part,
+  .tl-js .is-in .tl-part {
+    opacity: 1;
+    transform: none;
+  }
+
+  .tl-js.tl-static .tl-part {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .reveal [data-reveal] {
     transition:
       opacity 0.6s var(--ease),
@@ -1297,10 +1604,112 @@ a:focus-visible .thumb::after {
     grid-column: 5 / -1;
   }
   .lore {
-    grid-column: 2 / span 10;
+    grid-column: 1 / -1;
+    padding-inline: 0;
   }
   .hero {
     grid-column: 2 / 12;
+  }
+}
+
+/* Single-column timeline below desktop split */
+@media (max-width: 960px) {
+  .lore {
+    --tl-gutter: 16px;
+  }
+
+  .tl-year--mobile {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin: 0 0 16px;
+    padding: 14px 0 10px;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--muted);
+    background: var(--bg);
+  }
+
+  .tl-canvas {
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-left: 31px;
+  }
+
+  .tl-rail {
+    left: 8px;
+    margin-left: 0;
+    height: auto !important;
+  }
+
+  .tl-year-tick,
+  .tl-year-mark,
+  .tl-dot--rail {
+    display: none;
+  }
+
+  .tl-side {
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    width: auto;
+    padding: 16px 0 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .tl-side--left,
+  .tl-side--right {
+    text-align: left;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Empty scroll between entries so one shows at a time. */
+  .tl-focus .tl-side {
+    margin-bottom: 32vh;
+    margin-bottom: 32svh;
+  }
+
+  .tl-focus .tl-side:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .tl-side--left .tl-meta {
+    justify-content: flex-start;
+  }
+
+  .tl-side--left .tl-body {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .tl-dot--side {
+    display: block;
+    left: -28px;
+    right: auto;
+    top: 18px;
+    border-color: var(--rule-strong);
+  }
+
+  .tl-js .tl-dot--side {
+    background: var(--bg);
+    border-color: var(--rule-strong);
+  }
+
+  .tl-js .tl-dot--side.is-lit,
+  .tl-js .tl-side.is-lit .tl-dot--side {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .tl-body {
+    max-width: none;
   }
 }
 
@@ -1427,16 +1836,6 @@ a:focus-visible .thumb::after {
   }
   .lore {
     grid-column: 1 / -1;
-  }
-  .lore-year + .lore-year {
-    margin-top: 48px;
-  }
-  .lore-year-h {
-    margin-bottom: 22px;
-  }
-  .tl-event {
-    padding-left: 28px;
-    padding-bottom: 40px;
   }
   .lost {
     grid-column: 1 / -1;

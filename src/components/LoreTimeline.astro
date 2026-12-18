@@ -1,39 +1,673 @@
 ---
-// Full timeline. Not rendered while /timeline/ is a Coming soon placeholder.
-// Restore: import this in src/pages/timeline.astro and replace the placeholder markup.
-import { getEventsByYear } from '../data/timeline';
+import {
+  getTimelineScale,
+  TL_BOTTOM_PAD,
+  TL_CARD_PAD,
+  TL_PX_PER_MONTH,
+  TL_TOP_PAD,
+  type TimelineEvent,
+} from '../data/timeline';
 import { monthName, paragraphs } from '../lib/content';
 
-const eventsByYear = getEventsByYear();
-const typeLabel = { career: 'Career', education: 'Education', milestone: 'Milestone', personal: 'Personal' } as const;
+const scale = getTimelineScale();
+const oldest = scale.placements.at(-1)?.event;
+
+const firstYear = scale.years[0]?.year ?? new Date().getFullYear();
+
+const shortMonth = (month?: number) => monthName(month, 'short');
+
+const formatDate = (d: { year: number; month?: number }) =>
+  [shortMonth(d.month), d.year].filter(Boolean).join(' ');
+
+const formatRange = (event: TimelineEvent) => {
+  const start = formatDate(event.start);
+  if (event.end === 'present') return `${start} to Today`;
+  if (!event.end) return start;
+  return `${start} to ${formatDate(event.end)}`;
+};
 ---
 
-<div class="lore">
-  {eventsByYear.map(({ year, events }) => (
-    <section class="lore-year" aria-labelledby={`y${year}`}>
-      <h2 class="lore-year-h tnum" id={`y${year}`} data-reveal="fade">{year}</h2>
-      <ol class="tl">
-        {events.map((event, index) => (
-          <li class="tl-event" id={event.id} data-type={event.type} data-reveal="slide" style={`--i: ${index}`}>
-            <span class="tl-dot" aria-hidden="true"></span>
-            <article class="tl-card">
-              <p class="tl-meta">
-                <span class="tl-type">{typeLabel[event.type]}</span>
-                <span class="tl-date tnum">{[monthName(event.month), event.year].filter(Boolean).join(' ')}</span>
+<div
+  class="lore"
+  data-timeline
+  data-tl-px={TL_PX_PER_MONTH}
+  data-tl-card-pad={TL_CARD_PAD}
+  data-tl-top-pad={TL_TOP_PAD}
+  data-tl-bottom-pad={TL_BOTTOM_PAD}
+>
+  {
+    oldest && (
+      <a
+        class="tl-jump"
+        href={`#${oldest.id}`}
+        aria-label={`Jump to the start, ${oldest.start.year}`}
+        data-tl-jump
+        data-label-down={`Jump to the start, ${oldest.start.year}`}
+        data-label-up="Back to the latest"
+      >
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path
+            d="M8 2.5v11M3.5 9 8 13.5 12.5 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    )
+  }
+
+  <p class="tl-year tl-year--mobile" aria-hidden="true">
+    <span class="tl-year-val" data-tl-year-mobile>{firstYear}</span>
+  </p>
+
+  <div class="tl-stream">
+    <div class="tl-canvas" data-tl-canvas>
+      <div class="tl-rail" aria-hidden="true" data-tl-rail>
+        <span class="tl-rail-track"></span>
+        <span class="tl-rail-fill" data-tl-fill></span>
+
+        {
+          scale.ticks.map((tick) => (
+            <span class="tl-year-tick" data-tl-tick data-month={tick.monthIndex} />
+          ))
+        }
+
+        {
+          scale.years.map((mark) => (
+            <span
+              class="tl-year-mark"
+              data-tl-year-pill
+              data-month={mark.monthIndex}
+              >{mark.year}</span
+            >
+          ))
+        }
+
+        {
+          scale.dots.map((dot) => (
+            <a
+              class="tl-dot tl-dot--rail"
+              href={`#${dot.events[0].id}`}
+              tabindex="-1"
+              data-tl-dot
+              data-year={dot.events[0].start.year}
+              data-month={dot.monthIndex}
+            />
+          ))
+        }
+      </div>
+
+      {
+        scale.placements.map((p) => (
+          <article
+            class:list={['tl-card', 'tl-side', `tl-side--${p.side}`]}
+            id={p.event.id}
+            data-tag={p.event.tag}
+            data-year={p.event.start.year}
+            data-month={p.monthIndex}
+            data-side={p.side}
+          >
+            <span class="tl-dot tl-dot--side" aria-hidden="true" />
+            <p class="tl-meta">
+              <span class="tl-date tnum tl-part" style="--d: 0">
+                {formatRange(p.event)}
+              </span>
+            </p>
+            <h3 class="tl-title tl-part" style="--d: 2">
+              <a class="tl-title-link" href={`#${p.event.id}`}>{p.event.title}</a>
+            </h3>
+            {p.event.org && (
+              <p class="tl-org tl-part" style="--d: 3">
+                {p.event.org}
               </p>
-              <h3 class="tl-title">{event.title}</h3>
-              <div class="tl-body">
-                {paragraphs(event.description).map((p) => <p>{p}</p>)}
+            )}
+            {p.event.body && (
+              <div
+                class:list={[
+                  'tl-body',
+                  'tl-part',
+                  { 'tl-body--placeholder': p.event.placeholder },
+                ]}
+                style="--d: 4"
+              >
+                {paragraphs(p.event.body).map((para) => (
+                  <p>{para}</p>
+                ))}
               </div>
-              {event.tags.length > 0 && (
-                <ul class="tl-tags" aria-label="Tags">
-                  {event.tags.map((tag) => <li>{tag}</li>)}
-                </ul>
-              )}
-            </article>
-          </li>
-        ))}
-      </ol>
-    </section>
-  ))}
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
 </div>
+
+<script>
+  const reduceMotion = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const num = (el, attr, fallback) => {
+    const v = Number(el.getAttribute(attr));
+    return Number.isFinite(v) ? v : fallback;
+  };
+
+  /** Piecewise month → Y from event anchors (newest at top). */
+  const yForMonth = (monthIndex, anchors, pxPerMonth, topPad) => {
+    if (anchors.length === 0) return topPad;
+    if (monthIndex >= anchors[0].month) {
+      return anchors[0].top - (monthIndex - anchors[0].month) * pxPerMonth;
+    }
+    const last = anchors[anchors.length - 1];
+    if (monthIndex <= last.month) {
+      return last.top + (last.month - monthIndex) * pxPerMonth;
+    }
+    for (let i = 0; i < anchors.length - 1; i += 1) {
+      const a = anchors[i];
+      const b = anchors[i + 1];
+      if (monthIndex <= a.month && monthIndex >= b.month) {
+        const span = a.month - b.month;
+        if (span === 0) return a.top;
+        const t = (a.month - monthIndex) / span;
+        return a.top + t * (b.top - a.top);
+      }
+    }
+    return last.top;
+  };
+
+  const initTimeline = (root) => {
+    const fill = root.querySelector('[data-tl-fill]');
+    const mobileYear = root.querySelector('[data-tl-year-mobile]');
+    const jump = root.querySelector('[data-tl-jump]');
+    const canvas = root.querySelector('[data-tl-canvas]');
+    const rail = root.querySelector('[data-tl-rail]');
+    const events = Array.from(root.querySelectorAll('.tl-side[data-tag]'));
+    const railDots = Array.from(root.querySelectorAll('[data-tl-dot]'));
+    const ticks = Array.from(root.querySelectorAll('[data-tl-tick]'));
+    const yearPills = Array.from(root.querySelectorAll('[data-tl-year-pill]'));
+    if (!fill || !canvas || events.length === 0) return;
+
+    const PX = num(root, 'data-tl-px', 14);
+    const CARD_PAD = num(root, 'data-tl-card-pad', 28);
+    const TOP_PAD = num(root, 'data-tl-top-pad', 52);
+    const BOTTOM_PAD = num(root, 'data-tl-bottom-pad', 64);
+
+    const setMobileYear = (year) => {
+      if (mobileYear && mobileYear.textContent !== year) {
+        mobileYear.textContent = year;
+      }
+    };
+
+    const staticMotion = reduceMotion();
+    root.classList.add('tl-js');
+    if (staticMotion) root.classList.add('tl-static');
+
+    let railTop = 0;
+    let railHeight = 1;
+    let ticking = false;
+    let layoutTicking = false;
+    let layoutSig = '';
+    let metrics = [];
+    /** Cached document boxes for the scroll-linked fade. */
+    let boxes = [];
+
+    // One entry on screen at a time: an entry fades in as its top rises
+    // through the lower band and fades out as its bottom leaves the upper band.
+    const FADE_IN_START = 0.85;
+    const FADE_IN_END = 0.62;
+    const FADE_OUT_START = 0.42;
+    const FADE_OUT_END = 0.18;
+    /** Empty scroll between entries, as a share of the viewport height. */
+    const GAP_VH = 0.32;
+    /** Entering entries rise this far as they fade in (desktop only). */
+    const SLIDE_PX = 14;
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+    const isCompact = () => window.matchMedia('(max-width: 960px)').matches;
+
+    /**
+     * Measure real card heights, then stretch the piecewise month scale so
+     * same-side cards never overlap. Both sides share one rail scale.
+     */
+    const layoutTimed = () => {
+      if (isCompact()) {
+        root.classList.remove('tl-timed');
+        canvas.style.removeProperty('--tl-h');
+        canvas.style.removeProperty('height');
+        if (rail) {
+          rail.style.removeProperty('height');
+          rail.style.removeProperty('top');
+        }
+        for (const el of events) {
+          el.style.removeProperty('--tl-top');
+          el.style.removeProperty('top');
+        }
+        return;
+      }
+
+      // Enter timed mode at column width first, park cards at 0, then measure.
+      root.classList.add('tl-timed');
+      for (const el of events) {
+        el.style.setProperty('--tl-top', '0px');
+      }
+      canvas.style.height = 'auto';
+      void canvas.offsetHeight;
+
+      const items = events
+        .map((el) => ({
+          el,
+          id: el.id,
+          month: Number(el.getAttribute('data-month')) || 0,
+          side: el.getAttribute('data-side') === 'right' ? 'right' : 'left',
+          year: el.dataset.year || '',
+          height: Math.ceil(el.getBoundingClientRect().height),
+        }));
+
+      items.sort((a, b) => b.month - a.month || a.id.localeCompare(b.id));
+
+      const nextSig = `${window.innerWidth}x${window.innerHeight}|${items.map((it) => `${it.id}:${it.height}`).join(',')}`;
+      const tops = new Array(items.length);
+      const gap = Math.round(window.innerHeight * GAP_VH);
+      let maxBottom = 0;
+
+      // Entries follow one another down the rail with a gap of empty scroll
+      // between them. Two entries from the same month share a row.
+      for (let i = 0; i < items.length; i += 1) {
+        const item = items[i];
+        const prev = items[i - 1];
+        if (i === 0) {
+          tops[i] = TOP_PAD;
+        } else if (prev.month === item.month && prev.side !== item.side) {
+          tops[i] = tops[i - 1];
+        } else {
+          tops[i] = maxBottom + gap;
+        }
+        maxBottom = Math.max(maxBottom, tops[i] + item.height);
+      }
+
+      let canvasH = BOTTOM_PAD;
+      for (let i = 0; i < items.length; i += 1) {
+        canvasH = Math.max(canvasH, tops[i] + items[i].height + BOTTOM_PAD);
+      }
+
+      const anchors = items.map((item, i) => ({
+        month: item.month,
+        top: tops[i],
+      }));
+
+      const uniqueAnchors = [];
+      for (const a of anchors) {
+        const prev = uniqueAnchors[uniqueAnchors.length - 1];
+        if (prev && prev.month === a.month) continue;
+        uniqueAnchors.push(a);
+      }
+
+      canvas.style.setProperty('--tl-h', `${canvasH}px`);
+      canvas.style.height = `${canvasH}px`;
+      if (rail) {
+        rail.style.top = '0px';
+        rail.style.height = `${canvasH}px`;
+      }
+
+      for (let i = 0; i < items.length; i += 1) {
+        const top = tops[i];
+        items[i].el.style.setProperty('--tl-top', `${top}px`);
+        items[i].el.dataset.top = String(top);
+      }
+
+      for (const tick of ticks) {
+        const m = Number(tick.getAttribute('data-month'));
+        tick.style.top = `${yForMonth(m, uniqueAnchors, PX, TOP_PAD)}px`;
+      }
+
+      const dotTops = [];
+      for (const dot of railDots) {
+        const m = Number(dot.getAttribute('data-month'));
+        const owner = items.find((it) => it.month === m);
+        if (!owner) continue;
+        const y = tops[items.indexOf(owner)];
+        dot.style.top = `${y}px`;
+        dotTops.push(y);
+      }
+
+      // Keep year labels centered on the rail; nudge vertically to clear nearby dots.
+      // Half label (~12) + half dot (~6) + ~4px breathing room.
+      const PILL_CLEAR = 22;
+      const PILL_MIN = 12;
+      const clearOfDots = (cand) =>
+        dotTops.every((dy) => Math.abs(dy - cand) >= PILL_CLEAR);
+
+      for (const pill of yearPills) {
+        const m = Number(pill.getAttribute('data-month'));
+        // The newest year's boundary sits above the first dot; keep it on canvas.
+        let y = Math.max(PILL_MIN, yForMonth(m, uniqueAnchors, PX, TOP_PAD));
+
+        let nearest = null;
+        let nearestDist = Infinity;
+        for (const dy of dotTops) {
+          const d = Math.abs(dy - y);
+          if (d < nearestDist) {
+            nearestDist = d;
+            nearest = dy;
+          }
+        }
+
+        if (nearest !== null && nearestDist < PILL_CLEAR) {
+          // Prefer pushing down the rail (older); if that hits another dot, go up.
+          const primary =
+            nearest <= y ? nearest + PILL_CLEAR : nearest - PILL_CLEAR;
+          const secondary =
+            nearest <= y ? nearest - PILL_CLEAR : nearest + PILL_CLEAR;
+          if (clearOfDots(primary) && primary >= PILL_MIN) {
+            y = primary;
+          } else if (clearOfDots(secondary) && secondary >= PILL_MIN) {
+            y = secondary;
+          } else {
+            // Walk outward until clear of every dot.
+            let found = y;
+            for (let step = PILL_CLEAR; step < 240; step += 2) {
+              const a = nearest + step;
+              const b = nearest - step;
+              if (clearOfDots(a)) {
+                found = a;
+                break;
+              }
+              if (b >= PILL_MIN && clearOfDots(b)) {
+                found = b;
+                break;
+              }
+            }
+            y = found;
+          }
+        }
+
+        pill.style.top = `${y}px`;
+        pill.style.transform = 'translate(-50%, -50%)';
+      }
+
+      layoutSig = nextSig;
+    };
+
+    const scheduleLayout = () => {
+      if (layoutTicking) return;
+      layoutTicking = true;
+      requestAnimationFrame(() => {
+        layoutTicking = false;
+        // Skip no-op ResizeObserver loops once positions are stable.
+        if (root.classList.contains('tl-timed') && !isCompact()) {
+          const probe = events
+            .map((el) => ({
+              id: el.id,
+              month: Number(el.getAttribute('data-month')) || 0,
+              height: Math.ceil(el.getBoundingClientRect().height),
+            }))
+            .sort((a, b) => b.month - a.month || a.id.localeCompare(b.id))
+            .map((it) => `${it.id}:${it.height}`)
+            .join(',');
+          const probeSig = `${window.innerWidth}x${window.innerHeight}|${probe}`;
+          if (probeSig === layoutSig) {
+            measureScroll();
+            update();
+            return;
+          }
+        }
+        layoutTimed();
+        measureScroll();
+        update();
+      });
+    };
+
+    const measureScroll = () => {
+      const compact = isCompact();
+      const stream = root.querySelector('.tl-stream');
+      const shown = events;
+      const shownDots = railDots;
+      const firstDot = compact
+        ? shown[0].querySelector('.tl-dot--side')
+        : shownDots[0];
+      const lastEvent = shown[shown.length - 1];
+      if (!firstDot || !stream || !lastEvent) return;
+
+      const streamRect = stream.getBoundingClientRect();
+      const firstRect = firstDot.getBoundingClientRect();
+      const lastRect = lastEvent.getBoundingClientRect();
+      const scrollY = window.scrollY || window.pageYOffset;
+
+      const topDoc = firstRect.top + scrollY + firstRect.height / 2;
+      const bottomDoc = lastRect.bottom + scrollY;
+      railTop = topDoc;
+      railHeight = Math.max(1, bottomDoc - topDoc);
+
+      const streamTopDoc = streamRect.top + scrollY;
+      if (rail && compact) {
+        rail.style.top = `${topDoc - streamTopDoc}px`;
+        rail.style.height = `${railHeight}px`;
+      } else if (rail && !compact) {
+        rail.style.top = '0px';
+        rail.style.height = `${canvas.offsetHeight}px`;
+        const canvasTop = canvas.getBoundingClientRect().top + scrollY;
+        railTop = canvasTop;
+        railHeight = Math.max(1, canvas.offsetHeight);
+      }
+
+      // Measure at rest, without the entering offset.
+      for (const el of shown) el.style.transform = '';
+      boxes = shown.map((el) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          el,
+          top: rect.top + scrollY,
+          height: rect.height,
+          dir: compact ? 0 : el.getAttribute('data-side') === 'right' ? 1 : -1,
+        };
+      });
+
+      if (compact) {
+        metrics = shown.map((side) => {
+          const dot = side.querySelector('.tl-dot--side');
+          const rect = (dot || side).getBoundingClientRect();
+          return {
+            sides: [side],
+            dots: dot ? [dot] : [],
+            top: rect.top + scrollY + rect.height / 2,
+            year: side.dataset.year || '',
+          };
+        });
+      } else {
+        metrics = shownDots.map((dot) => {
+          const rect = dot.getBoundingClientRect();
+          const month = dot.getAttribute('data-month') || '';
+          const sides = shown.filter(
+            (side) => side.getAttribute('data-month') === month,
+          );
+          return {
+            sides,
+            dots: [dot],
+            top: rect.top + scrollY + rect.height / 2,
+            year: dot.dataset.year || '',
+          };
+        });
+      }
+    };
+
+    const lightNode = (node) => {
+      for (const dot of node.dots) {
+        if (!dot.classList.contains('is-lit')) dot.classList.add('is-lit');
+      }
+      for (const side of node.sides) {
+        if (!side.classList.contains('is-lit')) side.classList.add('is-lit');
+        const sideDot = side.querySelector('.tl-dot--side');
+        if (sideDot) sideDot.classList.add('is-lit');
+      }
+    };
+
+    let currentNode = null;
+
+    /** The entry on screen gets the larger, filled dot. */
+    const setCurrent = (node) => {
+      if (node === currentNode) return;
+      if (currentNode) {
+        for (const dot of currentNode.dots) dot.classList.remove('is-current');
+        for (const side of currentNode.sides) side.classList.remove('is-current');
+      }
+      currentNode = node;
+      if (!node) return;
+      for (const dot of node.dots) dot.classList.add('is-current');
+      for (const side of node.sides) side.classList.add('is-current');
+    };
+
+    /** Scroll-linked fade: returns the node that is most visible. */
+    const fadeEntries = (scrollY, atEnd) => {
+      const vh = window.innerHeight || 1;
+      let best = null;
+      let bestOp = -1;
+      for (let i = 0; i < boxes.length; i += 1) {
+        const box = boxes[i];
+        const top = (box.top - scrollY) / vh;
+        const bottom = (box.top + box.height - scrollY) / vh;
+        // The first entry is there on load; the last never leaves.
+        let fadeIn =
+          i === 0
+            ? 1
+            : clamp01((FADE_IN_START - top) / (FADE_IN_START - FADE_IN_END));
+        const fadeOut =
+          i === boxes.length - 1
+            ? 1
+            : clamp01((bottom - FADE_OUT_END) / (FADE_OUT_START - FADE_OUT_END));
+        if (atEnd && i === boxes.length - 1) fadeIn = 1;
+        const op = Math.min(fadeIn, fadeOut);
+        box.el.style.opacity = op.toFixed(3);
+        box.el.style.pointerEvents = op < 0.05 ? 'none' : '';
+        box.el.style.transform =
+          staticMotion || box.dir === 0 || fadeIn === 1
+            ? ''
+            : `translate3d(0, ${((1 - fadeIn) * SLIDE_PX).toFixed(2)}px, 0)`;
+        if (op >= bestOp) {
+          bestOp = op;
+          best = box.el;
+        }
+      }
+      return best;
+    };
+
+    const update = () => {
+      ticking = false;
+      const scrollY = window.scrollY || window.pageYOffset;
+      const tip = scrollY + window.innerHeight * 0.52;
+
+      if (staticMotion || root.classList.contains('tl-static')) {
+        fill.style.transform = 'scaleY(1)';
+      } else {
+        const progress = Math.min(1, Math.max(0, (tip - railTop) / railHeight));
+        fill.style.transform = `scaleY(${progress})`;
+      }
+
+      const atEnd =
+        scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+
+      let currentYear = metrics[0]?.year || mobileYear?.textContent || '';
+      for (const node of metrics) {
+        if (node.top <= tip) {
+          lightNode(node);
+          currentYear = node.year || currentYear;
+        } else if (staticMotion || root.classList.contains('tl-static')) {
+          lightNode(node);
+        }
+      }
+
+      const shownEl = fadeEntries(scrollY, atEnd);
+      const shownNode = metrics.find((node) => node.sides.includes(shownEl));
+      setCurrent(shownNode || metrics[0] || null);
+      if (shownNode?.year) currentYear = shownNode.year;
+      setMobileYear(currentYear);
+
+      // On the last entry the jump button turns round and leads back up.
+      if (jump) {
+        const last = metrics[metrics.length - 1];
+        const up = Boolean(last) && shownNode === last;
+        if (jump.classList.contains('is-up') !== up) {
+          jump.classList.toggle('is-up', up);
+          jump.setAttribute(
+            'aria-label',
+            jump.getAttribute(up ? 'data-label-up' : 'data-label-down') || '',
+          );
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    const revealTargets = [...events];
+
+    root.classList.add('tl-focus');
+    if (jump) {
+      jump.addEventListener('click', (event) => {
+        if (!jump.classList.contains('is-up')) return;
+        event.preventDefault();
+        window.scrollTo(0, 0);
+      });
+    }
+    // First paint: stacked measure → timed layout (desktop only).
+    layoutTimed();
+
+    if (staticMotion) {
+      for (const el of revealTargets) el.classList.add('is-lit', 'is-in');
+      for (const dot of railDots) dot.classList.add('is-lit');
+      for (const side of events) {
+        const sideDot = side.querySelector('.tl-dot--side');
+        if (sideDot) sideDot.classList.add('is-lit');
+      }
+      measureScroll();
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', scheduleLayout, { passive: true });
+      return;
+    }
+
+    // Entry visibility is scroll-linked, so the parts need no reveal of their own.
+    for (const el of revealTargets) el.classList.add('is-in');
+
+    measureScroll();
+    update();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', scheduleLayout, { passive: true });
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => scheduleLayout());
+      ro.observe(canvas);
+      for (const el of events) ro.observe(el);
+    }
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onMotionChange = () => {
+      if (!motionQuery.matches) return;
+      root.classList.add('tl-static');
+      for (const el of revealTargets) el.classList.add('is-lit', 'is-in');
+      for (const dot of railDots) dot.classList.add('is-lit');
+      fill.style.transform = 'scaleY(1)';
+      update();
+    };
+    if (typeof motionQuery.addEventListener === 'function') {
+      motionQuery.addEventListener('change', onMotionChange);
+    }
+  };
+
+  const boot = () => {
+    const root = document.querySelector('[data-timeline]');
+    if (root) initTimeline(root);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+</script>
