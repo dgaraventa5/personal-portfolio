@@ -722,15 +722,16 @@ a:focus-visible .thumb::after {
   grid-template-columns: subgrid;
   /* Sit the intro's last line on the title's baseline. */
   align-items: last baseline;
-  padding-block: clamp(72px, 9vw, 136px) clamp(40px, 5vw, 72px);
+  /* Compact: the title is a label for the page, not a banner. */
+  padding-block: clamp(40px, 4vw, 56px) clamp(20px, 2vw, 28px);
 }
 
 .page-head h1 {
   grid-column: 1 / span 7;
-  font-size: var(--t-display);
+  font-size: var(--t-headline);
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .page-head p {
@@ -1056,7 +1057,8 @@ a:focus-visible .thumb::after {
   grid-column: 2 / span 10;
   position: relative;
   overflow-x: clip;
-  padding-block: clamp(40px, 4vw, 56px) clamp(64px, 7vw, 112px);
+  /* The rail brings its own lead-in, so the top stays tight. */
+  padding-block: clamp(12px, 1.5vw, 20px) clamp(64px, 7vw, 112px);
   border-top: 1px solid var(--rule);
 }
 
