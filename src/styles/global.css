@@ -133,7 +133,6 @@ a:hover {
 /* In-text links carry the accent; navigation and index rows stay ink until hover. */
 .facts dd a,
 .row-body--text a,
-.row-more a,
 .split a,
 .lost-links a {
   color: var(--accent);
@@ -142,7 +141,6 @@ a:hover {
 
 .facts dd a:hover,
 .row-body--text a:hover,
-.row-more a:hover,
 .split a:hover,
 .lost-links a:hover {
   color: var(--ink);
@@ -468,11 +466,6 @@ img {
 
 .row-body--text p + p {
   margin-top: 0.85em;
-}
-
-.row-more {
-  margin-top: 22px;
-  font-size: var(--t-small);
 }
 
 /* Index lists */
