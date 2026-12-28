@@ -1,6 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { siteConfig, location } from '../../data/config';
-import { getPosts, getProjects, formatDate } from '../../lib/content';
+import { buildDraftProjects, getPosts, getProjects, formatDate } from '../../lib/content';
 import { renderOg, headshotSource } from '../../lib/og';
 
 type Card = Parameters<typeof renderOg>[0];
@@ -15,7 +15,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     work: { kicker: 'Case studies', title: 'Marketing and growth work from Uniswap Labs, Dapper Labs and EA' },
     blog: { kicker: 'Writing', title: 'Notes on marketing, growth, crypto and building products' },
   };
-  for (const p of await getProjects()) {
+  for (const p of await getProjects({ includeDrafts: buildDraftProjects })) {
     cards[`work/${p.slug}`] = { kicker: `Case study · ${p.data.date}`, title: p.data.title, image: coverPath(p.data.cover) };
   }
   for (const p of await getPosts()) {

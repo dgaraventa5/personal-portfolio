@@ -4,9 +4,17 @@ import { allTimelineEvents, type TimelineEvent } from '../data/timeline';
 export const readingMinutes = (text = '') =>
   Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 230));
 
-export async function getProjects() {
+/**
+ * Vercel preview deploys (and `SHOW_DRAFTS=1` locally) also build draft case
+ * study pages, unlisted and noindexed, so Timeline links can be reviewed.
+ * Production never builds them.
+ */
+export const buildDraftProjects =
+  process.env.VERCEL_ENV === 'preview' || process.env.SHOW_DRAFTS === '1';
+
+export async function getProjects({ includeDrafts = false } = {}) {
   return (await getCollection('projects'))
-    .filter((p) => !p.data.draft)
+    .filter((p) => includeDrafts || !p.data.draft)
     .sort((a, b) => b.data.date.localeCompare(a.data.date));
 }
 
