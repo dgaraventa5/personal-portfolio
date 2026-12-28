@@ -5,6 +5,26 @@ export interface TimelineDate {
   month?: number;
 }
 
+/** Aspect ratio of a timeline photo or placeholder, as a CSS ratio. */
+export type TimelineMediaRatio = '16 / 10' | '4 / 3' | '1 / 1';
+
+export type TimelineMedia =
+  | {
+      kind: 'photo';
+      /** Path under src/assets, e.g. 'covers/uniswap-growth.jpg'. */
+      src: string;
+      alt: string;
+      ratio: TimelineMediaRatio;
+      /** Narrower than the text column, e.g. for a portrait. */
+      small?: boolean;
+    }
+  | {
+      /** A photo Dom still has to supply; the caption names it. */
+      kind: 'placeholder';
+      caption: string;
+      ratio: TimelineMediaRatio;
+    };
+
 export interface TimelineEvent {
   id: string;
   title: string;
@@ -20,6 +40,9 @@ export interface TimelineEvent {
   group?: string;
   /** When true, body is a visible placeholder for Dom to replace. */
   placeholder?: boolean;
+  media?: TimelineMedia;
+  /** Slug of the matching case study in src/content/projects. */
+  caseStudy?: string;
 }
 
 /**
@@ -39,6 +62,13 @@ export const allTimelineEvents: TimelineEvent[] = [
     group: 'Uniswap Labs',
     placeholder: true,
     body: '[Placeholder: Dom to write 2 to 3 lines on what he owns today]',
+    media: {
+      kind: 'photo',
+      src: 'dom-headshot.jpg',
+      alt: 'Dom Garaventa',
+      ratio: '1 / 1',
+      small: true,
+    },
   },
   {
     id: '2024-uniswap-head-growth-pmm',
@@ -49,6 +79,13 @@ export const allTimelineEvents: TimelineEvent[] = [
     tag: 'Work',
     group: 'Uniswap Labs',
     body: 'Officially promoted to lead our growth marketing and product marketing teams. We oversee GTM strategy and execution across the Uniswap portfolio: Apps, API, Unichain, and Protocols.',
+    media: {
+      kind: 'photo',
+      src: 'covers/uniswap-growth.jpg',
+      alt: 'Cover image for the Uniswap growth marketing case study',
+      ratio: '16 / 10',
+    },
+    caseStudy: 'uniswap-growth',
   },
   {
     id: '2023-uniswap-senior-growth',
@@ -59,6 +96,16 @@ export const allTimelineEvents: TimelineEvent[] = [
     tag: 'Work',
     group: 'Uniswap Labs',
     body: "Was very excited to find another home in crypto, this time within the DeFi space on Ethereum. I joined Uniswap to lead growth marketing strategy & execution across Consumer Apps.\n\nSome highlights: launched the Wallet on Android and Extension, led GTM for our first integrated campaign ('Swap Smarter'), and built out our martech data stack including attribution & pLTV.\n\nI also began building out our marketing team, hiring a growth marketer, SEO content marketer, and lead product marketer.",
+  },
+  {
+    id: '2024-available-warehouses',
+    title: 'Marketing Contractor',
+    org: 'Available Warehouses',
+    start: { year: 2024 },
+    tag: 'Project',
+    placeholder: true,
+    body: '[Placeholder: Dom to confirm dates and write 1 to 2 lines on the marketing work for the warehouse and industrial space marketplace]',
+    caseStudy: 'available-warehouses',
   },
   {
     id: '2025-daughter',
@@ -80,6 +127,12 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2023, month: 6 },
     tag: 'Work',
     body: 'Managed an 8-person team responsible for strategy and execution across all marketing disciplines: product marketing, GTM, social, performance marketing, brand media, CRM, growth, & affiliates. Near the end of my time at Dapper, I co-led strategy for NBA Top Shot alongside my Product Lead, which included the Redemptions campaign, an interactive product experience to play alongside the 2023 NBA Playoffs.\n\nSome other highlights: Led Go-To-Market strategy for the launch of the NBA Top Shot app, launched another referral acquisition feature on NFL All Day in Pack Gifting, & created a portfolio-wide affiliate program to grow the creator ecosystem and increase UGC across social.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: NBA Top Shot Redemptions during the 2023 NBA Playoffs]',
+      ratio: '16 / 10',
+    },
+    caseStudy: 'dapper-labs-nft',
   },
   {
     id: '2022-dapper-pmm',
@@ -123,6 +176,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2018, month: 12 },
     tag: 'Project',
     body: 'Took a swing at entrepreneurship by starting Pacific Outerwear, a DTC apparel brand as an affordable outerwear alternative to Patagonia and The North Face with a west-coast aesthetic.\n\nWalking to work in SF you couldn\'t go 50 feet without seeing someone in a Patagonia vest or quarter zip. At the time I felt there was a gap in the market for something at a lower price point and thought my marketing background could be a competitive advantage.\n\nDeveloped the business strategy, and worked through brand and social assets with some designer friends. Landed on a factory in China after scouring Alibaba, and had some samples produced that I wasn\'t thrilled with.\n\nUltimately made the tough call to sunset the project. My then-girlfriend / now-wife and I were tired of living in our small converted-basement apartment in SF. I decided to focus my free time on finding a new full-time role.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Pacific Outerwear sample jacket]',
+      ratio: '4 / 3',
+    },
   },
   {
     id: '2018-fetch',
@@ -165,6 +223,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     start: { year: 2014 },
     tag: 'Education',
     body: 'Received a B.S. in Marketing with Cum Laude Honors.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Graduation day at SJSU]',
+      ratio: '4 / 3',
+    },
   },
   {
     id: '2013-sjsu-athletics',
