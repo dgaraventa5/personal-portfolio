@@ -3,7 +3,7 @@ name: portfolio-design
 description: Use for any visual or copy change to Dom Garaventa's portfolio site
 ---
 
-# Portfolio Design — Dom Garaventa
+# Portfolio Design - Dom Garaventa
 
 Read `.claude/skills/frontend-design/SKILL.md` (or the `.cursor/skills/` mirror) together with this brief before changing layout, type, color, or copy. Take screenshots and self-critique before committing.
 
@@ -21,32 +21,45 @@ Tokens live in `src/styles/global.css`. Do not invent a parallel palette.
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--bg` | `#f6f5f1` | Warm paper ground |
-| `--ink` | `#1a1a18` | Primary text |
-| `--ink-2` | `#3b3a36` | Secondary running text |
-| `--muted` | `#6b6860` | Meta, quiet labels |
-| `--rule` | `rgb(26 26 24 / 0.14)` | Hairline rules |
-| `--rule-strong` | `rgb(26 26 24 / 0.38)` | Stronger rules / underlines |
-| `--accent` | `#1f3d8a` | Ink blue - the only accent |
-| `--accent-rule` | `rgb(31 61 138 / 0.38)` | Accent underlines |
-| `--select` | `rgb(31 61 138 / 0.16)` | Selection wash |
-| `--duo` | `#1f3d8a` | Thumbnail duotone tint |
+| `--bg` | `#ffffff` | White ground |
+| `--wash` | `#f3f5f8` | Faint steel wash for rare fills |
+| `--ink` | `#0d1117` | Primary text |
+| `--ink-2` | `#334155` | Secondary running text |
+| `--muted` | `#5b6678` | Meta, quiet labels (AA on white) |
+| `--accent` | `#475569` | Steel - the only accent |
+| `--steel-soft` | `#94a3b8` | Link underlines |
+| `--rule` | `#dfe3e9` | Hairline rules |
+| `--rule-strong` | `#7d899b` | Stronger rules, dot outlines |
+| `--select` | `rgb(71 85 105 / 0.16)` | Selection wash |
+| `--duo` | `#475569` | Thumbnail steel tint |
 
-Light mode only (`color-scheme: light`). No dark theme.
+Light mode only (`color-scheme: light`). No dark theme. No beige, cream, or paper grounds.
 
 ### Type
 
-- **Serif:** Source Serif 4 Variable (`--serif`) - names, titles, editorial moments.
-- **Sans:** Hanken Grotesk Variable (`--sans`) - UI, running text, nav.
-- Scale tokens: `--t-meta` 13.5px, `--t-small` 15px, `--t-body` 17px, `--t-lead` 20px, `--t-title` 25px, plus display/manifesto clamps for rare large moments (not the homepage hero).
+- **Sans:** Switzer (`--sans`), self-hosted in `public/fonts/` at 400/500/600 - used for everything.
+- **Mono:** Geist Mono (`--mono`) - only for small data labels on index rows and case study pages. Do not add it to new components; the Timeline uses none.
+- Scale tokens: `--t-label` 12px, `--t-meta` 13.5px, `--t-small` 15px, `--t-body` 17px, `--t-title` 20px, `--t-lead` 22px, `--t-headline` 28-32px, `--t-display` 40-56px (rare).
 
 ### Layout and chrome
 
 - 12-column grid, hairline rules, no cards / shadows / decorative gradients.
 - Social icons top-right in the nav (monochrome SVG only).
-- Homepage Experience section sits at the bottom as a clickable product-logo tile carousel (not a marquee); full role history lives on the Timeline page.
-- Case study / writing list thumbnails may use the ink-blue duotone; the homepage headshot stays full color.
+- Subpage headers (`.page-head`) are compact: title at `--t-headline`, about 56px above and 28px below. The title is a label for the page, not a banner.
+- Homepage Experience section is a grid of product-logo tiles; full role history lives on the Timeline page.
+- Case study / writing list thumbnails use the grayscale steel duotone; the homepage headshot stays full color.
 - Build output: `.vercel/output/static/`.
+
+### Timeline page
+
+`src/pages/timeline.astro`, `src/components/LoreTimeline.astro`, data in `src/data/timeline.ts`.
+
+- Newest first. Centered rail on desktop with entries alternating left and right; single column with a sticky year below 961px.
+- One entry on screen at a time. Entries follow one another down the rail with a gap of 32% of the viewport height, and the script fades each one in and out with scroll position.
+- Rail: one hairline, a fill that tracks scroll, dots in the single accent color, plain-text year labels for years that have an entry, one tick per year boundary.
+- Each entry shows date, title, company and body. Dots and titles link to the entry.
+- A small outlined round button, bottom-right, jumps to the oldest entry and turns round there to lead back to the top.
+- No-JS falls back to a plain stacked list; reduced motion keeps the fades and drops the movement.
 
 ## Hard rules from Dom
 
@@ -55,10 +68,25 @@ Light mode only (`color-scheme: light`). No dark theme.
 - No featured case study block under / in the hero (case studies stay in Work).
 - No italics or single-word / single-phrase accents in the hero intro.
 - No em dashes - use hyphens.
+- No italics, no callouts, no beige/cream backgrounds, anywhere. Keep it restrained.
 - No résumé trait lists ("technical, operational, scrappy...").
 - Never mention Friday.
 - Uniswap does not appear in the nav (role may appear in body copy and inline links).
 - Hero shape is paco.me-style: small muted name, then larger plain intro copy beside a full-color headshot.
+
+## Things Dom has rejected as AI-looking
+
+These were built and removed. Do not bring them back.
+
+- Filter tabs or chip rows, with or without counts and colored dots.
+- Pill or capsule badges (the old year pills).
+- All-caps, letter-spaced, monospace category labels.
+- A color per category. One dot color only.
+- A fixed year index down the side of the page.
+- A header that is a large title in a large empty band.
+- Many entries on screen at once, side by side. Text overload reads as clutter.
+
+The test: every element is there because this page's content needs it, not because pages like this usually have one.
 
 ## Voice
 
@@ -69,4 +97,4 @@ Short punchy lines. Flat opinions. Credits the team. Understated - never sells D
 1. Read the frontend-design skill and this brief.
 2. Prefer changing tokens and structure in `src/styles/global.css` and the relevant Astro pages; keep the system coherent.
 3. Run the site, screenshot desktop and mobile, critique against this brief, then commit.
-4. Commits use `20175478+dgaraventa5@users.noreply.github.com`.
+4. Commits use `20175478+dgaraventa5@users.noreply.github.com` and the name `Dom Garaventa`. Check `git config user.email` first; a fresh container may not have it set.
