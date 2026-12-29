@@ -39,7 +39,8 @@ export async function llmsTxt() {
     '',
     ...block('Pages', [
       `- [Home](${absolute('/')}): Bio, experience and links`,
-      // Timeline, Case studies, and Writing are Coming soon placeholders for launch.
+      `- [Timeline](${absolute('/timeline/')}): Career timeline`,
+      // Case studies and Writing are Coming soon placeholders for launch.
       `- Case studies: Coming soon`,
       `- Writing: Coming soon`,
     ]),
@@ -55,7 +56,7 @@ export async function llmsTxt() {
 
 export async function llmsFullTxt() {
   const { projects, posts } = await contentLinks();
-  const other = allTimelineEvents.filter((e) => e.type !== 'career' || e.year < 2017);
+  const other = allTimelineEvents.filter((e) => e.tag !== 'Work' || e.start.year < 2017);
   return [
     `# ${siteConfig.name}`,
     '',
@@ -71,14 +72,22 @@ export async function llmsFullTxt() {
     ),
     ...block(
       'Earlier roles, education and milestones',
-      other.flatMap((e) => [`### ${e.title} (${[monthName(e.month), e.year].filter(Boolean).join(' ')})`, '', e.description, '']).slice(0, -1),
+      other
+        .flatMap((e) => [
+          `### ${e.title}${e.org ? `, ${e.org}` : ''} (${[monthName(e.start.month), e.start.year].filter(Boolean).join(' ')})`,
+          '',
+          e.body ?? '',
+          '',
+        ])
+        .slice(0, -1),
     ),
     ...block('Case studies', projects.length ? projects : ['Coming soon.']),
     ...block('Writing', posts.length ? posts : ['Coming soon.']),
     ...block('Profiles', profiles()),
     ...block('Pages', [
       `- [Home](${absolute('/')})`,
-      // Timeline, Case studies, and Writing are Coming soon placeholders for launch.
+      `- [Timeline](${absolute('/timeline/')})`,
+      // Case studies and Writing are Coming soon placeholders for launch.
       `- Case studies: Coming soon`,
       `- Writing: Coming soon`,
       `- [RSS feed](${absolute('/rss.xml')})`,

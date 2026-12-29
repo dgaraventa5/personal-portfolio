@@ -1,14 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getProjects, neighbors, readingMinutes } from '../../lib/content';
+import { buildDraftProjects, getProjects, neighbors, readingMinutes } from '../../lib/content';
 import { absolute, wordCount, workNode } from '../../lib/seo';
 
 export async function getStaticPaths() {
-  const projects = await getProjects();
+  const listed = await getProjects();
+  const projects = await getProjects({ includeDrafts: buildDraftProjects });
+  // Drafts get a page but stay out of the Newer / Older pager.
   return projects.map((project) => ({
     params: { slug: project.slug },
-    props: { project, ...neighbors(projects, project.slug) },
+    props: { project, ...(project.data.draft ? {} : neighbors(listed, project.slug)) },
   }));
 }
 
@@ -37,6 +39,7 @@ const schema = workNode({
   ogType="article"
   crumbs={[{ name: 'Case studies', path: '/work/' }, { name: title, path }]}
   schema={[schema]}
+  noindex={project.data.draft}
 >
   <header class="detail-head">
     <p class="detail-kicker rise"><a href="/work/">Case study</a>, <span class="tnum">{date}</span></p>

@@ -4,9 +4,17 @@ import { allTimelineEvents, type TimelineEvent } from '../data/timeline';
 export const readingMinutes = (text = '') =>
   Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 230));
 
-export async function getProjects() {
+/**
+ * Vercel preview deploys (and `SHOW_DRAFTS=1` locally) also build draft case
+ * study pages, unlisted and noindexed, so Timeline links can be reviewed.
+ * Production never builds them.
+ */
+export const buildDraftProjects =
+  process.env.VERCEL_ENV === 'preview' || process.env.SHOW_DRAFTS === '1';
+
+export async function getProjects({ includeDrafts = false } = {}) {
   return (await getCollection('projects'))
-    .filter((p) => !p.data.draft)
+    .filter((p) => includeDrafts || !p.data.draft)
     .sort((a, b) => b.data.date.localeCompare(a.data.date));
 }
 
@@ -40,27 +48,38 @@ export const paragraphs = (text: string) =>
     .map((p) => p.trim())
     .filter(Boolean);
 
-const companyOf = (e: TimelineEvent) => e.title.match(/ at (.+)$/)?.[1];
+const formatMonthYear = (d: { year: number; month?: number }) =>
+  [monthName(d.month), d.year].filter(Boolean).join(' ');
 
-// Full-time roles since 2017, newest first. Each role ends when the next one starts; the newest is current.
-const careerEvents = allTimelineEvents
-  .filter((e) => e.type === 'career' && e.year >= 2017 && companyOf(e))
-  .sort((a, b) => b.year * 12 + (b.month ?? 1) - (a.year * 12 + (a.month ?? 1)));
+const endLabel = (e: TimelineEvent) => {
+  if (e.end === 'present') return 'present';
+  if (e.end) return formatMonthYear(e.end);
+  return undefined;
+};
 
-const monthYear = (e: TimelineEvent) => [monthName(e.month), e.year].filter(Boolean).join(' ');
+// Full-time work roles since 2017, newest first (array order in timeline.ts).
+const careerEvents = allTimelineEvents.filter(
+  (e) => e.tag === 'Work' && e.org && e.start.year >= 2017,
+);
 
 export const roles = careerEvents.map((e, i) => {
-  const next = i === 0 ? undefined : careerEvents[i - 1];
-  const end = next?.year;
+  const end = endLabel(e);
+  const startYear = e.start.year;
+  const endYear = e.end === 'present' ? undefined : e.end?.year;
   return {
     id: e.id,
-    title: e.title.replace(/ at .+$/, ''),
-    org: companyOf(e)!,
-    years: end === undefined ? `${e.year} – Now` : end === e.year ? `${e.year}` : `${e.year} – ${end}`,
-    /** e.g. "December 2024 – August 2026" */
-    span: `${monthYear(e)} – ${next ? monthYear(next) : 'present'}`,
-    description: e.description,
-    current: i === 0,
+    title: e.title,
+    org: e.org!,
+    years:
+      endYear === undefined
+        ? `${startYear} – Now`
+        : endYear === startYear
+          ? `${startYear}`
+          : `${startYear} – ${endYear}`,
+    /** e.g. "December 2024 – July 2026" */
+    span: `${formatMonthYear(e.start)} – ${end ?? 'present'}`,
+    description: e.body ?? '',
+    current: e.end === 'present' || i === 0,
   };
 });
 
