@@ -1178,6 +1178,8 @@ a:focus-visible .thumb::after {
 
 .tl-side {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   /* A linked entry lands with its dot just above the rail tip (52vh). */
   scroll-margin-top: calc(52vh - 36px);
@@ -1360,7 +1362,31 @@ a:focus-visible .thumb::after {
     text-align: left;
   }
 
-  .tl-js.tl-timed .tl-side--left .tl-media {
+  /* Photo and case study link sit across the rail, level with the date. */
+  .tl-js.tl-timed .tl-aside {
+    display: block;
+    position: absolute;
+    top: 4px;
+    width: 100%;
+  }
+
+  .tl-js.tl-timed .tl-side--left .tl-aside {
+    left: calc(100% + 2 * var(--tl-gutter) + var(--tl-rail-w));
+    padding-left: 2px;
+    text-align: left;
+  }
+
+  .tl-js.tl-timed .tl-side--right .tl-aside {
+    right: calc(100% + 2 * var(--tl-gutter) + var(--tl-rail-w));
+    padding-right: 2px;
+    text-align: right;
+  }
+
+  .tl-js.tl-timed .tl-aside .tl-media {
+    margin-top: 0;
+  }
+
+  .tl-js.tl-timed .tl-side--right .tl-aside .tl-media {
     margin-left: auto;
   }
 }
@@ -1496,7 +1522,13 @@ a:focus-visible .thumb::after {
   text-wrap: balance;
 }
 
+/* Mobile and no-JS: one column, photo under the title, link after the text. */
+.tl-aside {
+  display: contents;
+}
+
 .tl-case {
+  order: 1;
   margin-top: 14px;
   font-size: var(--t-small);
   font-weight: 500;

@@ -147,40 +147,49 @@ const formatRange = (event: TimelineEvent) => {
                 {p.event.org}
               </p>
             )}
-            {p.event.media?.kind === 'photo' && (
-              <figure
-                class:list={[
-                  'tl-media',
-                  'tl-media--photo',
-                  'tl-part',
-                  { 'tl-media--small': p.event.media.small },
-                ]}
-                style={`--d: 4; --ratio: ${p.event.media.ratio}`}
-              >
-                <Image
-                  src={asset(p.event.media.src)}
-                  alt={p.event.media.alt}
-                  widths={photoWidths(
-                    asset(p.event.media.src),
-                    p.event.media.small ? 400 : 1120,
-                  )}
-                  sizes={
-                    p.event.media.small
-                      ? '200px'
-                      : '(max-width: 960px) calc(100vw - 80px), 560px'
-                  }
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-            )}
-            {p.event.media?.kind === 'placeholder' && (
-              <figure
-                class="tl-media tl-media--placeholder tl-part"
-                style={`--d: 4; --ratio: ${p.event.media.ratio}`}
-              >
-                <figcaption>{p.event.media.caption}</figcaption>
-              </figure>
+            {(p.event.media || caseStudyHref(p.event)) && (
+              <div class="tl-aside" data-tl-aside>
+                {p.event.media?.kind === 'photo' && (
+                  <figure
+                    class:list={[
+                      'tl-media',
+                      'tl-media--photo',
+                      'tl-part',
+                      { 'tl-media--small': p.event.media.small },
+                    ]}
+                    style={`--d: 4; --ratio: ${p.event.media.ratio}`}
+                  >
+                    <Image
+                      src={asset(p.event.media.src)}
+                      alt={p.event.media.alt}
+                      widths={photoWidths(
+                        asset(p.event.media.src),
+                        p.event.media.small ? 400 : 1120,
+                      )}
+                      sizes={
+                        p.event.media.small
+                          ? '200px'
+                          : '(max-width: 960px) calc(100vw - 80px), 560px'
+                      }
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                )}
+                {p.event.media?.kind === 'placeholder' && (
+                  <figure
+                    class="tl-media tl-media--placeholder tl-part"
+                    style={`--d: 4; --ratio: ${p.event.media.ratio}`}
+                  >
+                    <figcaption>{p.event.media.caption}</figcaption>
+                  </figure>
+                )}
+                {caseStudyHref(p.event) && (
+                  <p class="tl-case tl-part" style="--d: 6">
+                    <a href={caseStudyHref(p.event)}>Read the case study</a>
+                  </p>
+                )}
+              </div>
             )}
             {p.event.body && (
               <div
@@ -195,11 +204,6 @@ const formatRange = (event: TimelineEvent) => {
                   <p>{para}</p>
                 ))}
               </div>
-            )}
-            {caseStudyHref(p.event) && (
-              <p class="tl-case tl-part" style="--d: 6">
-                <a href={caseStudyHref(p.event)}>Read the case study</a>
-              </p>
             )}
           </article>
         ))
@@ -291,6 +295,22 @@ const formatRange = (event: TimelineEvent) => {
     const isCompact = () => window.matchMedia('(max-width: 960px)').matches;
 
     /**
+     * On desktop an entry's photo and case study link sit across the rail,
+     * top-aligned with its date, so the entry's row is as tall as the taller
+     * of its text and that block.
+     */
+    const asideOf = (el) => el.querySelector('[data-tl-aside]');
+    const hasAside = (el) => {
+      const aside = asideOf(el);
+      return Boolean(aside && aside.offsetHeight > 0);
+    };
+    const rowHeight = (el) => {
+      const aside = asideOf(el);
+      const own = el.getBoundingClientRect().height;
+      return aside ? Math.max(own, aside.offsetTop + aside.offsetHeight) : own;
+    };
+
+    /**
      * Measure real card heights, then stretch the piecewise month scale so
      * same-side cards never overlap. Both sides share one rail scale.
      */
@@ -325,7 +345,8 @@ const formatRange = (event: TimelineEvent) => {
           month: Number(el.getAttribute('data-month')) || 0,
           side: el.getAttribute('data-side') === 'right' ? 'right' : 'left',
           year: el.dataset.year || '',
-          height: Math.ceil(el.getBoundingClientRect().height),
+          height: Math.ceil(rowHeight(el)),
+          aside: hasAside(el),
         }));
 
       items.sort((a, b) => b.month - a.month || a.id.localeCompare(b.id));
@@ -336,13 +357,19 @@ const formatRange = (event: TimelineEvent) => {
       let maxBottom = 0;
 
       // Entries follow one another down the rail with a gap of empty scroll
-      // between them. Two entries from the same month share a row.
+      // between them. Two entries from the same month share a row, unless
+      // either one already fills the other side with its photo or link.
       for (let i = 0; i < items.length; i += 1) {
         const item = items[i];
         const prev = items[i - 1];
         if (i === 0) {
           tops[i] = TOP_PAD;
-        } else if (prev.month === item.month && prev.side !== item.side) {
+        } else if (
+          prev.month === item.month &&
+          prev.side !== item.side &&
+          !prev.aside &&
+          !item.aside
+        ) {
           tops[i] = tops[i - 1];
         } else {
           tops[i] = maxBottom + gap;
@@ -464,7 +491,7 @@ const formatRange = (event: TimelineEvent) => {
             .map((el) => ({
               id: el.id,
               month: Number(el.getAttribute('data-month')) || 0,
-              height: Math.ceil(el.getBoundingClientRect().height),
+              height: Math.ceil(rowHeight(el)),
             }))
             .sort((a, b) => b.month - a.month || a.id.localeCompare(b.id))
             .map((it) => `${it.id}:${it.height}`)
@@ -499,7 +526,7 @@ const formatRange = (event: TimelineEvent) => {
       const scrollY = window.scrollY || window.pageYOffset;
 
       const topDoc = firstRect.top + scrollY + firstRect.height / 2;
-      const bottomDoc = lastRect.bottom + scrollY;
+      const bottomDoc = lastRect.top + rowHeight(lastEvent) + scrollY;
       railTop = topDoc;
       railHeight = Math.max(1, bottomDoc - topDoc);
 
@@ -522,7 +549,7 @@ const formatRange = (event: TimelineEvent) => {
         return {
           el,
           top: rect.top + scrollY,
-          height: rect.height,
+          height: rowHeight(el),
           dir: compact ? 0 : el.getAttribute('data-side') === 'right' ? 1 : -1,
         };
       });
@@ -706,7 +733,11 @@ const formatRange = (event: TimelineEvent) => {
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(() => scheduleLayout());
       ro.observe(canvas);
-      for (const el of events) ro.observe(el);
+      for (const el of events) {
+        ro.observe(el);
+        const aside = asideOf(el);
+        if (aside) ro.observe(aside);
+      }
     }
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
