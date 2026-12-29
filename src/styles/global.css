@@ -1479,10 +1479,6 @@ a:focus-visible .thumb::after {
   pointer-events: none;
 }
 
-.tl-media--small {
-  max-width: 200px;
-}
-
 .tl-media--photo {
   background: var(--duo);
   isolation: isolate;

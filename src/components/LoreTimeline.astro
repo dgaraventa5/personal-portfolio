@@ -147,50 +147,36 @@ const formatRange = (event: TimelineEvent) => {
                 {p.event.org}
               </p>
             )}
-            {(p.event.media || caseStudyHref(p.event)) && (
-              <div class="tl-aside" data-tl-aside>
-                {p.event.media?.kind === 'photo' && (
-                  <figure
-                    class:list={[
-                      'tl-media',
-                      'tl-media--photo',
-                      'tl-part',
-                      { 'tl-media--small': p.event.media.small },
-                    ]}
-                    style={`--d: 4; --ratio: ${p.event.media.ratio}`}
-                  >
-                    <Image
-                      src={asset(p.event.media.src)}
-                      alt={p.event.media.alt}
-                      widths={photoWidths(
-                        asset(p.event.media.src),
-                        p.event.media.small ? 400 : 1120,
-                      )}
-                      sizes={
-                        p.event.media.small
-                          ? '200px'
-                          : '(max-width: 960px) calc(100vw - 80px), 560px'
-                      }
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                )}
-                {p.event.media?.kind === 'placeholder' && (
-                  <figure
-                    class="tl-media tl-media--placeholder tl-part"
-                    style={`--d: 4; --ratio: ${p.event.media.ratio}`}
-                  >
-                    <figcaption>{p.event.media.caption}</figcaption>
-                  </figure>
-                )}
-                {caseStudyHref(p.event) && (
-                  <p class="tl-case tl-part" style="--d: 6">
-                    <a href={caseStudyHref(p.event)}>Read the case study</a>
-                  </p>
-                )}
-              </div>
-            )}
+            <div class="tl-aside" data-tl-aside>
+              {p.event.media.kind === 'photo' && (
+                <figure
+                  class="tl-media tl-media--photo tl-part"
+                  style={`--d: 4; --ratio: ${p.event.media.ratio}`}
+                >
+                  <Image
+                    src={asset(p.event.media.src)}
+                    alt={p.event.media.alt}
+                    widths={photoWidths(asset(p.event.media.src), 1120)}
+                    sizes="(max-width: 960px) calc(100vw - 80px), 560px"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
+              {p.event.media.kind === 'placeholder' && (
+                <figure
+                  class="tl-media tl-media--placeholder tl-part"
+                  style={`--d: 4; --ratio: ${p.event.media.ratio}`}
+                >
+                  <figcaption>{p.event.media.caption}</figcaption>
+                </figure>
+              )}
+              {caseStudyHref(p.event) && (
+                <p class="tl-case tl-part" style="--d: 6">
+                  <a href={caseStudyHref(p.event)}>Read the case study</a>
+                </p>
+              )}
+            </div>
             {p.event.body && (
               <div
                 class:list={[

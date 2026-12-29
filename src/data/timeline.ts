@@ -6,7 +6,7 @@ export interface TimelineDate {
 }
 
 /** Aspect ratio of a timeline photo or placeholder, as a CSS ratio. */
-export type TimelineMediaRatio = '16 / 10' | '4 / 3' | '1 / 1';
+export type TimelineMediaRatio = '16 / 10' | '4 / 3';
 
 export type TimelineMedia =
   | {
@@ -15,8 +15,6 @@ export type TimelineMedia =
       src: string;
       alt: string;
       ratio: TimelineMediaRatio;
-      /** Narrower than the text column, e.g. for a portrait. */
-      small?: boolean;
     }
   | {
       /** A photo Dom still has to supply; the caption names it. */
@@ -40,7 +38,8 @@ export interface TimelineEvent {
   group?: string;
   /** When true, body is a visible placeholder for Dom to replace. */
   placeholder?: boolean;
-  media?: TimelineMedia;
+  /** Every entry gets a photo slot; use a placeholder until Dom supplies one. */
+  media: TimelineMedia;
   /** Slug of the matching case study in src/content/projects. */
   caseStudy?: string;
 }
@@ -63,11 +62,9 @@ export const allTimelineEvents: TimelineEvent[] = [
     placeholder: true,
     body: '[Placeholder: Dom to write 2 to 3 lines on what he owns today]',
     media: {
-      kind: 'photo',
-      src: 'dom-headshot.jpg',
-      alt: 'Dom Garaventa',
-      ratio: '1 / 1',
-      small: true,
+      kind: 'placeholder',
+      caption: '[Photo: Featured Uniswap work]',
+      ratio: '16 / 10',
     },
   },
   {
@@ -96,6 +93,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     tag: 'Work',
     group: 'Uniswap Labs',
     body: "Was very excited to find another home in crypto, this time within the DeFi space on Ethereum. I joined Uniswap to lead growth marketing strategy & execution across Consumer Apps.\n\nSome highlights: launched the Wallet on Android and Extension, led GTM for our first integrated campaign ('Swap Smarter'), and built out our martech data stack including attribution & pLTV.\n\nI also began building out our marketing team, hiring a growth marketer, SEO content marketer, and lead product marketer.",
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: The \'Swap Smarter\' campaign]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2024-available-warehouses',
@@ -105,6 +107,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     tag: 'Project',
     placeholder: true,
     body: '[Placeholder: Dom to confirm dates and write 1 to 2 lines on the marketing work for the warehouse and industrial space marketplace]',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: An Available Warehouses property listing]',
+      ratio: '16 / 10',
+    },
     caseStudy: 'available-warehouses',
   },
   {
@@ -112,12 +119,22 @@ export const allTimelineEvents: TimelineEvent[] = [
     title: 'Our daughter was born',
     start: { year: 2025, month: 11 },
     tag: 'Life',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Welcoming our daughter]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2023-son',
     title: 'Our son was born',
     start: { year: 2023, month: 8 },
     tag: 'Life',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Welcoming our son]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2022-dapper-team-lead',
@@ -142,6 +159,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2022, month: 10 },
     tag: 'Work',
     body: 'Joined Dapper Labs to help fuel new user growth across their sports products like NBA Top Shot and NFL All Day. At the time the NFT market was red hot, and Top Shot was a leader in the space. I started as an IC, sort of a mix between a PMM and a growth marketer. I led GTM strategy for the upcoming NBA season for Top Shot and for the Marketplace pod.\n\nI also began the year leading channel execution on paid channels across Dapper Sports, which, after some early wins, quickly evolved into building out a small growth pod across paid, lifecycle, and onboarding.\n\nSome highlights: launched the \'Refer A Friend\' referral channel on NBA Top Shot, and led strategy for a seven-figure media buy with the NFL for NFL All Day.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: NBA Top Shot \'Refer A Friend\' launch]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2020-ea-senior-ua',
@@ -151,6 +173,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2022, month: 1 },
     tag: 'Work',
     body: 'When I heard EA was starting a new Mobile Growth team, I raised my hand to join as the 2nd member of the team underneath our new Director of UA hire. At the beginning I was the sole IC on the team, which led to me managing paid campaigns across all titles that we supported, and getting a ton of exposure to building out strategy and infrastructure.\n\nBy the end of my time at EA, I helped grow our Mobile Growth team to 20+ team members across UA, creative, and data. While I enjoyed leading UA for EA Sports titles like FIFA Mobile and Madden Mobile, I had been feeling drawn to moving into the startup world.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: The EA Mobile Growth team at work]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2019-reforge',
@@ -159,6 +186,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2019, month: 5 },
     tag: 'Education',
     body: "Completed the Growth Series in-person in SF with an old co-worker from Fetch after religiously reading Brian Balfour & Andrew Chen's blog content.\n\nReforge helped me elevate my strategic thinking from a paid UA manager to a full-fledged marketer focused on growth. As someone without a degree from a top-tier university, I view their programs as my version of an MBA and attribute my success in moving from IC to manager to Reforge.",
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Reforge Growth Series in San Francisco]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2019-ea-media',
@@ -168,6 +200,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2020, month: 4 },
     tag: 'Work',
     body: 'Joined the media team as a paid social expert across console, PC, and mobile games. Spent a lot of time promoting The Sims 4 and Apex Legends, including building out Conversion API on Meta as an alpha tester. Also supported a handful of mobile games like Star Wars: Galaxy of Heroes and Madden Mobile. Learned how best-in-class performance marketing was done on Meta and Google in partnership with their teams.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: The Sims 4 and Apex Legends campaigns]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2018-pacific',
@@ -179,7 +216,7 @@ export const allTimelineEvents: TimelineEvent[] = [
     media: {
       kind: 'placeholder',
       caption: '[Photo: Pacific Outerwear sample jacket]',
-      ratio: '4 / 3',
+      ratio: '16 / 10',
     },
   },
   {
@@ -190,6 +227,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2018, month: 12 },
     tag: 'Work',
     body: 'Moved up to San Francisco to be closer to friends & family, making a lateral transfer within the Dentsu Aegis Network to Fetch, an agency that specializes in mobile acquisition. I worked on the Microsoft account, driving new users for several apps in their portfolio including Minecraft and Mixer, their streaming platform (RIP). Really honed my acquisition skills here, getting experience with pLTV / RFM-based buying and building strong relationships with the major ad platforms.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Minecraft acquisition campaign at Fetch]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2017-merkle',
@@ -199,6 +241,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2018, month: 1 },
     tag: 'Work',
     body: 'After 30+ applications I landed an entry level media planner and buyer role at Merkle working on Warner Bros. Games. Couldn\'t have asked for a better first marketing gig. Learned the ropes of media strategy and managing clients. Became a force building brand (reach) campaigns on Meta+Google, and ended up getting some direct response experience driving sales for the Warner Bros. Studio Tour Hollywood biz.\n\nMy coding experience ended up benefiting me immediately. It helped me understand how ad platforms, tracking pixels, dynamic tags, and other martech tools worked.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Warner Bros. Studio Tour Hollywood campaign]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2016-bootcamp',
@@ -207,6 +254,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2016, month: 9 },
     tag: 'Education',
     body: 'Attended Coding Dojo, a 14 week coding bootcamp, to learn web development. Honed my skills on the basics (HTML, CSS, SQL), practiced writing algorithms in JavaScript, and learned to build web apps in LAMP, Ruby, and React. Graduated with Triple Black Belt Honors. Hi-ya.\n\nEnjoyed my experience, but ultimately I didn\'t feel a deep passion for the entry-level SWE roles I was interviewing for. I remained passionate about marketing and wanted a role where I could shape strategy and make key decisions. It was a tough decision to pivot back to marketing, but I decided to trust my gut.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Coding Dojo graduation]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2015-cisco',
@@ -216,6 +268,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2016, month: 5 },
     tag: 'Work',
     body: "Worked my first job out of college at Cisco, assisting on projects for Cisco's Cloud Collaboration suite. I quickly realized this wasn't the right path for me but was unsure which direction to go. I was still interested in marketing but was also intrigued by founding my own startup.\n\nEnded up enrolling at my local community college to take intro software engineering classes, hopeful it could potentially unlock more career and entrepreneurial opportunities.",
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: First day at Cisco]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2014-graduation',
@@ -226,7 +283,7 @@ export const allTimelineEvents: TimelineEvent[] = [
     media: {
       kind: 'placeholder',
       caption: '[Photo: Graduation day at SJSU]',
-      ratio: '4 / 3',
+      ratio: '16 / 10',
     },
   },
   {
@@ -237,6 +294,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2013, month: 12 },
     tag: 'Work',
     body: 'As part of the Honors Marketing program, worked for a semester for the NCAA Athletic Department at SJSU on a season-long marketing plan for the football program. My ideal role at the time: honing my marketing skills to inspire fandom of my first love (football).',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: SJSU football game day]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2013-plantronics',
@@ -246,6 +308,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2013, month: 8 },
     tag: 'Work',
     body: 'Worked at Plantronics as a PM for the Stereo and Media Solutions team over the summer. Got exposure to the corporate and tech worlds for the first time.\n\nFun fact: I applied for 6 different roles online and went to an in-person session on campus. Luckily the program head looked past my naivety and recognized my ambition. Learned a ton from some great people.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Plantronics summer internship]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2010-sjsu',
@@ -253,6 +320,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     start: { year: 2010 },
     tag: 'Education',
     body: "Landed at San Jose State University, ~1 hour away from home. Debated walking on for the football team but couldn't reconcile taking on the risk of not earning a scholarship.\n\nStill, I was determined to right the ship after a disappointing end to high school. I started taking my academics seriously and got very involved on campus.",
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: First semester at SJSU]',
+      ratio: '16 / 10',
+    },
   },
   {
     id: '2010-highschool',
@@ -261,6 +333,11 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2010 },
     tag: 'Life',
     body: "Spent most of my time in high school underachieving. Was an all-league 2 sport varsity athlete in football and lacrosse, but I didn't receive a football scholarship like I dreamed of, nor did I get into my dream school, UC Santa Barbara.\n\nI was crushed. But I learned my lesson.",
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: High school football]',
+      ratio: '16 / 10',
+    },
   },
 ];
 
