@@ -100,21 +100,6 @@ export const allTimelineEvents: TimelineEvent[] = [
     caseStudy: 'swap-smarter',
   },
   {
-    id: '2024-available-warehouses',
-    title: 'Marketing Contractor',
-    org: 'Available Warehouses',
-    start: { year: 2024 },
-    tag: 'Project',
-    placeholder: true,
-    body: '[Placeholder: Dom to confirm dates and write 1 to 2 lines on the marketing work for the warehouse and industrial space marketplace]',
-    media: {
-      kind: 'placeholder',
-      caption: '[Photo: An Available Warehouses property listing]',
-      ratio: '16 / 10',
-    },
-    caseStudy: 'available-warehouses',
-  },
-  {
     id: '2025-daughter',
     title: 'Our daughter was born',
     start: { year: 2025, month: 11 },
@@ -164,6 +149,19 @@ export const allTimelineEvents: TimelineEvent[] = [
       caption: '[Photo: NBA Top Shot \'Refer A Friend\' launch]',
       ratio: '16 / 10',
     },
+  },
+  {
+    id: '2020-consulting',
+    title: 'Started consulting',
+    start: { year: 2020, month: 7 },
+    tag: 'Project',
+    body: 'Started consulting for small businesses on how to grow, helping with websites, SEO, paid search, and lead generation.',
+    media: {
+      kind: 'placeholder',
+      caption: '[Photo: Consulting work]',
+      ratio: '16 / 10',
+    },
+    caseStudy: 'available-warehouses',
   },
   {
     id: '2020-ea-senior-ua',
