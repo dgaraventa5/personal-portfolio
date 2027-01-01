@@ -59,8 +59,7 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: 'present',
     tag: 'Work',
     group: 'Uniswap Labs',
-    placeholder: true,
-    body: '[Placeholder: Dom to write 2 to 3 lines on what he owns today]',
+    body: "I lead a lean marketing team across consumer, developer, and enterprise marketing. I'm a player-coach, running strategy and execution across growth channels like paid media, SEO, AEO, ASO, and CRO. I'm also building our GTM engineering function myself, using AI to help our sales team close.",
     media: {
       kind: 'placeholder',
       caption: '[Photo: Featured Uniswap work]',
