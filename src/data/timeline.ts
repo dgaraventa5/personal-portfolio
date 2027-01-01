@@ -74,7 +74,7 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2026, month: 7 },
     tag: 'Work',
     group: 'Uniswap Labs',
-    body: 'Officially promoted to lead our growth marketing and product marketing teams. We oversee GTM strategy and execution across the Uniswap portfolio: Apps, API, Unichain, and Protocols.',
+    body: 'I led a team of six full-time employees and four contractors across product marketing, performance marketing, partnerships, and educational content. Together we owned go-to-market strategy and execution across the Uniswap portfolio.',
     media: {
       kind: 'photo',
       src: 'covers/uniswap-growth.jpg',
@@ -91,12 +91,13 @@ export const allTimelineEvents: TimelineEvent[] = [
     end: { year: 2024, month: 11 },
     tag: 'Work',
     group: 'Uniswap Labs',
-    body: "Was very excited to find another home in crypto, this time within the DeFi space on Ethereum. I joined Uniswap to lead growth marketing strategy & execution across Consumer Apps.\n\nSome highlights: launched the Wallet on Android and Extension, led GTM for our first integrated campaign ('Swap Smarter'), and built out our martech data stack including attribution & pLTV.\n\nI also began building out our marketing team, hiring a growth marketer, SEO content marketer, and lead product marketer.",
+    body: 'I joined Uniswap to lead growth marketing for our consumer apps. Highlights include launching the Wallet on Android and as a browser extension, leading GTM for our first integrated marketing campaign, and building our martech stack for attribution and pLTV. I also started building the team, hiring a growth marketer, an SEO content marketer, and our lead product marketer.',
     media: {
       kind: 'placeholder',
-      caption: '[Photo: The \'Swap Smarter\' campaign]',
+      caption: '[Photo: Our first integrated marketing campaign]',
       ratio: '16 / 10',
     },
+    caseStudy: 'swap-smarter',
   },
   {
     id: '2024-available-warehouses',
